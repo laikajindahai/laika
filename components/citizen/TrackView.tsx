@@ -1,7 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { useStore } from "@/lib/store";
+import { addNotification, useAllNotifications } from "@/lib/notifications";
+import { useNow, formatAgo } from "@/lib/useNow";
+import BellMenu from "@/components/notifications/BellMenu";
+import DemoBadge from "@/components/DemoBadge";
 import { getScript } from "@/lib/firstAid";
 import { getContact, getOrg, SERVICE_LABEL } from "@/lib/contacts";
 import { VEHICLE_LABEL } from "@/lib/dispatch";
@@ -46,6 +51,57 @@ function RescuerCard({ c }: { c: Case }) {
   );
 }
 
+// The citizen can leave a note for the rescuer. It shows up as an org notification on this case.
+function MessagesPanel({ caseId }: { caseId: string }) {
+  const [text, setText] = useState("");
+  const all = useAllNotifications();
+  const now = useNow(30_000);
+  const sent = all
+    .filter((n) => n.audience === "org" && n.type === "citizen_message" && n.caseId === caseId)
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+
+  function send() {
+    const body = text.trim();
+    if (!body) return;
+    addNotification({ audience: "org", caseId, type: "citizen_message", title: "Message from the reporter", body });
+    setText("");
+  }
+
+  return (
+    <section className="rounded-2xl border-2 border-stone-400 bg-white p-4">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <h2 className="text-sm font-bold uppercase text-stone-600">Message the rescuer</h2>
+        <DemoBadge />
+      </div>
+      {sent.length > 0 && (
+        <ul className="mb-3 space-y-2">
+          {sent.map((m) => (
+            <li key={m.id} className="rounded-xl bg-emerald-50 p-3 text-sm">
+              <span className="font-bold">You:</span> {m.body}
+              <span className="block text-xs text-stone-500">{formatAgo(m.createdAt, now)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <textarea
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        rows={2}
+        placeholder="For example: the dog moved to the side lane"
+        className="w-full rounded-xl border-2 border-stone-500 bg-white p-3"
+      />
+      <button
+        onClick={send}
+        disabled={!text.trim()}
+        className="mt-2 w-full rounded-xl bg-stone-950 py-3 text-lg font-extrabold text-white disabled:opacity-40"
+      >
+        Send
+      </button>
+      <p className="mt-1 text-xs text-stone-500">Demo: the note goes to the org dashboard in this browser.</p>
+    </section>
+  );
+}
+
 export default function TrackView({ id }: { id: string }) {
   const data = useStore();
   if (!data) return <p className="p-5">Loading…</p>;
@@ -72,9 +128,12 @@ export default function TrackView({ id }: { id: string }) {
 
   return (
     <div className="flex flex-col gap-4 p-5">
-      <Link href="/" className="text-sm font-bold text-stone-700 underline">
-        ← Home
-      </Link>
+      <div className="flex items-center justify-between">
+        <Link href="/" className="text-sm font-bold text-stone-700 underline">
+          ← Home
+        </Link>
+        <BellMenu audience="citizen" />
+      </div>
 
       <div className="flex items-center justify-between gap-3">
         <p className="text-2xl font-extrabold">
@@ -130,6 +189,8 @@ export default function TrackView({ id }: { id: string }) {
           <p className="text-xs text-stone-500">Demo contact, fictional number</p>
         </section>
       )}
+
+      <MessagesPanel caseId={c.id} />
 
       <section className="rounded-2xl border-2 border-stone-400 bg-white p-4">
         <h2 className="mb-2 text-sm font-bold uppercase text-stone-600">Timeline</h2>

@@ -10,7 +10,7 @@ export type ServiceType =
   | "gaushala"
   | "snake_handler"
   | "police_spca";
-export type Channel = "web" | "sos" | "whatsapp" | "call" | "missed-call";
+export type Channel = "web" | "sos" | "whatsapp" | "call" | "missed-call" | "web_signal";
 // Citizen-facing pipeline, in order. The org-side states (dispatching, accepted, declined,
 // reassigned) sit between "triaged" and "request_sent" and count as "triaged" for the citizen.
 export const PIPELINE = [
@@ -91,6 +91,8 @@ export interface Report {
   location: Location;
   reporterContact?: string; // only if the reporter chose to share it
   fingerprint?: Fingerprint; // photo fingerprint for duplicate detection
+  // Set when a coordinator merged this report's own case into another. Lets "Undo merge" restore it.
+  mergedFrom?: { caseId: string; animalId: string };
   answers: Record<string, string>;
   createdAt: string; // ISO
 }
@@ -133,6 +135,19 @@ export interface Case {
   lng?: number;
   photoThumb?: string;
   verification?: Verification;
+  // A case within 20 m whose photo could not be compared. A coordinator confirms or dismisses it.
+  possibleDuplicateOf?: { caseId: string; distanceM: number };
+  // Set when the case was collected from the web (or pasted in), not reported by a person on the scene.
+  webSignal?: {
+    incidentId: string;
+    source: string;
+    publishedAt: string;
+    areaId: string | null;
+    accuracyM: number | null;
+    geoConfidence: number;
+    language: string;
+    route: string;
+  };
   needsHumanConfirm: boolean; // Tier 2 when confidence is below 0.75
   status: CaseStatus;
   requestSentAt?: string; // set when the generated request is sent (simulated)
@@ -175,7 +190,7 @@ export interface Contact {
   available24x7: boolean;
 }
 
-export type Vehicle = "car" | "two-wheeler" | "pickup";
+export type Vehicle = "car" | "two-wheeler" | "pickup" | "none";
 
 export interface Volunteer {
   id: string;

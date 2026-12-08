@@ -1,3 +1,4 @@
+import { getRegisteredOrgs, type RegisteredOrg } from "./orgAccounts";
 import type { Contact, Organization, ServiceType } from "./types";
 
 // Seeded demo data. All names are placeholders and all phone numbers are fictional.
@@ -66,21 +67,58 @@ export interface DirectoryEntry {
   type: ServiceType;
 }
 
-export function directory(): DirectoryEntry[] {
-  return contacts.flatMap((contact) => {
-    const org = organizations.find((o) => o.id === contact.orgId);
+// Bengaluru centre: registered orgs have no coordinates yet, so GPS matching treats them as central.
+const CITY_CENTRE = { lat: 12.9716, lng: 77.5946 };
+
+function fromRegistered(r: RegisteredOrg): { org: Organization; contact: Contact } {
+  return {
+    org: { id: r.id, name: r.name, type: r.type, area: r.serviceArea, verified: r.verified },
+    contact: {
+      id: `k-${r.id}`,
+      orgId: r.id,
+      name: r.contactPerson,
+      role: "Contact person",
+      phone: r.phone,
+      areas: r.serviceArea
+        .toLowerCase()
+        .split(/[,;]/)
+        .map((x) => x.trim())
+        .filter(Boolean),
+      lat: CITY_CENTRE.lat,
+      lng: CITY_CENTRE.lng,
+      available24x7: r.open24x7,
+      hours: r.open24x7 ? ALL_DAY : "Business hours",
+      services: [`Handles ${r.species.join(", ")}`, r.kennels > 0 ? `${r.kennels} kennels` : "No kennels listed"],
+    },
+  };
+}
+
+// Seeded directory plus any organization registered in this browser. Pending orgs are included
+// (flagged verified: false) so the org side can see them; routing and the citizen list skip them.
+export function allOrganizations(regs: RegisteredOrg[] = getRegisteredOrgs()): Organization[] {
+  return [...organizations, ...regs.map((r) => fromRegistered(r).org)];
+}
+
+export function allContacts(regs: RegisteredOrg[] = getRegisteredOrgs()): Contact[] {
+  return [...contacts, ...regs.map((r) => fromRegistered(r).contact)];
+}
+
+export function getOrg(id: string): Organization | undefined {
+  return allOrganizations().find((o) => o.id === id);
+}
+
+export function getContact(id: string | undefined): Contact | undefined {
+  return id ? allContacts().find((c) => c.id === id) : undefined;
+}
+
+export function directory(regs: RegisteredOrg[] = getRegisteredOrgs()): DirectoryEntry[] {
+  const orgs = allOrganizations(regs);
+  return allContacts(regs).flatMap((contact) => {
+    const org = orgs.find((o) => o.id === contact.orgId);
     return org ? [{ contact, org, type: org.type }] : [];
   });
 }
 
 export function telHref(phone: string): string {
   return `tel:${phone.replace(/\s/g, "")}`;
-}
-
-export function getOrg(id: string): Organization | undefined {
-  return organizations.find((o) => o.id === id);
-}
-
-export function getContact(id: string | undefined): Contact | undefined {
-  return contacts.find((c) => c.id === id);
 }

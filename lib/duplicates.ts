@@ -127,23 +127,43 @@ export interface DuplicateMatch {
   similarity: number;
 }
 
-// Returns the best duplicate (nearby AND photo similarity above 70%), or null to create a new case.
+// "merge": near AND the photos match at 70% or above. "possible": a case is within 20 m but the
+// photos cannot be compared (a report without a photo, or a case without one), so a person decides.
+export type DuplicateResult =
+  | ({ kind: "merge" } & DuplicateMatch)
+  | { kind: "possible"; case: Case; distanceM: number }
+  | null;
+
 export function findDuplicate(
   lat: number | undefined,
   lng: number | undefined,
   fp: Fingerprint | undefined,
   cases: Case[],
   reports: Report[],
-): DuplicateMatch | null {
-  if (lat === undefined || lng === undefined || !fp) return null;
+): DuplicateResult {
+  if (lat === undefined || lng === undefined) return null;
+
+  // Step 1: location only. Photos are never compared for cases that are not within 20 m.
+  const candidates = nearbyCandidates(lat, lng, cases);
+  if (candidates.length === 0) return null;
+
+  // Step 2: compare photos, but only for those candidates.
   let best: DuplicateMatch | null = null;
-  for (const cand of nearbyCandidates(lat, lng, cases)) {
-    const prints = reports.filter((r) => cand.case.reportIds.includes(r.id) && r.fingerprint).map((r) => r.fingerprint!);
-    if (prints.length === 0) continue; // nothing to compare the photo with
+  let uncomparable: Candidate | null = null;
+  for (const cand of candidates) {
+    const prints = reports
+      .filter((r) => cand.case.reportIds.includes(r.id) && r.fingerprint)
+      .map((r) => r.fingerprint!);
+    if (!fp || prints.length === 0) {
+      uncomparable ??= cand; // nearest first, so this is the closest one
+      continue;
+    }
     const sim = Math.max(...prints.map((p) => similarity(fp, p)));
-    if (sim > SIMILAR_PERCENT && (!best || sim > best.similarity)) {
+    if (sim >= SIMILAR_PERCENT && (!best || sim > best.similarity)) {
       best = { case: cand.case, distanceM: cand.distanceM, similarity: sim };
     }
   }
-  return best;
+  if (best) return { kind: "merge", ...best };
+  if (uncomparable) return { kind: "possible", case: uncomparable.case, distanceM: uncomparable.distanceM };
+  return null; // photos were compared and are different animals
 }

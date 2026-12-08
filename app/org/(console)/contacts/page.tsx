@@ -2,9 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { directory, SERVICE_LABEL, TYPE_ORDER, telHref } from "@/lib/contacts";
+import { useRegisteredOrgs } from "@/lib/orgAccounts";
 import type { ServiceType } from "@/lib/types";
-
-const entries = directory();
 
 function CopyButton({ text }: { text: string }) {
   const [done, setDone] = useState(false);
@@ -27,6 +26,8 @@ function CopyButton({ text }: { text: string }) {
 export default function ContactsPage() {
   const [type, setType] = useState<ServiceType | "all">("all");
   const [query, setQuery] = useState("");
+  const regs = useRegisteredOrgs();
+  const entries = useMemo(() => directory(regs), [regs]);
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -41,7 +42,7 @@ export default function ContactsPage() {
             .includes(q),
       )
       .sort((a, b) => TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || a.org.name.localeCompare(b.org.name));
-  }, [type, query]);
+  }, [entries, type, query]);
 
   return (
     <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-8">
@@ -80,9 +81,16 @@ export default function ContactsPage() {
                   {contact.name} · {contact.role}
                 </p>
               </div>
-              <span className="shrink-0 rounded-full bg-stone-900 px-2.5 py-1 text-xs font-bold text-white">
-                {SERVICE_LABEL[t]}
-              </span>
+              <div className="flex shrink-0 flex-col items-end gap-1">
+                <span className="rounded-full bg-stone-900 px-2.5 py-1 text-xs font-bold text-white">
+                  {SERVICE_LABEL[t]}
+                </span>
+                {!org.verified && (
+                  <span className="rounded-full bg-amber-200 px-2 py-0.5 text-[11px] font-bold text-amber-950">
+                    Pending verification
+                  </span>
+                )}
+              </div>
             </div>
             <dl className="grid grid-cols-[64px_1fr] gap-y-1 text-sm">
               <dt className="text-stone-500">Area</dt>

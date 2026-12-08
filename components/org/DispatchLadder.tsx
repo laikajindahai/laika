@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { etaMinutes, rankVolunteers, VEHICLE_LABEL } from "@/lib/dispatch";
+import { addNotification } from "@/lib/notifications";
 import { updateCase } from "@/lib/store";
 import { startPoint } from "@/lib/tracking";
 import { isOpen, statusRank, type Case, type Volunteer } from "@/lib/types";
@@ -56,6 +57,13 @@ export default function DispatchLadder({ c }: { c: Case }) {
     } else if (!accepts && left <= 0) {
       setResults((r) => [...r, "no_response"]);
       updateCase(c.id, {}, { text: `Offered to ${v.name}: no response`, internal: true });
+      addNotification({
+        audience: "org",
+        caseId: c.id,
+        type: "rescuer_declined",
+        title: `${v.name} did not respond`,
+        body: "The offer expired. Moving to the next rescuer on the ladder.",
+      });
       if (idx + 1 < queue.length) {
         setIdx(idx + 1);
         setLeft(COUNTDOWN);

@@ -7,8 +7,17 @@ import { detectSpecies, questionsFor, triage, SPECIES_EMOJI } from "@/lib/triage
 import { addReport, getSnapshotData, mergeReport, type NewReport } from "@/lib/store";
 import { findDuplicate, fingerprintFile } from "@/lib/duplicates";
 import { addMyReport } from "@/lib/myReports";
+import { useVoiceField } from "@/lib/useSpeech";
+import ChatIntake, { type ChatData } from "@/components/citizen/ChatIntake";
+import { MicButton, VoicePanel } from "@/components/citizen/Voice";
+import LocationBlock from "@/components/citizen/LocationBlock";
 
 type Step = "form" | "questions" | "analyzing" | "duplicate";
+type Mode = "form" | "chat";
+
+// Which follow-up question ids the chat's "moving or in danger" answer can fill.
+const MOVE_IDS = new Set(["mobile", "stand", "fly"]);
+const DANGER_IDS = new Set(["danger", "road"]);
 
 const BTN = "w-full rounded-2xl p-5 text-xl font-extrabold";
 
@@ -54,10 +63,13 @@ function ReportFlow() {
   const [phone, setPhone] = useState("");
   const [demoLoc, setDemoLoc] = useState("");
   const [geo, setGeo] = useState<{ lat: number; lng: number } | null>(null);
-  const [geoMsg, setGeoMsg] = useState("");
   const [qIndex, setQIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [outcome, setOutcome] = useState<{ caseId: string; merged: boolean } | null>(null);
+  const [mode, setMode] = useState<Mode>("form");
+  const [lang, setLang] = useState("en-IN");
+  // Speech fills the description box and leaves it editable.
+  const voice = useVoiceField(lang, () => description, setDescription);
 
   const species = detectSpecies(description, file?.name);
   const questions = questionsFor(species);
@@ -73,44 +85,37 @@ function ReportFlow() {
     return () => clearTimeout(t);
   }, [step, outcome, router]);
 
-  function useMyLocation() {
-    if (!navigator.geolocation) {
-      setGeoMsg("Location not available. Type a landmark instead.");
-      return;
-    }
-    setGeoMsg("Finding you…");
-    navigator.geolocation.getCurrentPosition(
-      (p) => {
-        setGeo({ lat: p.coords.latitude, lng: p.coords.longitude });
-        setGeoMsg("");
-      },
-      () => setGeoMsg("Could not get location. Type a landmark instead."),
-      { timeout: 8000, enableHighAccuracy: true },
-    );
+  interface Submission {
+    description: string;
+    file: File | null;
+    landmark: string;
+    phone: string;
+    point: { lat: number; lng: number } | null;
+    answers: Record<string, string>;
   }
 
-  async function finish(finalAnswers: Record<string, string>) {
+  // One pipeline for both the form and the chat: duplicate check, then triage, then save.
+  async function submit(p: Submission) {
     setStep("analyzing");
-    const point = demoPoint ?? geo; // the demo override wins, so one laptop can test duplicates
-    const location = { lat: point?.lat, lng: point?.lng, landmark: landmark.trim() };
-    const [photoThumb, fingerprint] = file
-      ? await Promise.all([makeThumb(file), fingerprintFile(file)])
+    const location = { lat: p.point?.lat, lng: p.point?.lng, landmark: p.landmark.trim() };
+    const [photoThumb, fingerprint] = p.file
+      ? await Promise.all([makeThumb(p.file), fingerprintFile(p.file)])
       : [undefined, undefined];
     const input: NewReport = {
-      description,
-      photoName: file?.name,
+      description: p.description,
+      photoName: p.file?.name,
       photoThumb,
       fingerprint,
       location,
-      reporterContact: phone.trim() || undefined,
-      answers: finalAnswers,
+      reporterContact: p.phone.trim() || undefined,
+      answers: p.answers,
       channel: sos ? "sos" : "web",
     };
 
     // Step 1 location (within 20 m), step 2 photo (similarity above 70%).
     const snap = getSnapshotData();
     const dup = findDuplicate(location.lat, location.lng, fingerprint, snap.cases, snap.reports);
-    if (dup) {
+    if (dup?.kind === "merge") {
       const merged = mergeReport(dup.case.id, input, { distanceM: dup.distanceM, similarity: dup.similarity });
       if (merged) {
         addMyReport(merged.reportId);
@@ -119,10 +124,33 @@ function ReportFlow() {
       }
     }
 
-    const result = triage({ description, fileName: file?.name, answers: finalAnswers, location, sos });
-    const created = addReport(input, result);
+    const result = triage({ description: p.description, fileName: p.file?.name, answers: p.answers, location, sos });
+    // A nearby case whose photo could not be compared is flagged for a coordinator, never auto-merged.
+    const created = addReport(
+      input,
+      result,
+      dup?.kind === "possible" ? { possibleDuplicate: { caseId: dup.case.id, distanceM: dup.distanceM } } : undefined,
+    );
     addMyReport(created.reportId);
     setOutcome({ caseId: created.case.id, merged: false });
+  }
+
+  async function finish(finalAnswers: Record<string, string>) {
+    // the demo location wins over GPS, so one laptop can test duplicates
+    await submit({ description, file, landmark, phone, point: demoPoint ?? geo, answers: finalAnswers });
+  }
+
+  // Chat answers fill the same fields. Movement and danger fill the matching follow-up questions.
+  function onChatSubmit(d: ChatData) {
+    const answers: Record<string, string> = {};
+    for (const q of questionsFor(detectSpecies(d.description, d.file?.name))) {
+      if (MOVE_IDS.has(q.id)) {
+        answers[q.id] = d.movement === "moving" ? "yes" : d.movement === "not_moving" ? "no" : "unsure";
+      } else if (DANGER_IDS.has(q.id)) {
+        answers[q.id] = d.movement === "danger" ? "yes" : d.movement === "moving" ? "no" : "unsure";
+      }
+    }
+    void submit({ description: d.description, file: d.file, landmark: d.landmark, phone: "", point: d.point, answers });
   }
 
   function answer(qid: string, value: string) {
@@ -179,7 +207,42 @@ function ReportFlow() {
 
   const canContinue = Boolean(file) || description.trim().length > 0;
 
+  const toggle = (
+    <div className="flex gap-2 px-5 pt-3">
+      {(["form", "chat"] as const).map((m) => (
+        <button
+          key={m}
+          type="button"
+          aria-pressed={mode === m}
+          onClick={() => {
+            voice.stop();
+            setMode(m);
+          }}
+          className={`flex-1 rounded-2xl border-2 border-stone-950 py-3 text-lg font-extrabold ${
+            mode === m ? "bg-stone-950 text-white" : "bg-white"
+          }`}
+        >
+          {m === "form" ? "Form" : "Chat"}
+        </button>
+      ))}
+    </div>
+  );
+
+  if (mode === "chat") {
+    return (
+      <div className="flex flex-1 flex-col">
+        {toggle}
+        {sos && (
+          <p className="mx-5 mt-3 rounded-xl bg-red-700 p-3 font-bold text-white">SOS: this goes to the top of the queue.</p>
+        )}
+        <ChatIntake lang={lang} onLang={setLang} onSubmit={onChatSubmit} />
+      </div>
+    );
+  }
+
   return (
+    <>
+    {toggle}
     <div className="flex flex-col gap-4 p-5">
       {sos && (
         <p className="rounded-xl bg-red-700 p-3 font-bold text-white">SOS: this goes to the top of the queue.</p>
@@ -197,28 +260,26 @@ function ReportFlow() {
         />
       </label>
 
-      <textarea
-        value={description}
-        onChange={(e) => setDescription(e.target.value)}
-        rows={3}
-        placeholder="What do you see?"
-        className="rounded-2xl border-2 border-stone-500 bg-white p-4 text-lg"
-      />
+      <div className="flex items-start gap-2">
+        <textarea
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+          rows={3}
+          placeholder="What do you see?"
+          className="min-w-0 flex-1 rounded-2xl border-2 border-stone-500 bg-white p-4 text-lg"
+        />
+        <MicButton v={voice} />
+      </div>
+      <VoicePanel v={voice} lang={lang} onLang={setLang} />
 
-      <button
-        type="button"
-        onClick={useMyLocation}
-        className={`${BTN} ${geo ? "bg-emerald-700 text-white" : "border-2 border-stone-950 bg-white"}`}
-      >
-        {geo ? `📍 Location shared (${geo.lat.toFixed(3)}, ${geo.lng.toFixed(3)})` : "📍 Use my location"}
-      </button>
-      {geoMsg && <p className="text-sm font-bold text-red-800">{geoMsg}</p>}
-
-      <input
-        value={landmark}
-        onChange={(e) => setLandmark(e.target.value)}
-        placeholder="Landmark (for example: next to the bus stop)"
-        className="rounded-2xl border-2 border-stone-500 bg-white p-4 text-lg"
+      <LocationBlock
+        geo={geo}
+        setGeo={setGeo}
+        landmark={landmark}
+        setLandmark={setLandmark}
+        demoLoc={demoLoc}
+        setDemoLoc={setDemoLoc}
+        demoPoint={demoPoint}
       />
 
       <input
@@ -230,23 +291,10 @@ function ReportFlow() {
         className="rounded-2xl border-2 border-stone-500 bg-white p-4 text-lg"
       />
 
-      <div>
-        <input
-          value={demoLoc}
-          onChange={(e) => setDemoLoc(e.target.value)}
-          placeholder="Demo location: lat,lng (for testing)"
-          className="w-full rounded-xl border border-dashed border-stone-400 bg-stone-50 p-3 text-sm"
-        />
-        {demoLoc && (
-          <p className={`mt-1 text-xs font-semibold ${demoPoint ? "text-emerald-800" : "text-red-800"}`}>
-            {demoPoint ? "Using the demo location instead of GPS." : "Use the form 12.9177, 77.6233"}
-          </p>
-        )}
-      </div>
-
       <button
         disabled={!canContinue}
         onClick={() => {
+          voice.stop();
           setQIndex(0);
           setAnswers({});
           setStep("questions");
@@ -259,6 +307,7 @@ function ReportFlow() {
         No account needed. Demo tip: mention dog, cow, kitten, bird or snake.
       </p>
     </div>
+    </>
   );
 }
 

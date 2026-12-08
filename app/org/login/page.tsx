@@ -1,3 +1,4 @@
+import Link from "next/link";
 import LoginForm from "./LoginForm";
 
 export default function OrgLoginPage() {
@@ -7,6 +8,9 @@ export default function OrgLoginPage() {
         <h1 className="mb-1 text-xl font-extrabold">PawAlert Org</h1>
         <p className="mb-5 text-sm text-stone-600">Rescue coordinators only.</p>
         <LoginForm />
+        <Link href="/org/register" className="mt-5 block text-center text-sm font-semibold underline">
+          Register your organization
+        </Link>
       </div>
     </main>
   );

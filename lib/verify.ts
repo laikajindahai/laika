@@ -8,7 +8,7 @@ import type { Case, Report, Verification, VerificationLabel, VerifySignal } from
 
 const HOUR = 3_600_000;
 const BENGALURU = { latMin: 12.7, latMax: 13.2, lngMin: 77.3, lngMax: 77.9 };
-const INJURY = /\b(injur\w*|bleed\w*|blood|wound\w*|limp\w*|hurt|hit|broken|fracture\w*|sick|weak|thin|trapped|stuck|tangled|poison\w*|bite|bitten|accident|collision)\b/i;
+const INJURY = /\b(injur\w*|bleed\w*|blood|wound\w*|limp\w*|hurt|hit|broken|fracture\w*|sick|weak|thin|trapped|stuck|tangled|poison\w*|bite|bitten|accident|collision|khoon|ghayal|chot|raktha)\b|खून|घायल|चोट|ರಕ್ತ|ಗಾಯ/i;
 
 export interface VerifyInput {
   description: string;

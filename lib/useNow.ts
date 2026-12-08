@@ -21,3 +21,9 @@ export function formatWait(fromIso: string, now: number | null): string {
   if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m`;
   return `${m}:${String(s).padStart(2, "0")}`;
 }
+
+export function formatAgo(iso: string, now: number | null): string {
+  if (now === null) return "";
+  const mins = Math.max(0, Math.round((now - new Date(iso).getTime()) / 60_000));
+  return mins < 1 ? "just now" : mins < 60 ? `${mins} min ago` : `${Math.round(mins / 60)} h ago`;
+}

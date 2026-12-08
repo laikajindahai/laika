@@ -1,4 +1,4 @@
-import { contacts, getOrg } from "./contacts";
+import { allContacts, allOrganizations } from "./contacts";
 import type { Contact, Location, ServiceType, Species, Urgency } from "./types";
 
 // Case -> service routing (PRD 8.1, 33): the right service by type, then the nearest contact.
@@ -41,7 +41,12 @@ export interface ServiceMatch {
 
 // Best contact of the given type: nearest by GPS when we have it, else by landmark area words.
 export function matchService(serviceType: ServiceType, loc: Location): ServiceMatch {
-  const pool = contacts.filter((c) => getOrg(c.orgId)?.type === serviceType);
+  // Only verified organizations are routed to; "Pending verification" ones wait for approval.
+  const orgs = allOrganizations();
+  const pool = allContacts().filter((c) => {
+    const org = orgs.find((o) => o.id === c.orgId);
+    return org?.type === serviceType && org.verified;
+  });
   const hasGps = loc.lat !== undefined && loc.lng !== undefined;
 
   if (hasGps) {

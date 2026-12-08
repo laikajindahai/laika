@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 import OrgNav from "@/components/org/OrgNav";
+import NotificationEngine from "@/components/notifications/NotificationEngine";
+import Toaster from "@/components/notifications/Toaster";
 
 export default function ConsoleLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -9,6 +11,8 @@ export default function ConsoleLayout({ children }: { children: React.ReactNode 
         <OrgNav />
       </Suspense>
       {children}
+      <NotificationEngine />
+      <Toaster audience="org" />
     </div>
   );
 }

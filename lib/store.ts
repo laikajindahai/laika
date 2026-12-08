@@ -1,10 +1,14 @@
 import { useEffect, useSyncExternalStore } from "react";
-import { contacts, getContact, getOrg } from "./contacts";
+import { allContacts, allOrganizations, getContact, getOrg, SERVICE_LABEL } from "./contacts";
+import { etaMinutes, VEHICLE_LABEL } from "./dispatch";
+import { addNotification, removeNotifications } from "./notifications";
 import { buildSeed } from "./mockData";
 import { readMyReportIds } from "./myReports";
-import { distanceKm, matchService } from "./routing";
-import { SPECIES_LABEL, triage, type TriageResult } from "./triage";
-import { verifyReport } from "./verify";
+import { distanceKm, matchService, routeService } from "./routing";
+import { startPoint } from "./tracking";
+import { pickScript, SPECIES_LABEL, triage, type TriageResult } from "./triage";
+import { areaName, speciesFromGroup, urgencyFromScraper, type WebIncident } from "./webSignals";
+import { isFlagged, verifyReport } from "./verify";
 import type {
   Animal,
   Case,
@@ -17,7 +21,9 @@ import type {
   TimelineEvent,
   Urgency,
   Verification,
+  Volunteer,
 } from "./types";
+import { isOpen, statusRank } from "./types";
 
 // localStorage-backed store, seeded from mockData. Client-only: every function that touches
 // storage must run in an event handler or effect, never during server render.
@@ -161,7 +167,11 @@ function makeAnimal(result: TriageResult, animalId: string, reportId: string, ca
 }
 
 // Creates the Animal, Report and Case together so the org queue shows it at once.
-export function addReport(input: NewReport, result: TriageResult): { case: Case; reportId: string } {
+export function addReport(
+  input: NewReport,
+  result: TriageResult,
+  opts?: { possibleDuplicate?: { caseId: string; distanceM: number } },
+): { case: Case; reportId: string } {
   const data = load();
   const now = new Date().toISOString();
   const stamp = Date.now().toString(36);
@@ -179,12 +189,32 @@ export function addReport(input: NewReport, result: TriageResult): { case: Case;
   });
   const c = makeCase(report, result, caseId, now, verification);
   const animal = makeAnimal(result, animalId, reportId, caseId, now);
+  const dupe = opts?.possibleDuplicate;
+  if (dupe) {
+    // Close to another case but the photo could not be compared: flag it, never auto-merge.
+    c.possibleDuplicateOf = dupe;
+    animal.timeline.push({
+      at: now,
+      event: `Possible duplicate of #${dupe.caseId}: ${dupe.distanceM.toFixed(1)} m away, no photo comparison was possible`,
+      internal: true,
+    });
+  }
 
   save({
     animals: [...data.animals, animal],
     reports: [...data.reports, report],
     cases: [...data.cases, c],
   });
+  notifyNewCase(c);
+  if (dupe) {
+    addNotification({
+      audience: "org",
+      caseId: c.id,
+      type: "possible_duplicate",
+      title: `Possible duplicate of #${dupe.caseId}`,
+      body: `${dupe.distanceM.toFixed(0)} m from an open case, and the photo could not be compared. Confirm or dismiss.`,
+    });
+  }
   return { case: c, reportId };
 }
 
@@ -228,6 +258,20 @@ export function mergeReport(
     reports: [...data.reports, report],
     cases: data.cases.map((c) => (c.id === caseId ? next : c)),
   });
+  addNotification({
+    audience: "citizen",
+    caseId,
+    type: "merged",
+    title: "Report merged",
+    body: "This animal is already being handled. Your report was added to the existing case.",
+  });
+  addNotification({
+    audience: "org",
+    caseId,
+    type: "merged_report",
+    title: "Citizen added a report",
+    body: `Merged automatically: ${meta.distanceM.toFixed(0)} m away, photo similarity ${meta.similarity}%.`,
+  });
   return { case: next, reportId };
 }
 
@@ -243,6 +287,7 @@ export function undoMerge(caseId: string): void {
   const animals = [...data.animals];
   const cases = [...data.cases];
   const base = Date.now().toString(36);
+  const fresh: Case[] = []; // restored cases that never existed on their own, so they need notifications
 
   extraIds.forEach((rid, i) => {
     const ri = reports.findIndex((r) => r.id === rid);
@@ -255,13 +300,16 @@ export function undoMerge(caseId: string): void {
       location: r.location,
       sos: r.channel === "sos",
     });
-    const animalId = `a-${base}${i}`;
-    const newCaseId = `c-${base}${i}`;
-    const moved: Report = { ...r, animalId };
+    // A case a coordinator merged keeps its original ids, so its notifications come back with it.
+    const animalId = r.mergedFrom?.animalId ?? `a-${base}${i}`;
+    const newCaseId = r.mergedFrom?.caseId ?? `c-${base}${i}`;
+    const moved: Report = { ...r, animalId, mergedFrom: undefined };
     reports[ri] = moved;
     animals.push(makeAnimal(result, animalId, rid, newCaseId, now));
     const verification = verifyReport(moved, { now: Date.now(), reports, selfId: rid });
-    cases.push(makeCase(moved, result, newCaseId, r.createdAt, verification));
+    const restored = makeCase(moved, result, newCaseId, r.createdAt, verification);
+    cases.push(restored);
+    if (!r.mergedFrom) fresh.push(restored);
   });
 
   const ti = animals.findIndex((a) => a.id === target.animalId);
@@ -273,6 +321,9 @@ export function undoMerge(caseId: string): void {
   const ci = cases.findIndex((c) => c.id === caseId);
   cases[ci] = { ...target, reportIds: [target.reportIds[0]], updatedAt: now };
   save({ animals, reports, cases });
+  // The merge no longer applies: drop its notifications, and give auto-merged reports their own.
+  removeNotifications((n) => n.caseId === caseId && (n.type === "merged" || n.type === "merged_report"));
+  fresh.forEach(notifyNewCase);
 }
 
 export type EventInput = string | { text: string; internal?: boolean };
@@ -291,6 +342,7 @@ export function updateCase(id: string, patch: Partial<Omit<Case, "id">>, ...even
     ? data.animals.map((a) => (a.id === next.animalId ? { ...a, timeline: [...a.timeline, ...added] } : a))
     : data.animals;
   save({ ...data, animals, cases: data.cases.map((c) => (c.id === id ? next : c)) });
+  notifyTransitions(target, next);
   return next;
 }
 
@@ -304,6 +356,243 @@ export function setVerificationDecision(id: string, decision: "genuine" | "fake"
     { verification: { ...c.verification, decision: { by, decision, at: new Date().toISOString() } } },
     { text: decision === "genuine" ? `Marked genuine by ${by}` : `Flagged as fake by ${by}`, internal: true },
   );
+  if (decision === "fake") {
+    addNotification({
+      audience: "org",
+      caseId: id,
+      type: "flagged",
+      title: `Case flagged as fake: ${c.label}`,
+      body: `${c.landmark} was flagged by ${by} and hidden from the queue.`,
+    });
+  }
+}
+
+// A coordinator confirms a "possible duplicate": the flagged case is folded into the other one.
+export function mergeCaseInto(sourceId: string, targetId: string): void {
+  const data = load();
+  const s = data.cases.find((c) => c.id === sourceId);
+  const t = data.cases.find((c) => c.id === targetId);
+  if (!s || !t || s.id === t.id) return;
+  const now = new Date().toISOString();
+  const moving = new Set(s.reportIds);
+  const dist = s.possibleDuplicateOf?.distanceM;
+  const events: TimelineEvent[] = [
+    { at: now, event: "Additional report received" },
+    {
+      at: now,
+      event: `Merged by a coordinator after review${dist !== undefined ? `: ${dist.toFixed(1)} m away` : ""}, no photo comparison was possible`,
+      internal: true,
+    },
+  ];
+  save({
+    animals: data.animals
+      .filter((a) => a.id !== s.animalId)
+      .map((a) =>
+        a.id === t.animalId ? { ...a, reportIds: [...a.reportIds, ...s.reportIds], timeline: [...a.timeline, ...events] } : a,
+      ),
+    reports: data.reports.map((r) =>
+      moving.has(r.id) ? { ...r, animalId: t.animalId, mergedFrom: { caseId: s.id, animalId: s.animalId } } : r,
+    ),
+    cases: data.cases
+      .filter((c) => c.id !== sourceId)
+      .map((c) =>
+        c.id === targetId
+          ? { ...c, reportIds: [...c.reportIds, ...s.reportIds], photoThumb: c.photoThumb ?? s.photoThumb, updatedAt: now }
+          : c,
+      ),
+  });
+  addNotification({
+    audience: "citizen",
+    caseId: targetId,
+    type: "merged",
+    title: "Report merged",
+    body: "This animal is already being handled. Your report was added to the existing case.",
+  });
+  addNotification({
+    audience: "org",
+    caseId: targetId,
+    type: "merged_report",
+    title: "Possible duplicate merged",
+    body: `${s.label} at ${s.landmark} was merged into this case.`,
+  });
+}
+
+export function dismissDuplicate(caseId: string): void {
+  updateCase(caseId, { possibleDuplicateOf: undefined }, { text: "Not a duplicate (confirmed by a coordinator)", internal: true });
+}
+
+// ---- Web signals ----
+
+// Adds a candidate collected from the web (or pasted in) to the queue. It is never trusted on its
+// own: low confidence and a "Needs review" label hold it for a person to confirm, and nothing is
+// dispatched until then. Returns null when this signal is already in the queue.
+export function addWebSignal(incident: WebIncident): Case | null {
+  const data = load();
+  if (data.cases.some((c) => c.webSignal?.incidentId === incident.id)) return null;
+  // The same text is the same signal, even if a pasted copy carries a different timestamp.
+  if (data.reports.some((r) => r.channel === "web_signal" && r.description === incident.text)) return null;
+
+  const nowMs = Date.now();
+  const now = new Date(nowMs).toISOString();
+  const published = new Date(Math.min(Date.parse(incident.published_at) || nowMs, nowMs)).toISOString();
+  const stamp = `${nowMs.toString(36)}${Math.floor(Math.random() * 1296).toString(36)}`;
+  const animalId = `a-${stamp}`;
+  const reportId = `r-${stamp}`;
+  const caseId = `c-${stamp}`;
+
+  const location = {
+    lat: incident.geo.lat ?? undefined,
+    lng: incident.geo.lon ?? undefined,
+    landmark: areaName(incident.geo.area_id),
+  };
+  const base = triage({ description: incident.text, answers: {}, location });
+  const species = base.species === "other" ? speciesFromGroup(incident.species) : base.species;
+  const fromScraper = urgencyFromScraper(incident.classification.urgency);
+  const urgency = URGENCY_RANK[fromScraper] < URGENCY_RANK[base.urgency] ? fromScraper : base.urgency;
+  const terms = [...incident.classification.animal_hits, ...incident.classification.situation_hits]
+    .map((h) => h.term)
+    .slice(0, 4);
+  const parameters = [
+    "Web signal, not reported on the scene",
+    ...base.parameters,
+    ...(terms.length ? [`Matched: ${terms.join(", ")}`] : []),
+  ];
+  const excerpt = incident.text.replace(/\s+/g, " ").slice(0, 160);
+  const result: TriageResult = {
+    ...base,
+    species,
+    urgency,
+    confidence: Math.min(base.confidence, 0.6), // below 0.75, so a person confirms it first
+    parameters,
+    summary: `Web signal from ${incident.source}, ${published.slice(0, 10)}: "${excerpt}"`,
+    firstAidScriptId: pickScript(species, urgency, parameters),
+    serviceType: routeService(species, urgency, parameters),
+  };
+
+  const report = makeReport(
+    {
+      description: incident.text,
+      location,
+      answers: {},
+      channel: "web_signal",
+    },
+    reportId,
+    animalId,
+    now,
+  );
+  report.createdAt = published;
+
+  const verification: Verification = {
+    score: 45,
+    label: "Needs review",
+    signals: [
+      {
+        id: "web",
+        label: "Web signal",
+        points: 0,
+        max: 100,
+        passed: false,
+        reason: `Collected from ${incident.source}, not reported by a person on the scene. A coordinator must confirm it is real.`,
+      },
+    ],
+  };
+
+  const c = makeCase(report, result, caseId, published, verification);
+  c.webSignal = {
+    incidentId: incident.id,
+    source: incident.source,
+    publishedAt: published,
+    areaId: incident.geo.area_id,
+    accuracyM: incident.geo.accuracy_m,
+    geoConfidence: incident.geo.geo_confidence,
+    language: incident.classification.language,
+    route: incident.classification.route,
+  };
+  const animal = makeAnimal(result, animalId, reportId, caseId, now);
+  animal.timeline[0] = { at: now, event: `Web signal collected from ${incident.source}`, internal: true };
+
+  save({
+    animals: [...data.animals, animal],
+    reports: [...data.reports, report],
+    cases: [...data.cases, c],
+  });
+  addNotification({
+    audience: "org",
+    caseId,
+    type: "new_case",
+    title: `Web signal: ${c.label}`,
+    body: `${c.landmark}. Collected from the web. Confirm it is real before anyone is sent.`,
+  });
+  return c;
+}
+
+// ---- Allocation: assigning and moving rescuers ----
+
+// Gives a case to a rescuer. Same result as the dispatch ladder accepting.
+export function assignRescuer(caseId: string, v: Volunteer): void {
+  const c = getCase(caseId);
+  if (!c) return;
+  const from = c.lat !== undefined && c.lng !== undefined ? startPoint(v.id, v.distanceKm, c.lat, c.lng) : undefined;
+  const eta = etaMinutes(v);
+  updateCase(
+    caseId,
+    {
+      status: "on_the_way",
+      rescuer: { id: v.id, name: v.name, vehicle: v.vehicle, phone: v.phone },
+      startLat: from?.lat,
+      startLng: from?.lng,
+      acceptedAt: new Date().toISOString(),
+      etaSeconds: eta * 60,
+      etaMinutes: eta,
+    },
+    `Rescuer assigned: ${v.name}, ETA ${eta} min`,
+    "On the way",
+  );
+}
+
+// Human-approved preemption: the rescuer leaves a lower-priority case for a CRITICAL one.
+export function reassignRescuer(fromCaseId: string, toCaseId: string, v: Volunteer): void {
+  updateCase(
+    fromCaseId,
+    {
+      status: "triaged",
+      rescuer: undefined,
+      startLat: undefined,
+      startLng: undefined,
+      acceptedAt: undefined,
+      etaSeconds: undefined,
+      etaMinutes: undefined,
+    },
+    { text: `${v.name} reassigned to a more urgent case (approved by a coordinator)`, internal: true },
+    "Your rescuer was sent to a more urgent case. We are finding another.",
+  );
+  addNotification({
+    audience: "citizen",
+    caseId: fromCaseId,
+    type: "rescuer_reassigned",
+    title: "Rescuer reassigned",
+    body: "Your rescuer was sent to a more urgent case. We are finding another one for you.",
+  });
+  assignRescuer(toCaseId, v);
+}
+
+// Demo: six reports at once, so allocation under limited resources is visible.
+const SURGE = [
+  { description: "Dog hit by a car on Hosur Road, bleeding and cannot stand", photo: "dog-surge.jpg", landmark: "Hosur Road, Bommanahalli", lat: 12.91, lng: 77.623 },
+  { description: "Cow down on the highway near Electronic City, cannot stand", photo: "cow-surge.jpg", landmark: "Electronic City flyover", lat: 12.848, lng: 77.658 },
+  { description: "Kitten alone in a drain in Koramangala, thin and crying", photo: "kitten-surge.jpg", landmark: "5th Block, Koramangala", lat: 12.934, lng: 77.625 },
+  { description: "Kite tangled in manja on a terrace in Basavanagudi, injured wing", photo: "kite-surge.jpg", landmark: "Gandhi Bazaar, Basavanagudi", lat: 12.941, lng: 77.574 },
+  { description: "Dog limping badly near Indiranagar metro, in traffic", photo: "dog-limp-surge.jpg", landmark: "Indiranagar metro", lat: 12.979, lng: 77.641 },
+  { description: "Healthy dog resting near the park in Jayanagar, friendly", photo: "dog-park-surge.jpg", landmark: "Jayanagar 3rd Block park", lat: 12.9255, lng: 77.594 },
+];
+
+export function simulateSurge(): number {
+  for (const r of SURGE) {
+    const location = { lat: r.lat, lng: r.lng, landmark: r.landmark };
+    const result = triage({ description: r.description, fileName: r.photo, answers: {}, location });
+    addReport({ description: r.description, photoName: r.photo, location, answers: {}, channel: "web" }, result);
+  }
+  return SURGE.length;
 }
 
 // Pipeline steps an org sets by hand (arrived, rescued, closed).
@@ -325,7 +614,11 @@ export function applyAction(id: string, action: OrgAction): void {
   } else if (action === "decline") {
     updateCase(id, { status: "declined" }, { text: `Declined by ${who}`, internal: true });
   } else {
-    const pool = contacts.filter((k) => getOrg(k.orgId)?.type === c.serviceType);
+    const orgs = allOrganizations();
+    const pool = allContacts().filter((k) => {
+      const o = orgs.find((x) => x.id === k.orgId);
+      return o?.type === c.serviceType && o.verified;
+    });
     const at = pool.findIndex((k) => k.id === c.assignedContactId);
     const next = pool[(at + 1) % pool.length];
     const nextName = (next && getOrg(next.orgId)?.name) || "another organization";
@@ -347,6 +640,134 @@ export function rankCases(cases: Case[]): Case[] {
   return [...cases].sort(
     (a, b) => URGENCY_RANK[a.urgency] - URGENCY_RANK[b.urgency] || a.createdAt.localeCompare(b.createdAt),
   );
+}
+
+// ---- Notifications for case events ----
+
+function notifyNewCase(c: Case) {
+  const contact = getContact(c.assignedContactId);
+  const org = contact ? getOrg(contact.orgId) : undefined;
+  addNotification({
+    audience: "citizen",
+    caseId: c.id,
+    type: "received",
+    title: "Report received",
+    body: "We have your report and are checking it now.",
+  });
+  addNotification({
+    audience: "citizen",
+    caseId: c.id,
+    type: "triaged",
+    title: `Triaged: ${c.urgency}`,
+    body: "Follow the first-aid steps while help is arranged.",
+  });
+  if (org) {
+    addNotification({
+      audience: "citizen",
+      caseId: c.id,
+      type: "matched",
+      title: `Matched to ${org.name}`,
+      body: `${SERVICE_LABEL[c.serviceType]} will be asked to help.`,
+    });
+  }
+  addNotification({
+    audience: "org",
+    caseId: c.id,
+    type: "new_case",
+    title: `New ${c.urgency} case: ${c.label}`,
+    body: c.landmark,
+  });
+  if (c.needsHumanConfirm) {
+    addNotification(
+      {
+        audience: "org",
+        caseId: c.id,
+        type: "needs_confirm",
+        title: `Needs confirm: ${c.label}`,
+        body: `Confidence ${Math.round(c.confidence * 100)}% is below 75%. A person must confirm before dispatch.`,
+      },
+      { once: true },
+    );
+  }
+}
+
+function notifyTransitions(prev: Case, next: Case) {
+  const r = next.rescuer;
+  if (r && prev.rescuer?.id !== r.id) {
+    const eta = next.etaMinutes ?? 0;
+    addNotification({
+      audience: "citizen",
+      caseId: next.id,
+      type: "rescuer_assigned",
+      title: "Rescuer assigned",
+      body: `${r.name} is on the way. Vehicle: ${VEHICLE_LABEL[r.vehicle]}. Call: ${r.phone}. ETA ${eta} min.`,
+      callPhone: r.phone,
+    });
+    addNotification({
+      audience: "citizen",
+      caseId: next.id,
+      type: "on_the_way",
+      title: "On the way",
+      body: `Live ETA ${eta} min. Watch ${r.name} on the map.`,
+    });
+    addNotification({
+      audience: "org",
+      caseId: next.id,
+      type: "rescuer_accepted",
+      title: `${r.name} accepted the case`,
+      body: `ETA ${eta} min. ${next.label}, ${next.landmark}.`,
+    });
+  }
+  if (prev.status !== next.status && next.status === "arrived") {
+    addNotification({
+      audience: "citizen",
+      caseId: next.id,
+      type: "arrived",
+      title: "Rescuer arrived",
+      body: `${next.rescuer?.name ?? "Your rescuer"} is at the location.`,
+    });
+  }
+  if (prev.status !== next.status && next.status === "rescued") {
+    addNotification({
+      audience: "citizen",
+      caseId: next.id,
+      type: "rescued",
+      title: "Animal rescued",
+      body: "The animal has been rescued. Thank you for reporting.",
+    });
+  }
+}
+
+// Time-based org alerts. Run on an interval while the org side is open. Each fires once per case.
+export function checkOverdueCases(): void {
+  const now = Date.now();
+  for (const c of load().cases) {
+    if (!isOpen(c.status) || isFlagged(c)) continue;
+    if (c.urgency === "CRITICAL" && statusRank(c.status) < 3 && now - new Date(c.createdAt).getTime() > 2 * 60_000) {
+      addNotification(
+        {
+          audience: "org",
+          caseId: c.id,
+          type: "critical_waiting",
+          title: `CRITICAL case waiting: ${c.label}`,
+          body: `${c.landmark}. No rescuer yet after more than 2 minutes.`,
+        },
+        { once: true },
+      );
+    }
+    if (c.needsHumanConfirm) {
+      addNotification(
+        {
+          audience: "org",
+          caseId: c.id,
+          type: "needs_confirm",
+          title: `Needs confirm: ${c.label}`,
+          body: `Confidence ${Math.round(c.confidence * 100)}% is below 75%. A person must confirm before dispatch.`,
+        },
+        { once: true },
+      );
+    }
+  }
 }
 
 // ---- React hook ----

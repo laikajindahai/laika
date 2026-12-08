@@ -8,9 +8,14 @@ import { SERVICE_LABEL } from "@/lib/contacts";
 import { SPECIES_LABEL } from "@/lib/triage";
 import { effectiveLabel, isAwaitingReview, isFlagged, isQueueVisible } from "@/lib/verify";
 import { isOpen, STATUS_LABEL, type CaseStatus, type ServiceType, type Urgency } from "@/lib/types";
-import CapacityStrip from "@/components/org/CapacityStrip";
+import ResourceStrip from "@/components/org/ResourceStrip";
+import AllocationPlan from "@/components/org/AllocationPlan";
+import { buildPlan } from "@/lib/allocator";
+import { kennels } from "@/lib/capacity";
+import { allVolunteers, useRegisteredVolunteers } from "@/lib/volunteers";
 import NextActions, { pickNextActions } from "@/components/org/NextActions";
 import ActiveRescues from "@/components/org/ActiveRescues";
+import WebSignals from "@/components/org/WebSignals";
 import VerifyButtons from "@/components/org/VerifyButtons";
 import { VerificationBadge } from "@/components/org/badges";
 
@@ -33,6 +38,19 @@ export default function OrgPage() {
   const ranked = useMemo(() => (data ? rankCases(data.cases) : []), [data]);
   const next = useMemo(() => pickNextActions(ranked), [ranked]);
 
+  // Resource-aware allocation: recomputed every few seconds as waits and ETAs change.
+  const planNow = useNow(5000);
+  const registered = useRegisteredVolunteers();
+  const plan = useMemo(() => {
+    if (!data || planNow === null) return null;
+    return buildPlan({
+      cases: data.cases.filter((c) => !isFlagged(c)),
+      rescuers: allVolunteers(registered),
+      kennelsFree: kennels.reduce((n, k) => n + (k.total - k.used), 0),
+      now: planNow,
+    });
+  }, [data, registered, planNow]);
+
   if (!data) return <p className="p-8 text-stone-500">Loading…</p>;
 
   const review = ranked.filter(isAwaitingReview);
@@ -48,9 +66,11 @@ export default function OrgPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-6 py-8">
-      <CapacityStrip activeCases={active} />
+      <ResourceStrip activeCases={active} plan={plan} />
 
       <ActiveRescues cases={data.cases.filter((c) => !isFlagged(c))} now={now} />
+
+      <AllocationPlan plan={plan} />
 
       <section>
         <h2 className="mb-3 text-lg font-extrabold">Next actions</h2>
@@ -76,6 +96,8 @@ export default function OrgPage() {
           </ul>
         </section>
       )}
+
+      <WebSignals />
 
       <section>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
@@ -128,6 +150,9 @@ export default function OrgPage() {
                 />
                 <span className="font-semibold md:col-auto">
                   {SPECIES_LABEL[c.species]}
+                  {c.webSignal && (
+                    <span className="ml-2 rounded bg-sky-100 px-1.5 py-0.5 text-[11px] font-bold text-sky-900">Web</span>
+                  )}
                   {c.reportIds.length > 1 && (
                     <span className="ml-2 rounded bg-stone-200 px-1.5 py-0.5 text-[11px] font-bold">
                       ×{c.reportIds.length}

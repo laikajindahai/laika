@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { undoMerge, useStore } from "@/lib/store";
+import { useRouter } from "next/navigation";
+import { dismissDuplicate, mergeCaseInto, undoMerge, useStore } from "@/lib/store";
 import { useNow, formatWait } from "@/lib/useNow";
 import { getContact, getOrg, SERVICE_LABEL } from "@/lib/contacts";
 import { getScript } from "@/lib/firstAid";
@@ -22,6 +23,7 @@ import { effectiveLabel } from "@/lib/verify";
 export default function CaseDetail({ id }: { id: string }) {
   const data = useStore();
   const now = useNow(1000);
+  const router = useRouter();
   if (!data) return <p className="p-6 text-stone-600">Loading…</p>;
 
   const c = data.cases.find((x) => x.id === id);
@@ -84,6 +86,51 @@ export default function CaseDetail({ id }: { id: string }) {
         <span className="rounded-full bg-stone-900 px-3 py-1 text-sm font-bold text-white">{STATUS_LABEL[c.status]}</span>
         <PipelineButtons c={c} />
       </div>
+
+      {c.webSignal && (
+        <div className="mt-4 rounded-lg border border-sky-300 bg-sky-50 p-4 text-sm">
+          <p>
+            <b>Web signal.</b> Collected from {c.webSignal.source} (published{" "}
+            {new Date(c.webSignal.publishedAt).toLocaleString()}). It was not reported by a person on the scene, so
+            confirm it is real before anyone is sent.
+          </p>
+          <p className="mt-1 text-stone-700">
+            Location is approximate: {c.landmark}
+            {c.webSignal.accuracyM ? `, about ${c.webSignal.accuracyM} m` : ""}, confidence{" "}
+            {Math.round(c.webSignal.geoConfidence * 100)}%. Language: {c.webSignal.language}. Suggested help:{" "}
+            {c.webSignal.route.replace(/_/g, " ")}.
+          </p>
+        </div>
+      )}
+
+      {c.possibleDuplicateOf && (
+        <div className="mt-4 flex flex-wrap items-center gap-3 rounded-lg border border-amber-400 bg-amber-50 p-4">
+          <p className="min-w-0 flex-1 text-sm">
+            <b>Possible duplicate of #{c.possibleDuplicateOf.caseId}.</b> It is{" "}
+            {c.possibleDuplicateOf.distanceM.toFixed(1)} m away and the photo could not be compared, so it was not
+            merged automatically. A person decides.
+          </p>
+          <Link href={`/org/case/${c.possibleDuplicateOf.caseId}`} className="text-sm font-bold underline">
+            Open that case
+          </Link>
+          <button
+            onClick={() => {
+              const target = c.possibleDuplicateOf!.caseId;
+              mergeCaseInto(c.id, target);
+              router.push(`/org/case/${target}`);
+            }}
+            className="rounded-md bg-stone-950 px-4 py-2 text-sm font-bold text-white"
+          >
+            Merge into that case
+          </button>
+          <button
+            onClick={() => dismissDuplicate(c.id)}
+            className="rounded-md border border-stone-500 bg-white px-4 py-2 text-sm font-bold"
+          >
+            Not a duplicate
+          </button>
+        </div>
+      )}
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
         <div className="flex flex-col gap-4">

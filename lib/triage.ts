@@ -74,11 +74,12 @@ export function questionsFor(species: Species): Question[] {
 }
 
 const SPECIES_WORDS: [Species, RegExp][] = [
-  ["cow", /\b(cow|cattle|bull|calf|buffalo|ox)\b/],
-  ["snake", /\b(snake|cobra|python|viper)\b/],
-  ["bird", /\b(bird|kite|crow|pigeon|parrot|eagle|owl|manja|sparrow)\b/],
-  ["cat", /\b(cat|kitten|kitty)\b/],
-  ["dog", /\b(dog|puppy|pup|stray)\b/],
+  // Hindi and Kannada: transliterated words, plus the scripts (\b only works for ASCII).
+  ["cow", /\b(cow|cattle|bull|calf|buffalo|ox|gaay|gai|hasu)\b|गाय|ಹಸು/],
+  ["snake", /\b(snake|cobra|python|viper|saanp|saap|havu)\b|सांप|साँप|ಹಾವು/],
+  ["bird", /\b(bird|kite|crow|pigeon|parrot|eagle|owl|manja|sparrow|chidiya|pakshi|hakki)\b|चिड़िया|पक्षी|ಹಕ್ಕಿ/],
+  ["cat", /\b(cat|kitten|kitty|billi|bekku)\b|बिल्ली|ಬೆಕ್ಕು/],
+  ["dog", /\b(dog|puppy|pup|stray|kutta|kutte|kuttey|nayi)\b|कुत्ता|कुत्ते|ನಾಯಿ/],
 ];
 
 export function detectSpecies(description: string, fileName = ""): Species {
@@ -112,24 +113,24 @@ interface Signal {
 }
 
 const SIGNALS: Signal[] = [
-  { re: /\b(hit|accident|run over|crash|collision|knocked)\b/, score: 3, param: "Vehicle strike reported" },
-  { re: /\b(bleed|bleeding|blood)\b/, score: 2, param: "Bleeding reported" },
+  { re: /\b(hit|accident|run over|crash|collision|knocked|takkar|gaadi|gadi)\b|टक्कर|दुर्घटना|ಅಪಘಾತ/, score: 3, param: "Vehicle strike reported" },
+  { re: /\b(bleed|bleeding|blood|khoon|khun|raktha)\b|खून|रक्त|ರಕ್ತ/, score: 2, param: "Bleeding reported" },
   { re: /(can'?t|cannot|unable to) (stand|walk|move|get up)|\bparalys|\blying\b/, score: 3, param: "Cannot stand or move" },
   { re: /\b(unconscious|not moving|seizure|seizing|fits?|convuls\w*)\b/, score: 3, param: "Unresponsive or seizing" },
   { re: /\b(poison\w*|foam\w*|froth\w*)\b/, score: 3, param: "Possible poisoning signs" },
   { re: /\b(broken|fracture\w*|bone)\b/, score: 2, param: "Possible broken limb reported" },
-  { re: /\b(injur\w*|wound\w*|limp\w*|hurt|sick|weak|thin|maggot\w*)\b/, score: 1, param: "Injury or illness reported" },
+  { re: /\b(injur\w*|wound\w*|limp\w*|hurt|sick|weak|thin|maggot\w*|ghayal|zakhmi|chot|bimar|bimaar|gaaya)\b|घायल|ज़ख्मी|चोट|बीमार|ಗಾಯ/, score: 1, param: "Injury or illness reported" },
   { re: /\b(alone|abandon\w*|orphan\w*|crying)\b/, score: 1, param: "Young or alone, reported" },
-  { re: /\b(road|highway|traffic|junction|flyover)\b/, score: 1, param: "Near traffic" },
+  { re: /\b(road|highway|traffic|junction|flyover|sadak|raasta|rasta|raste)\b|सड़क|रास्ता|ರಸ್ತೆ/, score: 1, param: "Near traffic" },
 ];
 const CRUELTY = /\b(cruelty|beaten|beating|abuse\w*|tortur\w*|tied up|chained|starv\w*|thrown|stoned|burnt)\b/;
-const DEAD = /\b(dead|carcass|died|corpse)\b/;
+const DEAD = /\b(dead|carcass|died|corpse|mar gaya|mara hua)\b|मर गया|मरा हुआ/;
 const NOT_DEAD = /\b(almost|nearly|looks?|seems?|half) dead\b/;
 const BITE = /\b(bite|bit|bitten|aggressive|rabid|attack\w*)\b/;
 const HEALTHY = /\b(healthy|fine|resting|sleeping|playing|friendly)\b/;
 const COLLAR = /\b(collar|harness|tag)\b/;
 
-function pickScript(species: Species, urgency: Urgency, params: string[]): string {
+export function pickScript(species: Species, urgency: Urgency, params: string[]): string {
   if (params.some((p) => p.startsWith("Dead animal"))) return "dead_animal";
   if (params.some((p) => p.startsWith("Possible cruelty"))) return "cruelty_evidence";
   if (params.some((p) => p.startsWith("Bite reported") || p === "Biting or aggression risk")) return "bite_wash";

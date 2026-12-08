@@ -3,13 +3,15 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { directory, SERVICE_LABEL, TYPE_ORDER, telHref } from "@/lib/contacts";
+import { useRegisteredOrgs } from "@/lib/orgAccounts";
 import { distanceKm } from "@/lib/routing";
-
-const entries = directory();
 
 export default function HelpPage() {
   const [here, setHere] = useState<{ lat: number; lng: number } | null>(null);
   const [msg, setMsg] = useState("");
+  const regs = useRegisteredOrgs();
+  // Only verified organizations are shown to the public.
+  const entries = useMemo(() => directory(regs).filter((e) => e.org.verified), [regs]);
 
   function locate() {
     if (!navigator.geolocation) {
@@ -49,7 +51,7 @@ export default function HelpPage() {
           }))
           .sort((a, b) => (a.km !== null && b.km !== null ? a.km - b.km : a.org.name.localeCompare(b.org.name))),
       })),
-    [here],
+    [here, entries],
   );
 
   return (
