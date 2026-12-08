@@ -5,7 +5,7 @@ import { useMyReports } from "@/lib/myReports";
 import { useStore } from "@/lib/store";
 import { useNow } from "@/lib/useNow";
 import { SPECIES_EMOJI } from "@/lib/triage";
-import { STATUS_LABEL } from "@/lib/types";
+import { citizenLabel } from "@/lib/types";
 import UrgencyChip from "@/components/UrgencyChip";
 
 function ago(iso: string, now: number | null): string {
@@ -51,7 +51,7 @@ export default function MyReports() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="font-bold">{c.label}</p>
-                  <p className="text-sm text-stone-700">{STATUS_LABEL[c.status]}</p>
+                  <p className="text-sm text-stone-700">{citizenLabel(c.status)}</p>
                   <p className="text-xs text-stone-500">{ago(report.createdAt, now)}</p>
                 </div>
                 <UrgencyChip urgency={c.urgency} />

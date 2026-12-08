@@ -1,0 +1,103 @@
+"use client";
+
+import Link from "next/link";
+import type { Plan } from "@/lib/allocator";
+import { assignVolunteer, reassignVolunteer } from "@/lib/store";
+import UrgencyChip from "@/components/UrgencyChip";
+
+// The AI allocation plan across NGOs, and the cases waiting for a volunteer. A case is only planned
+// once an NGO has accepted it, and only ever with a volunteer of that NGO. Nothing changes until an
+// admin approves it (tiered autonomy, PRD 37).
+export default function AllocationPlan({ plan, orgNames }: { plan: Plan | null; orgNames: Record<string, string> }) {
+  if (!plan) return null;
+
+  function approveAll() {
+    for (const a of plan!.assignments) assignVolunteer(a.caseId, a.rescuer.id, "Admin");
+  }
+
+  return (
+    <div className="flex flex-col gap-8">
+      <section>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-extrabold">AI allocation plan</h2>
+            <p className="text-sm text-stone-500">
+              For cases an NGO has accepted. Highest score first, one case per volunteer, volunteers of that NGO only.
+            </p>
+          </div>
+          <button
+            onClick={approveAll}
+            disabled={plan.assignments.length === 0}
+            className="rounded-lg bg-stone-950 px-4 py-2 text-sm font-bold text-white disabled:opacity-40"
+          >
+            Approve all
+          </button>
+        </div>
+
+        {plan.preemptions.map((p) => (
+          <div key={p.id} className="mb-3 rounded-xl border border-amber-400 bg-amber-50 p-4">
+            <p className="text-sm font-extrabold text-amber-950">Suggested reassignment · needs your approval</p>
+            <p className="mt-1 text-sm text-amber-950">{p.reason}</p>
+            <p className="mt-1 text-sm text-stone-700">
+              Move <b>{p.rescuer.name}</b> from {p.fromLabel} to {p.forLabel}.
+            </p>
+            <button
+              onClick={() => reassignVolunteer(p.fromCaseId, p.forCaseId, p.rescuer.id, "Admin")}
+              className="mt-3 rounded-lg bg-amber-700 px-4 py-2 text-sm font-bold text-white"
+            >
+              Approve reassign
+            </button>
+          </div>
+        ))}
+
+        {plan.assignments.length === 0 ? (
+          <p className="rounded-xl border border-dashed border-stone-300 p-6 text-center text-sm text-stone-500">
+            No assignments to propose right now.
+          </p>
+        ) : (
+          <ol className="divide-y divide-stone-200 overflow-hidden rounded-xl border border-stone-200 bg-white">
+            {plan.assignments.map((a, i) => (
+              <li key={a.caseId} className="px-4 py-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="w-5 text-sm font-bold text-stone-400">{i + 1}</span>
+                  <UrgencyChip urgency={a.urgency} />
+                  <Link href={`/admin/case/${a.caseId}`} className="min-w-0 flex-1 font-semibold hover:underline">
+                    {a.caseLabel}
+                  </Link>
+                  <span className="text-sm font-bold">
+                    → {a.rescuer.name} ({orgNames[a.orgId] ?? "NGO"}) · ETA {a.etaMinutes} min
+                  </span>
+                </div>
+                <p className="ml-8 mt-1 text-sm text-stone-600">{a.reason}</p>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+
+      <section>
+        <h2 className="mb-1 text-lg font-extrabold">Waiting for resources{plan.waiting.length ? ` (${plan.waiting.length})` : ""}</h2>
+        <p className="mb-3 text-sm text-stone-500">Accepted cases that cannot be given a volunteer yet, and why.</p>
+        {plan.waiting.length === 0 ? (
+          <p className="rounded-xl border border-dashed border-stone-300 p-6 text-center text-sm text-stone-500">
+            Nothing is waiting.
+          </p>
+        ) : (
+          <ul className="divide-y divide-stone-200 overflow-hidden rounded-xl border border-stone-200 bg-white">
+            {plan.waiting.map((w) => (
+              <li key={w.caseId} className="px-4 py-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  <UrgencyChip urgency={w.urgency} />
+                  <Link href={`/admin/case/${w.caseId}`} className="min-w-0 flex-1 font-semibold hover:underline">
+                    {w.caseLabel}
+                  </Link>
+                </div>
+                <p className="mt-1 text-sm text-stone-600">{w.reason}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
+  );
+}

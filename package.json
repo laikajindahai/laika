@@ -9,16 +9,11 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@turf/boolean-point-in-polygon": "^7.5.1",
-    "@vis.gl/react-google-maps": "^1.10.2",
-    "fast-xml-parser": "^5.12.1",
-    "fastest-levenshtein": "^1.0.16",
     "leaflet": "^1.9.4",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-leaflet": "^5.0.0",
-    "yaml": "^2.9.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {

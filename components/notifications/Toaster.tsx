@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { markRead, useNotifications, type Audience, type Notification } from "@/lib/notifications";
-import { useMyCaseIds } from "@/lib/useMyCaseIds";
+import { useScope } from "@/lib/useScope";
 import { notificationHref } from "./NotificationItem";
 
 const SHOW_MS = 5000;
@@ -12,8 +12,8 @@ const SHOW_MS = 5000;
 // opened pop up, so history is never replayed.
 export default function Toaster({ audience }: { audience: Audience }) {
   const router = useRouter();
-  const myCases = useMyCaseIds();
-  const items = useNotifications(audience, audience === "citizen" ? myCases : undefined);
+  const scope = useScope(audience);
+  const items = useNotifications(audience, scope);
   const [toasts, setToasts] = useState<Notification[]>([]);
   const seen = useRef(new Set<string>());
   const openedAt = useRef<number | null>(null);
@@ -29,6 +29,7 @@ export default function Toaster({ audience }: { audience: Audience }) {
     );
     for (const n of items) seen.current.add(n.id);
     if (fresh.length === 0) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reacting to new notifications from outside React
     setToasts((t) => [...fresh.reverse(), ...t].slice(0, 3));
     for (const n of fresh) {
       setTimeout(() => setToasts((t) => t.filter((x) => x.id !== n.id)), SHOW_MS);

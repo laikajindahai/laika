@@ -96,7 +96,7 @@ export default function ChatIntake({
     say(next < STEPS.length ? STEPS[next].question : "Thanks. Check the details below, then submit.");
   }
 
-  function useLocation() {
+  function shareLocation() {
     if (!navigator.geolocation) {
       say("Location is not available here. Please type a landmark.");
       return;
@@ -115,7 +115,7 @@ export default function ChatIntake({
   }
 
   function chip(text: string) {
-    if (text === LOCATION_CHIP) useLocation();
+    if (text === LOCATION_CHIP) shareLocation();
     else reply(text);
   }
 

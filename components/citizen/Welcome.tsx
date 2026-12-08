@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useIsClient } from "@/lib/useIsClient";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -33,11 +34,11 @@ function clearEntered() {
 // First-time visitors (no "entered" flag) land on /welcome. Everyone else loads / directly.
 export function WelcomeGate({ children }: { children: React.ReactNode }) {
   const router = useRouter();
-  const [ready, setReady] = useState(false);
+  const isClient = useIsClient();
+  const ready = isClient && entered();
   useEffect(() => {
-    if (entered()) setReady(true);
-    else router.replace("/welcome");
-  }, [router]);
+    if (isClient && !entered()) router.replace("/welcome");
+  }, [isClient, router]);
   return ready ? <>{children}</> : null;
 }
 
@@ -59,17 +60,17 @@ const CHOICES = [
     style: "bg-red-600 text-white",
   },
   {
-    href: "/org/login",
+    href: "/ngo/login",
     icon: "🏥",
     title: "I'm a rescue organization",
     subtitle: "Log in or register your team",
     style: "border-2 border-stone-950 bg-white",
   },
   {
-    href: "/volunteer/register",
+    href: "/volunteer/login",
     icon: "🤝",
-    title: "Become a volunteer",
-    subtitle: "Help rescue animals near you",
+    title: "I'm a volunteer",
+    subtitle: "Log in or sign up to help near you",
     style: "border-2 border-stone-950 bg-white",
   },
 ] as const;

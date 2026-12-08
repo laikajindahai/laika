@@ -4,8 +4,19 @@ import { useRouter } from "next/navigation";
 import { markRead, type Audience, type Notification } from "@/lib/notifications";
 import { formatAgo } from "@/lib/useNow";
 
+// Where a notification leads, per area. Citizens open their tracker; NGOs and the admin open the
+// case; a volunteer opens their dashboard, where the task is.
 export function notificationHref(audience: Audience, caseId: string): string {
-  return audience === "citizen" ? `/track/${caseId}` : `/org/case/${caseId}`;
+  switch (audience) {
+    case "citizen":
+      return `/track/${caseId}`;
+    case "ngo":
+      return `/ngo/case/${caseId}`;
+    case "admin":
+      return `/admin/case/${caseId}`;
+    default:
+      return "/volunteer";
+  }
 }
 
 // One notification. Clicking opens its case; a Call button (tel: link) shows for rescuer details.

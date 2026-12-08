@@ -2,7 +2,8 @@
 
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useIsClient } from "@/lib/useIsClient";
 import { CircleMarker, MapContainer, TileLayer, useMap } from "react-leaflet";
 import { URGENCY_COLOR } from "@/lib/maps";
 import type { Case } from "@/lib/types";
@@ -21,10 +22,7 @@ function FitAll({ points }: { points: [number, number][] }) {
 
 // Fallback overview map (OpenStreetMap): every open case, coloured by urgency.
 export default function LeafletPinsMap({ cases }: { cases: Case[] }) {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useIsClient();
   if (!mounted) return <div className="h-56 w-full animate-pulse rounded-xl bg-stone-200" />;
 
   const points = cases.map((c) => [c.lat!, c.lng!] as [number, number]);

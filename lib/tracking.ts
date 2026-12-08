@@ -1,20 +1,11 @@
 import { useNow } from "./useNow";
 import type { Case } from "./types";
 
-// Live rescuer tracking, computed from elapsed time. Nothing here is stored or ticked in the store:
-// the case keeps start point, acceptedAt and etaSeconds, and the position is derived on render.
+// Live volunteer tracking, computed from elapsed time. Nothing here is stored or ticked in the store:
+// the case keeps the start point, when the volunteer set off, and the ETA. The position is derived
+// on render.
 
 export const DEMO_TRAVEL_MS = 60_000; // the real ETA is shown as text, the marker travels in 60 s
-
-// Where a rescuer sets off from: `km` away from the case, on a fixed bearing per rescuer.
-const BEARING: Record<string, number> = { v1: 215, v2: 300, v3: 130, v4: 25 };
-
-export function startPoint(rescuerId: string, km: number, lat: number, lng: number): { lat: number; lng: number } {
-  const brg = ((BEARING[rescuerId] ?? 180) * Math.PI) / 180;
-  const dLat = (km * Math.cos(brg)) / 111.32;
-  const dLng = (km * Math.sin(brg)) / (111.32 * Math.cos((lat * Math.PI) / 180));
-  return { lat: lat + dLat, lng: lng + dLng };
-}
 
 export interface RescuerPosition {
   lat: number;

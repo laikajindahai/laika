@@ -130,7 +130,7 @@ const BITE = /\b(bite|bit|bitten|aggressive|rabid|attack\w*)\b/;
 const HEALTHY = /\b(healthy|fine|resting|sleeping|playing|friendly)\b/;
 const COLLAR = /\b(collar|harness|tag)\b/;
 
-export function pickScript(species: Species, urgency: Urgency, params: string[]): string {
+function pickScript(species: Species, urgency: Urgency, params: string[]): string {
   if (params.some((p) => p.startsWith("Dead animal"))) return "dead_animal";
   if (params.some((p) => p.startsWith("Possible cruelty"))) return "cruelty_evidence";
   if (params.some((p) => p.startsWith("Bite reported") || p === "Biting or aggression risk")) return "bite_wash";

@@ -2,16 +2,21 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { directory, SERVICE_LABEL, TYPE_ORDER, telHref } from "@/lib/contacts";
-import { useRegisteredOrgs } from "@/lib/orgAccounts";
+import { buildDirectory, SERVICE_LABEL, TYPE_ORDER, telHref, useExtraContacts } from "@/lib/contacts";
 import { distanceKm } from "@/lib/routing";
+import { useStore } from "@/lib/store";
 
+// Read-only directory for citizens: tap to call. Only verified NGOs are listed. Managing the
+// directory is an admin job.
 export default function HelpPage() {
+  const data = useStore();
+  const extras = useExtraContacts();
   const [here, setHere] = useState<{ lat: number; lng: number } | null>(null);
   const [msg, setMsg] = useState("");
-  const regs = useRegisteredOrgs();
-  // Only verified organizations are shown to the public.
-  const entries = useMemo(() => directory(regs).filter((e) => e.org.verified), [regs]);
+  const entries = useMemo(
+    () => buildDirectory(data?.orgs ?? [], extras).filter((e) => e.verified),
+    [data, extras],
+  );
 
   function locate() {
     if (!navigator.geolocation) {
@@ -47,10 +52,10 @@ export default function HelpPage() {
           .filter((e) => e.type === type)
           .map((e) => ({
             ...e,
-            km: here ? distanceKm(here.lat, here.lng, e.contact.lat, e.contact.lng) : null,
+            km: here ? distanceKm(here.lat, here.lng, e.lat, e.lng) : null,
           }))
-          .sort((a, b) => (a.km !== null && b.km !== null ? a.km - b.km : a.org.name.localeCompare(b.org.name))),
-      })),
+          .sort((a, b) => (a.km !== null && b.km !== null ? a.km - b.km : a.name.localeCompare(b.name))),
+      })).filter((g) => g.items.length > 0),
     [here, entries],
   );
 
@@ -73,19 +78,19 @@ export default function HelpPage() {
       {groups.map((g) => (
         <section key={g.type} className="flex flex-col gap-2">
           <h2 className="text-xl font-extrabold">{SERVICE_LABEL[g.type]}</h2>
-          {g.items.map(({ contact, org, km }) => (
+          {g.items.map((e) => (
             <a
-              key={contact.id}
-              href={telHref(contact.phone)}
+              key={e.id}
+              href={telHref(e.phone)}
               className="flex items-center justify-between gap-3 rounded-2xl border-2 border-stone-950 bg-white p-4 active:bg-stone-100"
             >
               <div className="min-w-0">
-                <p className="text-lg font-extrabold leading-tight">{org.name}</p>
+                <p className="text-lg font-extrabold leading-tight">{e.name}</p>
                 <p className="text-sm text-stone-700">
-                  {contact.hours}
-                  {km !== null ? ` · ${km.toFixed(1)} km` : ""}
+                  {e.hours}
+                  {e.km !== null ? ` · ${e.km.toFixed(1)} km` : ""}
                 </p>
-                <p className="font-mono text-sm">{contact.phone}</p>
+                <p className="font-mono text-sm">{e.phone}</p>
               </div>
               <span className="shrink-0 rounded-xl bg-emerald-700 px-4 py-3 text-lg font-extrabold text-white">
                 📞 Call

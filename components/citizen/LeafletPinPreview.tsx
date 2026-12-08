@@ -2,7 +2,8 @@
 
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useIsClient } from "@/lib/useIsClient";
 import { MapContainer, Marker, TileLayer, useMap } from "react-leaflet";
 
 export interface Point {
@@ -26,10 +27,7 @@ function Recenter({ point }: { point: Point }) {
 
 // Fallback preview (OpenStreetMap) with a draggable pin.
 export default function LeafletPinPreview({ point, onMove }: { point: Point; onMove: (p: Point) => void }) {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useIsClient();
   if (!mounted) return <div className="h-44 w-full animate-pulse rounded-2xl bg-stone-200" />;
 
   return (

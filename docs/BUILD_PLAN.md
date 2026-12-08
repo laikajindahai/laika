@@ -193,4 +193,4 @@ docs/
 
 ## 12. Out of scope (for the demo)
 
-Real WhatsApp/Twilio/telephony, speech-to-text, maps/geocoding, auth/OTP, database, duplicate detection logic (shown only as a seeded Tier 2 example), transport pool, foster matching, ABC registry, municipal tickets, fundraising, adoption, social media intake, SEO work.
+Real WhatsApp/Twilio/telephony, speech-to-text, auth/OTP, database, duplicate detection logic (shown only as a seeded Tier 2 example), transport pool, foster matching, ABC registry, municipal tickets, fundraising, adoption, social media intake, SEO work.

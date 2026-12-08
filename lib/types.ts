@@ -1,4 +1,5 @@
 // Core domain types. The Animal is the core entity (PRD 1.2, 34): reports and cases attach to it.
+// Four areas use this data: citizens (no login), volunteers, NGOs and the platform admin.
 
 export type Species = "dog" | "cat" | "cow" | "bird" | "snake" | "other";
 export type Urgency = "CRITICAL" | "HIGH" | "WATCH" | "LOW";
@@ -10,47 +11,120 @@ export type ServiceType =
   | "gaushala"
   | "snake_handler"
   | "police_spca";
-export type Channel = "web" | "sos" | "whatsapp" | "call" | "missed-call" | "web_signal";
-// Citizen-facing pipeline, in order. The org-side states (dispatching, accepted, declined,
-// reassigned) sit between "triaged" and "request_sent" and count as "triaged" for the citizen.
-export const PIPELINE = [
-  "received",
-  "triaged",
-  "request_sent",
-  "rescuer_assigned",
+export type Channel = "web" | "sos" | "whatsapp" | "call" | "missed-call";
+
+// ---- Case lifecycle ----
+// submitted -> verified | under_review -> offered -> accepted (by an NGO) -> volunteer_assigned
+// -> on_the_way -> arrived -> rescued -> closed
+// Branches: unaccepted (rejected by all NGOs, admin handles it), flagged_fake, merged.
+export const LIFECYCLE = [
+  "submitted",
+  "under_review",
+  "verified",
+  "offered",
+  "accepted",
+  "volunteer_assigned",
   "on_the_way",
   "arrived",
   "rescued",
   "closed",
 ] as const;
 
-export type CaseStatus = (typeof PIPELINE)[number] | "dispatching" | "accepted" | "declined" | "reassigned";
+export type CaseStatus = (typeof LIFECYCLE)[number] | "unaccepted" | "flagged_fake" | "merged";
 
 export const STATUS_LABEL: Record<CaseStatus, string> = {
-  received: "Received",
-  triaged: "Triaged",
-  dispatching: "Ladder running",
-  accepted: "Accepted",
-  declined: "Declined",
-  reassigned: "Reassigned",
-  request_sent: "Request sent",
-  rescuer_assigned: "Rescuer assigned",
+  submitted: "Submitted",
+  under_review: "Under review",
+  verified: "Verified",
+  offered: "Offered to NGOs",
+  accepted: "Accepted by NGO",
+  volunteer_assigned: "Volunteer assigned",
   on_the_way: "On the way",
   arrived: "Arrived",
   rescued: "Rescued",
   closed: "Closed",
+  unaccepted: "Unaccepted",
+  flagged_fake: "Flagged as fake",
+  merged: "Merged",
 };
 
-export const PIPELINE_LABEL = ["Received", "Triaged", "Request sent", "Rescuer assigned", "On the way", "Arrived", "Rescued", "Closed"];
-
-// Position of a status in the pipeline (org-side states count as "triaged").
+// Position in the lifecycle. Branch states are -1 (not on the main path) except unaccepted,
+// which sits at "offered".
 export function statusRank(s: CaseStatus): number {
-  const i = (PIPELINE as readonly string[]).indexOf(s);
-  return i >= 0 ? i : 1;
+  switch (s) {
+    case "submitted":
+      return 0;
+    case "under_review":
+    case "verified":
+      return 1;
+    case "offered":
+    case "unaccepted":
+      return 2;
+    case "accepted":
+      return 3;
+    case "volunteer_assigned":
+      return 4;
+    case "on_the_way":
+      return 5;
+    case "arrived":
+      return 6;
+    case "rescued":
+      return 7;
+    case "closed":
+      return 8;
+    default:
+      return -1;
+  }
 }
 
 export function isOpen(s: CaseStatus): boolean {
-  return s !== "rescued" && s !== "closed" && s !== "declined";
+  return s !== "rescued" && s !== "closed" && s !== "flagged_fake" && s !== "merged";
+}
+
+// A volunteer is out on this case (assigned, on the way, or on site).
+export function isActiveRescue(s: CaseStatus): boolean {
+  const r = statusRank(s);
+  return r >= 4 && r <= 6;
+}
+
+// What a citizen sees: simplified steps, never the internal lifecycle.
+export const CITIZEN_STEPS = [
+  "Received",
+  "Checked",
+  "Help found",
+  "Volunteer assigned",
+  "On the way",
+  "Arrived",
+  "Rescued",
+] as const;
+
+export function citizenRank(s: CaseStatus): number {
+  switch (s) {
+    case "submitted":
+      return 0;
+    case "under_review":
+    case "verified":
+    case "offered":
+    case "unaccepted":
+    case "flagged_fake":
+    case "merged":
+      return 1;
+    case "accepted":
+      return 2;
+    case "volunteer_assigned":
+      return 3;
+    case "on_the_way":
+      return 4;
+    case "arrived":
+      return 5;
+    default:
+      return 6; // rescued, closed
+  }
+}
+
+export function citizenLabel(s: CaseStatus): string {
+  if (s === "flagged_fake" || s === "merged") return "Checked";
+  return CITIZEN_STEPS[citizenRank(s)];
 }
 
 export interface Location {
@@ -62,7 +136,8 @@ export interface Location {
 export interface TimelineEvent {
   at: string; // ISO timestamp
   event: string;
-  internal?: boolean; // org-only detail, hidden from the citizen tracker
+  by?: string; // who did it: "System", "Reporter", an NGO, a volunteer, "Admin"
+  internal?: boolean; // hidden from the citizen tracker
 }
 
 export interface Fingerprint {
@@ -108,12 +183,36 @@ export interface VerifySignal {
   reason: string;
 }
 
-// Silent score (PRD 5.4). Never shown to the citizen. A coordinator can override it (PRD 9.2).
+// Silent score (PRD 5.4). Never shown to the citizen. An admin can override it (PRD 9.2).
 export interface Verification {
   score: number; // 0-100
   label: VerificationLabel;
   signals: VerifySignal[];
   decision?: { by: string; decision: "genuine" | "fake"; at: string };
+}
+
+export type Vehicle = "car" | "two-wheeler" | "pickup" | "none";
+
+// An offer of a case to one NGO. Several can be pending at once for CRITICAL cases.
+export interface Offer {
+  id: string;
+  orgId: string;
+  offeredAt: string;
+  expiresAt: string;
+  state: "pending" | "accepted" | "rejected" | "passed" | "timeout" | "cancelled";
+  radiusKm: number;
+  distanceKm?: number;
+  reason?: string; // why it was rejected, passed or cancelled
+  decidedAt?: string;
+  manual?: boolean; // routed by an admin
+  passedFrom?: string; // org that passed it on
+}
+
+export interface Rescuer {
+  id: string; // volunteer id
+  name: string;
+  vehicle: Vehicle;
+  phone: string; // obviously fake demo number
 }
 
 export interface Case {
@@ -127,84 +226,109 @@ export interface Case {
   parameters: string[]; // facts that drove the ranking
   summary: string; // facts only, never a diagnosis
   firstAidScriptId: string;
-  serviceType: ServiceType;
-  assignedContactId?: string; // matched service contact
-  serviceDistanceKm?: number;
+  serviceType: ServiceType; // the kind of NGO this case suits best
   landmark: string;
   lat?: number;
   lng?: number;
   photoThumb?: string;
   verification?: Verification;
-  // A case within 20 m whose photo could not be compared. A coordinator confirms or dismisses it.
+  // A case within 20 m whose photo could not be compared. An admin confirms or dismisses it.
   possibleDuplicateOf?: { caseId: string; distanceM: number };
-  // Set when the case was collected from the web (or pasted in), not reported by a person on the scene.
-  webSignal?: {
-    incidentId: string;
-    source: string;
-    publishedAt: string;
-    areaId: string | null;
-    accuracyM: number | null;
-    geoConfidence: number;
-    language: string;
-    route: string;
-  };
   needsHumanConfirm: boolean; // Tier 2 when confidence is below 0.75
   status: CaseStatus;
-  requestSentAt?: string; // set when the generated request is sent (simulated)
-  rescuer?: Rescuer;
-  startLat?: number; // where the rescuer set off from
+  offers: Offer[];
+  offerRadiusKm?: number; // current search radius
+  acceptedByOrgId?: string;
+  rescuer?: Rescuer; // the volunteer assigned by the NGO
+  volunteerResponse?: "pending" | "accepted"; // has the volunteer accepted the task?
+  startLat?: number; // where the volunteer set off from
   startLng?: number;
-  acceptedAt?: string; // ISO, when the rescuer accepted
+  acceptedAt?: string; // ISO, when the volunteer set off (live tracking starts)
   etaSeconds?: number; // real ETA; the demo marker travels it in 60 seconds
   etaMinutes?: number;
+  outcome?: "rescued" | "handed_to_vet";
   createdAt: string;
   updatedAt: string;
 }
 
-export interface Rescuer {
+export type OrgKind = Extract<ServiceType, "NGO" | "vet_hospital" | "wildlife" | "gaushala" | "municipality" | "snake_handler">;
+
+export interface Org {
   id: string;
   name: string;
-  vehicle: Vehicle;
-  phone: string; // obviously fake demo number
+  type: OrgKind;
+  registrationNumber: string;
+  contactPerson: string;
+  phone: string; // obviously fake
+  email: string;
+  address: string;
+  serviceArea: string;
+  lat: number;
+  lng: number;
+  species: string[];
+  kennels: { total: number; used: number };
+  open24x7: boolean;
+  salt: string;
+  passwordHash: string;
+  verified: boolean; // false until an admin approves ("Pending verification")
+  createdAt: string;
 }
 
-export interface Organization {
-  id: string;
-  name: string;
-  type: ServiceType;
-  area: string;
-  verified: boolean;
-}
-
-export interface Contact {
+// A volunteer belongs to one NGO. The PIN is hashed, never stored in plain text.
+export interface VolunteerRec {
   id: string;
   orgId: string;
   name: string;
+  phone: string;
+  area: string;
+  lat: number;
+  lng: number;
+  skills: string[]; // first aid, capture, driving, fostering, medical
+  animals: string[]; // species they can handle
+  vehicle: "none" | "bike" | "car" | "van";
+  days: string[];
+  from: string;
+  to: string;
+  languages: string[];
+  onShift: boolean;
+  reliability: number; // 0-1, PRIVATE: used for matching only, never shown (PRD 8.2)
+  salt: string;
+  pinHash: string;
+  createdAt: string;
+}
+
+// The view the allocator works with.
+export interface Volunteer {
+  id: string;
+  orgId: string;
+  name: string;
+  skills: string[]; // species names plus "general"
+  vehicle: Vehicle;
+  onShift: boolean;
+  reliability: number;
+  lat: number;
+  lng: number;
+  phone: string;
+}
+
+// Public-service directory entries (municipality, police, helplines) shown on /help.
+export interface Contact {
+  id: string;
+  name: string;
   role: string;
-  phone: string; // fictional demo numbers
-  areas: string[]; // lowercase keywords, fallback when there is no GPS
+  type: ServiceType;
+  phone: string;
+  area: string;
   hours: string;
   services: string[];
   lat: number;
   lng: number;
-  available24x7: boolean;
-}
-
-export type Vehicle = "car" | "two-wheeler" | "pickup" | "none";
-
-export interface Volunteer {
-  id: string;
-  name: string;
-  skills: string[]; // species names, "general", "large_animal"
-  vehicle: Vehicle;
-  onShift: boolean;
-  reliability: number; // 0-1, PRIVATE: used for matching only, never shown (PRD 8.2)
-  distanceKm: number; // from the demo case area
-  phone: string; // obviously fake demo number
 }
 
 export interface StoreData {
   animals: Animal[];
   reports: Report[];
   cases: Case[];
+  orgs: Org[];
+  volunteers: VolunteerRec[];
 }

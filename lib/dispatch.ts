@@ -1,8 +1,14 @@
-import { allVolunteers } from "./volunteers";
+import { distanceKm } from "./routing";
 import type { Case, Vehicle, Volunteer } from "./types";
 
-// Claim-with-ETA matching (PRD 8.1, 8.2): on-shift only, then skills, vehicle fit and distance.
+// Volunteer matching (PRD 8.1, 8.2): on shift only, then skills, vehicle fit and distance.
 // Reliability is private and only nudges the order. It is never shown anywhere.
+
+// Straight-line km from the volunteer's base to the case. Cases without a pin count as 3 km.
+export function distanceTo(v: Volunteer, c: Case): number {
+  if (c.lat === undefined || c.lng === undefined) return 3;
+  return Math.round(distanceKm(v.lat, v.lng, c.lat, c.lng) * 10) / 10;
+}
 
 function vehicleFit(c: Case, v: Vehicle): number {
   if (c.species === "cow") return v === "pickup" ? 2 : -1;
@@ -24,20 +30,19 @@ export function isEligible(c: Case, v: Volunteer): boolean {
 
 // Higher is better: skill match, vehicle fit, a small private reliability nudge, minus distance.
 export function scoreRescuer(c: Case, v: Volunteer): number {
-  return (v.skills.includes(needed(c)) ? 3 : 0) + vehicleFit(c, v.vehicle) + v.reliability - v.distanceKm * 0.4;
+  return (v.skills.includes(needed(c)) ? 3 : 0) + vehicleFit(c, v.vehicle) + v.reliability - distanceTo(v, c) * 0.4;
 }
 
-export function rankVolunteers(c: Case, pool: Volunteer[] = allVolunteers()): Volunteer[] {
+export function rankVolunteers(c: Case, pool: Volunteer[]): Volunteer[] {
   return pool
     .filter((v) => isEligible(c, v))
     .map((v) => ({ v, score: scoreRescuer(c, v) }))
     .sort((a, b) => b.score - a.score)
-    .slice(0, 4)
     .map((x) => x.v);
 }
 
-export function etaMinutes(v: Volunteer): number {
-  return Math.round(4 + v.distanceKm * 3);
+export function etaMinutes(v: Volunteer, c: Case): number {
+  return Math.max(5, Math.round(4 + distanceTo(v, c) * 3));
 }
 
 export const VEHICLE_LABEL: Record<Vehicle, string> = {

@@ -2,35 +2,49 @@ import { useEffect, useMemo } from "react";
 import { createListStore } from "./localList";
 
 // In-app notifications, kept in this browser only (localStorage "notifications").
-// Citizens only ever see notifications for their own cases (the case ids in "myReports").
+// Each audience only ever sees its own: citizens see their own cases (the case ids in "myReports"),
+// NGOs and volunteers see what is addressed to them, and the admin sees the platform-level ones.
 
-export type Audience = "citizen" | "org";
+export type Audience = "citizen" | "ngo" | "volunteer" | "admin";
 
 export type NotificationType =
   // citizen
   | "received"
   | "triaged"
-  | "matched"
+  | "help_found"
   | "rescuer_assigned"
   | "on_the_way"
   | "arrived"
   | "rescued"
   | "merged"
   | "rescuer_reassigned"
-  // org
+  // ngo
+  | "offer_received"
+  | "offer_cancelled"
+  | "offer_expired"
+  | "volunteer_accepted"
+  | "volunteer_declined"
+  | "case_update"
+  // volunteer
+  | "volunteer_task"
+  | "task_cancelled"
+  // admin
   | "new_case"
   | "critical_waiting"
   | "needs_confirm"
-  | "rescuer_accepted"
-  | "rescuer_declined"
+  | "unaccepted"
   | "merged_report"
+  | "possible_duplicate"
   | "flagged"
+  | "under_review"
+  // messages
   | "citizen_message"
-  | "possible_duplicate";
+  | "volunteer_message";
 
 export interface Notification {
   id: string;
   audience: Audience;
+  recipientId?: string; // the NGO or volunteer it is addressed to
   caseId: string;
   type: NotificationType;
   title: string;
@@ -46,10 +60,16 @@ const store = createListStore<Notification>("notifications");
 const POLL_MS = 2000;
 let counter = 0;
 
-// `once` skips the notification when the same audience, case and type already has one.
+// `once` skips the notification when the same audience, recipient, case and type already has one.
 export function addNotification(n: NewNotification, opts?: { once?: boolean }): Notification | null {
   const list = store.read();
-  if (opts?.once && list.some((x) => x.audience === n.audience && x.caseId === n.caseId && x.type === n.type)) {
+  if (
+    opts?.once &&
+    list.some(
+      (x) =>
+        x.audience === n.audience && x.recipientId === n.recipientId && x.caseId === n.caseId && x.type === n.type,
+    )
+  ) {
     return null;
   }
   const created: Notification = {
@@ -62,14 +82,20 @@ export function addNotification(n: NewNotification, opts?: { once?: boolean }): 
   return created;
 }
 
-function matches(n: Notification, audience: Audience, caseIds?: string[]): boolean {
-  return n.audience === audience && (audience === "org" || (caseIds ?? []).includes(n.caseId));
+// Who a notification list is for: case ids (citizen), a recipient id (ngo, volunteer), or nothing (admin).
+export type Scope = string[] | undefined;
+
+function matches(n: Notification, audience: Audience, scope: Scope): boolean {
+  if (n.audience !== audience) return false;
+  if (audience === "admin") return true;
+  if (audience === "citizen") return (scope ?? []).includes(n.caseId);
+  return n.recipientId !== undefined && (scope ?? []).includes(n.recipientId);
 }
 
-export function getNotifications(audience: Audience, caseIds?: string[]): Notification[] {
+export function getNotifications(audience: Audience, scope?: Scope): Notification[] {
   return store
     .read()
-    .filter((n) => matches(n, audience, caseIds))
+    .filter((n) => matches(n, audience, scope))
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
@@ -77,22 +103,22 @@ export function markRead(id: string): void {
   store.write(store.read().map((n) => (n.id === id ? { ...n, read: true } : n)));
 }
 
-export function markAllRead(audience: Audience, caseIds?: string[]): void {
-  store.write(store.read().map((n) => (matches(n, audience, caseIds) ? { ...n, read: true } : n)));
+export function markAllRead(audience: Audience, scope?: Scope): void {
+  store.write(store.read().map((n) => (matches(n, audience, scope) ? { ...n, read: true } : n)));
 }
 
-export function unreadCount(audience: Audience, caseIds?: string[]): number {
-  return store.read().filter((n) => !n.read && matches(n, audience, caseIds)).length;
+export function unreadCount(audience: Audience, scope?: Scope): number {
+  return store.read().filter((n) => !n.read && matches(n, audience, scope)).length;
 }
 
 // Live list, newest first. Updates through the "storage" event (other tabs) and a 2-second poll.
-export function useNotifications(audience: Audience, caseIds?: string[]): Notification[] {
+export function useNotifications(audience: Audience, scope?: Scope): Notification[] {
   const all = store.useList();
   useEffect(() => {
     const t = setInterval(store.notify, POLL_MS);
     return () => clearInterval(t);
   }, []);
-  const key = caseIds?.join(",") ?? "";
+  const key = scope?.join(",") ?? "";
   return useMemo(
     () =>
       all
@@ -107,5 +133,10 @@ export function removeNotifications(where: (n: Notification) => boolean): void {
   store.write(store.read().filter((n) => !where(n)));
 }
 
-// Every notification, unfiltered (for example to list a citizen's own sent messages).
+// Replaces the whole list (used when the demo data is loaded).
+export function replaceNotifications(list: Notification[]): void {
+  store.write(list);
+}
+
+// Every notification, unfiltered.
 export const useAllNotifications = store.useList;

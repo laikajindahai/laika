@@ -40,6 +40,16 @@ export function addMyReport(reportId: string): void {
   listeners.forEach((l) => l());
 }
 
+// Replaces the list (used when the demo data is loaded: this device then owns two seeded reports).
+export function setMyReports(ids: string[]): void {
+  try {
+    window.localStorage.setItem(KEY, JSON.stringify(ids));
+  } catch {
+    // storage blocked: history just will not persist
+  }
+  listeners.forEach((l) => l());
+}
+
 function subscribe(cb: () => void) {
   listeners.add(cb);
   window.addEventListener("storage", cb);

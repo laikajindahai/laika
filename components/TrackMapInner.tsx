@@ -2,7 +2,8 @@
 
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useIsClient } from "@/lib/useIsClient";
 import { MapContainer, Marker, Polyline, TileLayer, useMap } from "react-leaflet";
 import { useRescuerPosition } from "@/lib/tracking";
 import type { Case } from "@/lib/types";
@@ -45,10 +46,7 @@ const PLACEHOLDER = <div className="h-72 w-full animate-pulse rounded-xl bg-ston
 
 export default function TrackMapInner({ c }: { c: Case }) {
   // Render the map only after mount, so Leaflet never sees a half-initialised or reused container.
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useIsClient();
 
   // Position is derived from elapsed time on every tick. It is not stored in map or app state.
   const pos = useRescuerPosition(c, 500);

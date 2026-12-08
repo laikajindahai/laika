@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useIsClient } from "./useIsClient";
 
 // Browser speech-to-text (Web Speech API). Free, no keys. Client-only: nothing here runs on the
 // server, and the recognizer is stopped when the component unmounts.
@@ -63,7 +64,8 @@ export interface Speech {
 }
 
 export function useSpeech(lang: string, onText: (transcript: string) => void): Speech {
-  const [supported, setSupported] = useState<boolean | null>(null);
+  const isClient = useIsClient();
+  const supported: boolean | null = isClient ? getCtor() !== null : null;
   const [listening, setListening] = useState(false);
   const [live, setLive] = useState("");
   const [error, setError] = useState("");
@@ -75,7 +77,6 @@ export function useSpeech(lang: string, onText: (transcript: string) => void): S
   });
 
   useEffect(() => {
-    setSupported(getCtor() !== null);
     return () => {
       const r = rec.current;
       if (r) {

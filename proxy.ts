@@ -1,18 +1,42 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { ORG_COOKIE, sessionToken } from "@/lib/orgAuth";
+import { COOKIE, sessionToken, type Role } from "@/lib/roleAuth";
 
-// Protects every /org page except the public login and registration pages.
-const PUBLIC = new Set(["/org/login", "/org/register"]);
+// Keeps the four areas apart. Citizens have no login. Each of the other three areas has its own
+// httpOnly cookie and its own token, so one role's cookie never opens another area:
+//   /ngo/*        needs the NGO cookie        (login and register are public)
+//   /admin/*      needs the admin cookie      (login is public)
+//   /volunteer/*  needs the volunteer cookie  (login and register are public)
+// Old /org links are sent to /ngo.
+
+interface Area {
+  prefix: string;
+  role: Role;
+  login: string;
+  open: string[];
+}
+
+const AREAS: Area[] = [
+  { prefix: "/ngo", role: "ngo", login: "/ngo/login", open: ["/ngo/login", "/ngo/register"] },
+  { prefix: "/admin", role: "admin", login: "/admin/login", open: ["/admin/login"] },
+  { prefix: "/volunteer", role: "volunteer", login: "/volunteer/login", open: ["/volunteer/login", "/volunteer/register"] },
+];
 
 export async function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
-  const authed = request.cookies.get(ORG_COOKIE)?.value === (await sessionToken());
+  const { pathname, search } = request.nextUrl;
 
-  if (pathname === "/org/login" && authed) return NextResponse.redirect(new URL("/org", request.url));
-  if (!PUBLIC.has(pathname) && !authed) return NextResponse.redirect(new URL("/org/login", request.url));
+  if (pathname === "/org" || pathname.startsWith("/org/")) {
+    return NextResponse.redirect(new URL(`${pathname.replace(/^\/org/, "/ngo")}${search}`, request.url));
+  }
+
+  const area = AREAS.find((a) => pathname === a.prefix || pathname.startsWith(`${a.prefix}/`));
+  if (!area) return NextResponse.next();
+
+  const authed = request.cookies.get(COOKIE[area.role])?.value === (await sessionToken(area.role));
+  if (pathname === area.login && authed) return NextResponse.redirect(new URL(area.prefix, request.url));
+  if (!area.open.includes(pathname) && !authed) return NextResponse.redirect(new URL(area.login, request.url));
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/org", "/org/:path*"],
+  matcher: ["/org", "/org/:path*", "/ngo", "/ngo/:path*", "/admin", "/admin/:path*", "/volunteer", "/volunteer/:path*"],
 };

@@ -3,20 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { markAllRead, useNotifications, type Audience } from "@/lib/notifications";
-import { useMyCaseIds } from "@/lib/useMyCaseIds";
+import { NOTIFICATIONS_HREF, useScope } from "@/lib/useScope";
 import { useNow } from "@/lib/useNow";
 import NotificationItem from "./NotificationItem";
 
-// Bell with an unread badge and a dropdown of the latest notifications.
+// Bell with an unread badge and a dropdown of the latest notifications for this area only.
 export default function BellMenu({ audience }: { audience: Audience }) {
-  const myCases = useMyCaseIds();
-  const caseIds = audience === "citizen" ? myCases : undefined;
-  const items = useNotifications(audience, caseIds);
+  const scope = useScope(audience);
+  const items = useNotifications(audience, scope);
   const now = useNow(30_000);
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const unread = items.filter((n) => !n.read).length;
-  const allHref = audience === "citizen" ? "/notifications" : "/org/notifications";
 
   useEffect(() => {
     if (!open) return;
@@ -48,7 +46,7 @@ export default function BellMenu({ audience }: { audience: Audience }) {
           <div className="flex items-center justify-between border-b border-stone-200 px-4 py-2.5">
             <span className="text-sm font-extrabold">Notifications</span>
             <button
-              onClick={() => markAllRead(audience, caseIds)}
+              onClick={() => markAllRead(audience, scope)}
               disabled={unread === 0}
               className="text-xs font-bold underline disabled:opacity-40"
             >
@@ -65,7 +63,7 @@ export default function BellMenu({ audience }: { audience: Audience }) {
             )}
           </div>
           <Link
-            href={allHref}
+            href={NOTIFICATIONS_HREF[audience]}
             onClick={() => setOpen(false)}
             className="block border-t border-stone-200 px-4 py-2.5 text-center text-sm font-bold hover:bg-stone-50"
           >

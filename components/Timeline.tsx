@@ -1,7 +1,16 @@
 import type { TimelineEvent } from "@/lib/types";
 
-// Status timeline. Citizens never see internal org detail (ladder offers, merge scores).
-export default function Timeline({ events, showInternal }: { events: TimelineEvent[]; showInternal?: boolean }) {
+// Status timeline. Citizens never see internal detail (offers, merge scores). `showBy` adds who did
+// each step (used by the admin and NGO views).
+export default function Timeline({
+  events,
+  showInternal,
+  showBy,
+}: {
+  events: TimelineEvent[];
+  showInternal?: boolean;
+  showBy?: boolean;
+}) {
   const shown = events
     .filter((e) => showInternal || !e.internal)
     .sort((a, b) => a.at.localeCompare(b.at));
@@ -15,6 +24,7 @@ export default function Timeline({ events, showInternal }: { events: TimelineEve
           <p className={t.internal ? "text-stone-600" : "font-semibold"}>{t.event}</p>
           <p className="text-xs text-stone-500">
             {new Date(t.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}
+            {showBy && t.by ? ` · ${t.by}` : ""}
           </p>
         </li>
       ))}
