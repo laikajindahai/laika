@@ -10,7 +10,7 @@ export default function AdminLoginPage() {
   return (
     <main className="flex flex-1 items-center justify-center p-4">
       <Card className="w-full max-w-sm p-6">
-        <h1 className="mb-1 text-xl">PawAlert Admin</h1>
+        <h1 className="mb-1 text-xl">laika Admin</h1>
         <p className="mb-5 text-sm text-muted">Platform operators only.</p>
         <AdminLoginForm />
         {key && <DemoCredentials lines={[{ label: "Key", value: key }]} />}

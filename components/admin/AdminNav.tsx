@@ -48,7 +48,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   }
   return (
     <AppShell
-      brand="PawAlert"
+      brand="laika"
       tag="Admin"
       home="/admin"
       items={items}

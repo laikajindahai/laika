@@ -1,4 +1,6 @@
-# PawAlert
+# laika
+
+*No paw left behind.*
 
 An animal rescue coordination demo for India. A citizen who finds an animal in distress sends one report (photo, note, location). An AI assistant triages the case, and dispatch to nearby hospitals, veterinarians and NGOs is automatic. The citizen sees a plain status and a first-aid card; organizations, volunteers and a platform admin see the rest.
 

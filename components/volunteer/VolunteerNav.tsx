@@ -27,7 +27,7 @@ export default function VolunteerShell({ children }: { children: React.ReactNode
   }
   return (
     <AppShell
-      brand="PawAlert"
+      brand="laika"
       tag="Volunteer"
       home="/volunteer"
       items={ITEMS}

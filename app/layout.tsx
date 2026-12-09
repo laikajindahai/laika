@@ -12,8 +12,8 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "PawAlert",
-  description: "Animal rescue coordination (demo)",
+  title: "laika",
+  description: "laika: no paw left behind. Animal rescue coordination (demo)",
 };
 
 export const viewport: Viewport = {

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Project guide for the AI-Powered Animal Rescue Coordination App (working demo name: **PawAlert**; final name TBD: RescueAI / PawAlert / PawAlert).
+Project guide for the AI-Powered Animal Rescue Coordination App (working demo name: **laika**; final name TBD: laika / laika / laika).
 Source of truth: `docs/PRD.pdf` (PRD v3.0, Dec 8, 2026). Build plan: `docs/BUILD_PLAN.md`.
 
 ## Product

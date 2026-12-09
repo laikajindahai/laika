@@ -7,7 +7,7 @@ import { LinkButton } from "@/components/ui/Button";
 import { Dot } from "@/components/ui/Badge";
 
 const TRANSCRIPT: { who: "Agent" | "Caller"; text: string }[] = [
-  { who: "Agent", text: "PawAlert rescue line. What is happening, and where are you?" },
+  { who: "Agent", text: "laika rescue line. What is happening, and where are you?" },
   { who: "Caller", text: "A dog was hit by a car near Silk Board. It is bleeding and cannot stand." },
   { who: "Agent", text: "Understood. Are you safe, and is it in the traffic lane?" },
   { who: "Caller", text: "Yes, it is on the road." },
@@ -45,7 +45,7 @@ export default function CallDemo() {
         <span className="tnum text-sm text-muted">{fmt(secs)}</span>
       </div>
       <div>
-        <h1 className="text-xl font-medium">PawAlert rescue line</h1>
+        <h1 className="text-xl font-medium">laika rescue line</h1>
         <p className="flex items-center gap-2 text-sm text-muted">
           <Dot tone="success" />
           Connected

@@ -34,7 +34,7 @@ export default function NgoShell({ children }: { children: React.ReactNode }) {
   }
   return (
     <AppShell
-      brand="PawAlert"
+      brand="laika"
       tag="Organization"
       home="/ngo"
       items={ITEMS}

@@ -1,6 +1,6 @@
 # BUILD_PLAN: One-Day Demo
 
-Working name: **PawAlert**. Source: `docs/PRD.pdf` v3.0. Scope: a one-day, pitch-ready demo. **No app code is written yet.** This is the plan.
+Working name: **laika**. Source: `docs/PRD.pdf` v3.0. Scope: a one-day, pitch-ready demo. **No app code is written yet.** This is the plan.
 
 ## 1. Goal
 
