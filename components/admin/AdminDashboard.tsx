@@ -19,9 +19,9 @@ function Stat({ label, value, href }: { label: string; value: string; href?: str
       <span className="block text-xs text-muted">{label}</span>
     </>
   );
-  const cls = "block min-h-11 rounded-md border border-line bg-surface px-4 py-3 transition-colors duration-150";
+  const cls = "block min-h-12 rounded-md border border-line bg-surface px-4 py-3 transition-colors duration-150";
   return href ? (
-    <Link href={href} className={`${cls} hover:bg-raised`}>
+    <Link href={href} className={`${cls} hover:bg-hover`}>
       {body}
     </Link>
   ) : (
@@ -60,10 +60,10 @@ export default function AdminDashboard() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-xl">Overview</h1>
         <nav aria-label="More" className="flex gap-4 text-sm text-muted">
-          <Link href="/admin/analytics" className="inline-flex min-h-11 items-center hover:text-fg">
+          <Link href="/admin/analytics" className="inline-flex min-h-12 items-center hover:text-fg">
             Analytics
           </Link>
-          <Link href="/admin/notifications" className="inline-flex min-h-11 items-center hover:text-fg">
+          <Link href="/admin/notifications" className="inline-flex min-h-12 items-center hover:text-fg">
             Notifications
           </Link>
         </nav>

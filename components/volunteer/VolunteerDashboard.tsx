@@ -207,7 +207,7 @@ export default function VolunteerDashboard() {
                 {task.lat !== undefined && task.lng !== undefined ? (
                   <LinkButton
                     external
-                    variant="accent"
+                    variant="secondary"
                     href={`https://www.openstreetmap.org/directions?to=${task.lat}%2C${task.lng}`}
                     icon={<Icon as={Navigation} />}
                   >

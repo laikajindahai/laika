@@ -12,6 +12,7 @@ import Button from "@/components/ui/Button";
 import Card, { SectionTitle } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Field";
 import Icon from "@/components/ui/Icon";
+import Switch from "@/components/ui/Switch";
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -38,6 +39,16 @@ function Profile({ org }: { org: Org }) {
       </p>
 
       <Card className="mb-6">
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <SectionTitle>On duty</SectionTitle>
+            <p className="text-sm text-muted">{org.onDuty === false ? "Off duty. No new offers reach you." : "New offers reach you."}</p>
+          </div>
+          <Switch on={org.onDuty !== false} label="On duty" onToggle={() => updateOrg(org.id, { onDuty: org.onDuty === false })} />
+        </div>
+      </Card>
+
+      <Card className="mb-6">
         <SectionTitle className="mb-3">Capacity</SectionTitle>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <p>
@@ -51,10 +62,10 @@ function Profile({ org }: { org: Org }) {
             <span className="tnum text-sm text-muted">
               In use: {org.kennels.used}
             </span>
-            <Button aria-label="One fewer in use" className="w-11 px-0" disabled={org.kennels.used <= 0} onClick={() => setUsed(org.kennels.used - 1)}>
+            <Button aria-label="One fewer in use" className="w-12 px-0" disabled={org.kennels.used <= 0} onClick={() => setUsed(org.kennels.used - 1)}>
               <Icon as={Minus} />
             </Button>
-            <Button aria-label="One more in use" className="w-11 px-0" disabled={org.kennels.used >= org.kennels.total} onClick={() => setUsed(org.kennels.used + 1)}>
+            <Button aria-label="One more in use" className="w-12 px-0" disabled={org.kennels.used >= org.kennels.total} onClick={() => setUsed(org.kennels.used + 1)}>
               <Icon as={Plus} />
             </Button>
           </div>

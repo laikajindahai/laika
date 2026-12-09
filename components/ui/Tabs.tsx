@@ -49,8 +49,8 @@ export default function Tabs({ tabs, param = "tab", className, children }: { tab
               if (e.key === "ArrowLeft") setActive(tabs[(i - 1 + tabs.length) % tabs.length].id);
             }}
             className={cn(
-              "-mb-px inline-flex min-h-11 items-center gap-2 whitespace-nowrap border-b px-3 text-sm transition-colors duration-150",
-              active === t.id ? "border-fg text-fg" : "border-transparent text-muted hover:text-fg",
+              "-mb-px inline-flex min-h-12 items-center gap-2 whitespace-nowrap border-b-2 px-4 text-sm transition-colors duration-150",
+              active === t.id ? "border-orange text-fg" : "border-transparent text-muted hover:text-fg",
             )}
           >
             {t.label}

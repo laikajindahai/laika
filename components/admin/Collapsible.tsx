@@ -27,7 +27,7 @@ export default function Collapsible({
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="flex min-h-11 w-full items-center gap-2 px-4 text-left text-sm"
+        className="flex min-h-12 w-full items-center gap-2 px-4 text-left text-sm"
       >
         <Icon as={ChevronRight} className={cn("text-muted transition-transform duration-150", open && "rotate-90")} />
         <span className="font-medium">{title}</span>

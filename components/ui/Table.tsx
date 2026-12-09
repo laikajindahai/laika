@@ -15,5 +15,5 @@ export function Td({ className, ...rest }: TdHTMLAttributes<HTMLTableCellElement
   return <td className={cn("border-b border-line px-3 py-2.5 align-middle", className)} {...rest} />;
 }
 export function Tr({ className, interactive, ...rest }: HTMLAttributes<HTMLTableRowElement> & { interactive?: boolean }) {
-  return <tr className={cn("transition-colors duration-150", interactive && "cursor-pointer hover:bg-raised", className)} {...rest} />;
+  return <tr className={cn("transition-colors duration-150", interactive && "cursor-pointer hover:bg-hover", className)} {...rest} />;
 }

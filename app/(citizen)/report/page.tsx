@@ -538,7 +538,7 @@ function ReportFlow() {
                 pickFile(e.dataTransfer.files?.[0]);
               }}
               className={`flex min-h-40 cursor-pointer flex-col items-center justify-center gap-2 rounded-md border border-dashed p-6 text-center transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-fg ${
-                dragging ? "border-fg bg-raised" : "border-line-strong bg-surface hover:border-muted"
+                dragging ? "border-orange bg-raised" : "border-line-strong bg-surface hover:border-muted"
               }`}
             >
               <span className="text-muted">

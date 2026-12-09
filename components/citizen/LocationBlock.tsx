@@ -70,7 +70,7 @@ export default function LocationBlock({ geo, setGeo, landmark, setLandmark, demo
             type="button"
             onClick={useMyLocation}
             disabled={finding}
-            className="inline-flex min-h-11 items-center px-1 text-sm text-muted underline transition-colors duration-150 hover:text-fg disabled:opacity-40"
+            className="inline-flex min-h-12 items-center px-1 text-sm text-orange underline transition-colors duration-150 hover:text-orange-hover disabled:opacity-40"
           >
             {finding ? "Finding you" : "Change"}
           </button>
@@ -100,7 +100,7 @@ export default function LocationBlock({ geo, setGeo, landmark, setLandmark, demo
       )}
 
       <details className="text-sm text-muted">
-        <summary className="inline-flex min-h-11 cursor-pointer items-center">Demo location for testing</summary>
+        <summary className="inline-flex min-h-12 cursor-pointer items-center">Demo location for testing</summary>
         <div className="mt-1">
           <Input value={demoLoc} onChange={(e) => setDemoLoc(e.target.value)} placeholder="12.9177, 77.6233" aria-label="Demo location, latitude and longitude" />
           {demoLoc && (

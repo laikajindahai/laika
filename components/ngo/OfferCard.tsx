@@ -1,6 +1,7 @@
 "use client";
 
-import { memo, useState } from "react";
+import { memo, useEffect, useState } from "react";
+import { markOfferSeen } from "@/lib/autoDispatch";
 import ReportedAt, { NewBadge } from "@/components/ReportedAt";
 import { acceptOffer, passOffer, rejectOffer } from "@/lib/offers";
 import { kmBetween } from "@/lib/store";
@@ -11,6 +12,7 @@ import Countdown from "@/components/Countdown";
 import UrgencyChip from "@/components/UrgencyChip";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
+import Badge from "@/components/ui/Badge";
 import { Select } from "@/components/ui/Field";
 import Modal from "@/components/ui/Modal";
 
@@ -33,7 +35,26 @@ function OfferCard({ c, org, orgs }: { c: Case; org: Org; orgs: Org[] }) {
   const [partner, setPartner] = useState("");
   const [err, setErr] = useState("");
   const [sent, setSent] = useState(false);
-  if (!offer) return null;
+  const unseen = offer !== undefined && !offer.seenAt;
+  useEffect(() => {
+    if (unseen) markOfferSeen(c.id, org.id);
+  }, [unseen, c.id, org.id]);
+  if (!offer) {
+    // Cancelled because another organization accepted: shown muted, no actions.
+    const lost = [...c.offers].reverse().find((o) => o.orgId === org.id && o.state === "cancelled");
+    if (!lost || !c.acceptedByOrgId || c.acceptedByOrgId === org.id) return null;
+    return (
+      <Card className="opacity-70">
+        <div className="flex flex-wrap items-center gap-2">
+          <UrgencyChip urgency={c.urgency} />
+          <h3 className="text-base font-medium">{c.label}</h3>
+          <Badge>Taken</Badge>
+        </div>
+        <p className="mt-2 text-sm text-muted">Another organization accepted this case. No action needed.</p>
+        <p className="mt-1 text-xs text-muted">{c.landmark}</p>
+      </Card>
+    );
+  }
 
   const partners = orgs
     .filter((o) => o.verified && o.id !== org.id && !c.offers.some((x) => x.orgId === o.id))
@@ -60,6 +81,7 @@ function OfferCard({ c, org, orgs }: { c: Case; org: Org; orgs: Org[] }) {
         <div className="flex flex-wrap items-center gap-2">
           <UrgencyChip urgency={c.urgency} />
           <h3 className="text-base font-medium">{c.label}</h3>
+          {offer.rank !== undefined && <Badge dot={false}>Rank {offer.rank}</Badge>}
           <VerificationBadge label={effectiveLabel(c)} />
           <NewBadge at={c.createdAt} />
         </div>

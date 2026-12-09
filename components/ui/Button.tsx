@@ -5,18 +5,19 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "./cn";
 import Spinner from "./Spinner";
 
+// accent and outline are old names kept as aliases: accent = secondary (orange), outline = ghost.
 export type ButtonVariant = "primary" | "secondary" | "accent" | "outline" | "ghost" | "danger";
 
 const BASE =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-5 text-base font-medium transition-[background-color,border-color,opacity,transform] duration-150 ease-out active:translate-y-px disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40 select-none";
 const VARIANT: Record<ButtonVariant, string> = {
-  primary: "bg-fg text-black hover:bg-fg/85",
-  // Primary is off-white. Secondary is yellow and accent is orange, both with black text.
-  secondary: "bg-yellow text-black hover:bg-yellow/85",
-  accent: "bg-orange text-black hover:bg-orange/85",
-  outline: "border border-line-strong bg-raised text-fg hover:border-muted",
-  ghost: "text-fg hover:bg-raised",
-  danger: "border border-critical text-fg hover:bg-critical/15",
+  // Primary is yellow: the one main action on a screen. Secondary is orange. Both carry black text.
+  primary: "bg-yellow text-black hover:bg-yellow-hover max-md:min-h-[52px]",
+  secondary: "bg-orange text-black hover:bg-orange-hover",
+  accent: "bg-orange text-black hover:bg-orange-hover",
+  ghost: "border border-line-strong bg-transparent text-fg hover:bg-hover",
+  outline: "border border-line-strong bg-transparent text-fg hover:bg-hover",
+  danger: "bg-danger text-black hover:bg-danger/85",
 };
 
 export function buttonClass(variant: ButtonVariant = "outline", extra?: string, block?: boolean) {

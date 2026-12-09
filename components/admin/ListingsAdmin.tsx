@@ -49,7 +49,7 @@ function CopyNumber({ text }: { text: string }) {
 
 function Check({ checked, onChange, children }: { checked: boolean; onChange: (v: boolean) => void; children: React.ReactNode }) {
   return (
-    <label className="flex min-h-11 items-center gap-2 text-sm">
+    <label className="flex min-h-12 items-center gap-2 text-sm">
       <input type="checkbox" className="h-4 w-4 accent-[#EDEDED]" checked={checked} onChange={(e) => onChange(e.target.checked)} />
       {children}
     </label>

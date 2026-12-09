@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { memo, useState } from "react";
-import { manualRoute, widenRadius } from "@/lib/offers";
+import { useToast } from "@/components/ui/Toast";
+import { resumeDispatch } from "@/lib/autoDispatch";
 import { confirmTriage, dismissDuplicate, mergeCaseInto } from "@/lib/store";
 import { SPECIES_LABEL } from "@/lib/triage";
 import { effectiveLabel } from "@/lib/verify";
@@ -12,7 +13,6 @@ import UrgencyChip from "@/components/UrgencyChip";
 import { VerificationBadge } from "@/components/badges";
 import Button from "@/components/ui/Button";
 import EmptyState from "@/components/ui/EmptyState";
-import { Select } from "@/components/ui/Field";
 import VerifyButtons from "./VerifyButtons";
 
 const LIST = "divide-y divide-line overflow-hidden rounded-md border border-line bg-surface";
@@ -37,7 +37,7 @@ function offerSummary(c: Case, orgs: Org[]): string {
 }
 
 const CaseLink = ({ c, children }: { c: Case; children?: React.ReactNode }) => (
-  <Link href={`/admin/case/${c.id}`} className="block min-h-11 min-w-0 flex-1 py-1 hover:underline">
+  <Link href={`/admin/case/${c.id}`} className="block min-h-12 min-w-0 flex-1 py-1 hover:underline">
     <span className="text-sm">
       {SPECIES_LABEL[c.species]} · {c.label}
     </span>
@@ -47,7 +47,7 @@ const CaseLink = ({ c, children }: { c: Case; children?: React.ReactNode }) => (
 );
 
 const UnacceptedRow = memo(function UnacceptedRow({ c, orgs }: { c: Case; orgs: Org[] }) {
-  const [org, setOrg] = useState("");
+  const toast = useToast();
   const [err, setErr] = useState("");
   return (
     <li className="flex flex-col gap-2 px-4 py-3">
@@ -62,33 +62,18 @@ const UnacceptedRow = memo(function UnacceptedRow({ c, orgs }: { c: Case; orgs: 
       </p>
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
         <Button
-          onClick={() => {
-            const r = widenRadius(c.id);
-            setErr(r.ok ? "" : r.error);
-          }}
-        >
-          Widen radius
-        </Button>
-        <Select aria-label="Route to organization" value={org} onChange={(e) => setOrg(e.target.value)} className="sm:w-auto sm:min-w-56">
-          <option value="">Route to an organization</option>
-          {orgs
-            .filter((o) => o.verified)
-            .map((o) => (
-              <option key={o.id} value={o.id}>
-                {o.name}
-              </option>
-            ))}
-        </Select>
-        <Button
           variant="primary"
-          disabled={!org}
           onClick={() => {
-            const r = manualRoute(c.id, org);
+            const r = resumeDispatch(c.id);
             setErr(r.ok ? "" : r.error);
+            if (r.ok) toast("Dispatch resumed.");
           }}
         >
-          Route
+          Resume dispatch
         </Button>
+        <Link href={`/admin/case/${c.id}?tab=ranking`} className="inline-flex min-h-12 items-center text-sm underline">
+          Open case
+        </Link>
       </div>
       {err && (
         <p role="alert" className="text-xs">
@@ -117,7 +102,7 @@ export default function ReviewQueues({
   return (
     <div className="flex flex-col gap-8">
       <section>
-        <Heading title="Unaccepted" count={unaccepted.length} note="Rejected by every organization in range. Widen the radius or route a case by hand." />
+        <Heading title="Unaccepted" count={unaccepted.length} note="No eligible organization, or none accepted. Resume dispatch or open the case to send it by hand." />
         {unaccepted.length === 0 ? (
           <EmptyState title="Every case has an organization." />
         ) : (

@@ -15,8 +15,8 @@ export default function Chip({
       type="button"
       aria-pressed={selected}
       className={cn(
-        "inline-flex min-h-12 items-center gap-2 rounded-full border px-5 text-sm transition-colors duration-150 ease-out select-none",
-        selected ? "border-fg bg-fg text-black" : "border-line-strong bg-surface text-fg hover:border-muted",
+        "inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm transition-colors duration-150 ease-out select-none",
+        selected ? "border-orange bg-hover text-fg" : "border-line-strong bg-surface text-fg hover:bg-hover",
         className,
       )}
       {...rest}

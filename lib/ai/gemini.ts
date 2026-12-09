@@ -40,6 +40,8 @@ export { Type };
 
 interface CallOptions<T> {
   userText: string;
+  system?: string; // replaces the intake system instruction (the ranking step has no photo)
+  label?: string; // for the log line only
   photo?: { mime: string; data: string };
   schema: Schema;
   out: z.ZodType<T>;
@@ -73,7 +75,7 @@ export async function callGemini<T>(opts: CallOptions<T>): Promise<CallResult<T>
         model,
         contents: [{ role: "user", parts }],
         config: {
-          systemInstruction: SYSTEM_INSTRUCTION,
+          systemInstruction: opts.system ?? SYSTEM_INSTRUCTION,
           temperature: 0.2,
           responseMimeType: "application/json",
           responseSchema: opts.schema,
@@ -82,7 +84,7 @@ export async function callGemini<T>(opts: CallOptions<T>): Promise<CallResult<T>
       });
       const text = res.text;
       const cand = res.candidates?.[0];
-      const base = `[gemini] model=${model} image_bytes=${imageBytes} mime=${opts.photo?.mime ?? "none"} http=200 finish=${cand?.finishReason ?? "none"} block=${res.promptFeedback?.blockReason ?? "none"}`;
+      const base = `[gemini${opts.label ? `:${opts.label}` : ""}] model=${model} image_bytes=${imageBytes} mime=${opts.photo?.mime ?? "none"} http=200 finish=${cand?.finishReason ?? "none"} block=${res.promptFeedback?.blockReason ?? "none"}`;
       if (!text) {
         console.error(`${base} zod=not_run (empty reply)`);
         return { ok: false, reason: "empty_reply" };

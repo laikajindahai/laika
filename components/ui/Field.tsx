@@ -2,7 +2,7 @@ import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttribu
 import { cn } from "./cn";
 
 const CONTROL =
-  "w-full min-h-12 rounded-md border border-line-strong bg-surface px-4 py-2 text-base text-fg transition-colors duration-150 hover:border-muted focus-visible:border-fg disabled:opacity-40 aria-[invalid=true]:border-critical";
+  "w-full min-h-12 rounded-md border border-line-strong bg-surface px-4 py-2 text-base text-fg transition-colors duration-150 hover:border-muted focus-visible:border-orange disabled:opacity-40 aria-[invalid=true]:border-critical";
 
 export function controlClass(extra?: string) {
   return cn(CONTROL, extra);

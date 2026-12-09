@@ -27,8 +27,8 @@ export default function Modal({ open, onClose, title, children }: { open: boolea
         <div className="p-5">
           <div className="mb-4 flex items-start justify-between gap-4">
             <h2 className="text-base font-medium">{title}</h2>
-            <button type="button" onClick={onClose} aria-label="Close" className="-mr-2 -mt-2 inline-flex h-11 w-11 items-center justify-center rounded-md text-muted transition-colors duration-150 hover:text-fg">
-              <X size={16} strokeWidth={1.5} aria-hidden />
+            <button type="button" onClick={onClose} aria-label="Close" className="-mr-2 -mt-2 inline-flex h-12 w-12 items-center justify-center rounded-md text-muted transition-colors duration-150 hover:text-fg">
+              <X size={20} strokeWidth={1.75} aria-hidden />
             </button>
           </div>
           {children}

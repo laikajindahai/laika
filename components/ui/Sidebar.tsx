@@ -43,11 +43,11 @@ export default function Sidebar({ brand, tag, home, items, footer }: { brand: st
                 href={i.href}
                 aria-current={on ? "page" : undefined}
                 className={cn(
-                  "flex min-h-10 items-center gap-3 rounded-md px-3 text-sm transition-colors duration-150",
-                  on ? "bg-raised text-fg" : "text-muted hover:bg-raised hover:text-fg",
+                  "flex min-h-12 items-center gap-3 rounded-md px-3 text-sm transition-colors duration-150",
+                  on ? "bg-hover text-fg" : "text-muted hover:bg-hover hover:text-fg",
                 )}
               >
-                <Ic size={16} strokeWidth={1.5} aria-hidden />
+                <Ic size={20} strokeWidth={1.75} aria-hidden />
                 <span className="flex-1">{i.label}</span>
                 {i.badge ? <span className="tnum text-xs text-muted">{i.badge}</span> : null}
               </Link>
@@ -70,7 +70,7 @@ export default function Sidebar({ brand, tag, home, items, footer }: { brand: st
               aria-current={on ? "page" : undefined}
               className={cn("flex min-h-14 flex-1 flex-col items-center justify-center gap-1 text-xs transition-colors duration-150", on ? "text-fg" : "text-muted")}
             >
-              <Ic size={16} strokeWidth={1.5} aria-hidden />
+              <Ic size={20} strokeWidth={1.75} aria-hidden />
               {i.label}
             </Link>
           );

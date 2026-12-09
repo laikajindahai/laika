@@ -1,11 +1,10 @@
 "use client";
 
 import { Check, ImageOff, X } from "lucide-react";
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { buildPlan } from "@/lib/allocator";
-import { manualRoute, widenRadius } from "@/lib/offers";
 import { confirmTriage, dismissDuplicate, mergeCaseInto, undoMerge, useStore } from "@/lib/store";
 import { formatWait, useNow } from "@/lib/useNow";
 import { getScript } from "@/lib/firstAid";
@@ -24,12 +23,12 @@ import BackButton from "@/components/ui/BackButton";
 import Button from "@/components/ui/Button";
 import Card, { SectionTitle } from "@/components/ui/Card";
 import EmptyState from "@/components/ui/EmptyState";
-import { Select } from "@/components/ui/Field";
 import Icon from "@/components/ui/Icon";
 import Skeleton from "@/components/ui/Skeleton";
 import Tabs, { type TabDef } from "@/components/ui/Tabs";
 import AllocationPlan from "./AllocationPlan";
 import Collapsible from "./Collapsible";
+import DispatchPanel, { DispatchStatusLine, OverrideMenu } from "./DispatchPanel";
 import ReferByPhone from "./ReferByPhone";
 import VerifyButtons from "./VerifyButtons";
 
@@ -55,6 +54,11 @@ export function CaseDetailSkeleton({ panel }: { panel?: boolean }) {
 
 // "Why this order": the allocation plan narrowed to this one case. Computed only while its tab is open.
 function RankingTab({ caseId }: { caseId: string }) {
+  const showHospitals = () => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("tab", "hospitals");
+    window.history.replaceState(null, "", url);
+  };
   const data = useStore();
   const planNow = useNow(5000);
   const plan = useMemo(() => {
@@ -68,8 +72,16 @@ function RankingTab({ caseId }: { caseId: string }) {
     });
   }, [data, planNow]);
   const orgNames = useMemo(() => Object.fromEntries((data?.orgs ?? []).map((o) => [o.id, o.name])), [data?.orgs]);
-  if (!plan) return <Skeleton className="h-40 w-full" />;
-  return <AllocationPlan plan={plan} orgNames={orgNames} caseId={caseId} />;
+  const c = data?.cases.find((x) => x.id === caseId);
+  if (!plan || !c || !data) return <Skeleton className="h-40 w-full" />;
+  return (
+    <div className="flex flex-col gap-4">
+      <DispatchPanel c={c} orgs={data.orgs} onShowHospitals={showHospitals} />
+      <Collapsible title="Volunteer reassignment advice">
+        <AllocationPlan plan={plan} orgNames={orgNames} caseId={caseId} />
+      </Collapsible>
+    </div>
+  );
 }
 
 // The full case, for the platform admin: verification signals, duplicates, every NGO's offer and the
@@ -87,8 +99,6 @@ export default function AdminCaseDetail({
   const data = useStore();
   const now = useNow(1000);
   const router = useRouter();
-  const [route, setRoute] = useState("");
-  const [err, setErr] = useState("");
   const panel = variant === "panel";
   const open = (target: string) => (onOpenCase ? onOpenCase(target) : router.push(`/admin/case/${target}`));
 
@@ -118,7 +128,6 @@ export default function AdminCaseDetail({
   const orgName = (oid: string) => data.orgs.find((o) => o.id === oid)?.name ?? oid;
   const script = getScript(c.firstAidScriptId);
   const merged = c.reportIds.length > 1;
-  const canRoute = c.status === "unaccepted" || c.status === "offered" || c.status === "verified";
 
   const left = (
     <div className="flex min-w-0 flex-col gap-4">
@@ -142,6 +151,7 @@ export default function AdminCaseDetail({
             </Button>
           )}
         </div>
+        <DispatchStatusLine c={c} />
       </Card>
 
       <Card>
@@ -160,44 +170,9 @@ export default function AdminCaseDetail({
             {c.etaMinutes ? ` · ETA ${c.etaMinutes} min` : ""}
           </p>
         )}
-        {canRoute && (
-          <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-            <Button
-              onClick={() => {
-                const r = widenRadius(c.id);
-                setErr(r.ok ? "" : r.error);
-              }}
-            >
-              Widen radius
-            </Button>
-            <Select aria-label="Route to organization" value={route} onChange={(e) => setRoute(e.target.value)} className="sm:w-auto sm:min-w-52">
-              <option value="">Route to an organization</option>
-              {data.orgs
-                .filter((o) => o.verified)
-                .map((o) => (
-                  <option key={o.id} value={o.id}>
-                    {o.name}
-                  </option>
-                ))}
-            </Select>
-            <Button
-              variant="primary"
-              disabled={!route}
-              onClick={() => {
-                const r = manualRoute(c.id, route);
-                setErr(r.ok ? "" : r.error);
-              }}
-            >
-              Route
-            </Button>
-          </div>
-        )}
-        {err && (
-          <p role="alert" className="mt-2 text-xs">
-            <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-critical align-middle" />
-            {err}
-          </p>
-        )}
+        <div className="mt-3">
+          <OverrideMenu c={c} orgs={data.orgs} />
+        </div>
       </Card>
 
       {c.verification && (
@@ -363,7 +338,7 @@ export default function AdminCaseDetail({
           {merged && (
             <span className="flex items-center gap-2 text-xs text-muted">
               <span className="tnum">Merged: {c.reportIds.length} reports</span>
-              <Button className="min-h-11 px-3 text-xs" onClick={() => undoMerge(c.id)}>
+              <Button className="min-h-12 px-3 text-xs" onClick={() => undoMerge(c.id)}>
                 Undo merge
               </Button>
             </span>

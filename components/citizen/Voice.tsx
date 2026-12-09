@@ -16,7 +16,7 @@ export function MicButton({ v, label = "Describe by voice" }: { v: Speech; label
       onClick={v.listening ? v.stop : v.start}
       aria-label={v.listening ? "Stop recording" : label}
       aria-pressed={v.listening}
-      className={`flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-md border px-3 text-sm transition-colors duration-150 ${
+      className={`flex min-h-12 min-w-11 shrink-0 items-center justify-center gap-2 rounded-md border px-3 text-sm transition-colors duration-150 ${
         v.listening ? "border-critical bg-critical/15 text-fg" : "border-line-strong bg-surface text-fg hover:border-muted"
       }`}
     >

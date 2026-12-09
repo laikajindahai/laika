@@ -54,7 +54,7 @@ export default function ActiveRescues({ cases, now }: { cases: Case[]; now: numb
               <li key={c.id} className="shrink-0">
                 <Link
                   href={`/admin/case/${c.id}`}
-                  className="block min-h-11 min-w-52 rounded-md border border-line bg-surface px-4 py-2.5 transition-colors duration-150 hover:bg-raised"
+                  className="block min-h-12 min-w-52 rounded-md border border-line bg-surface px-4 py-2.5 transition-colors duration-150 hover:bg-hover"
                 >
                   <p className="text-sm">
                     {SPECIES_LABEL[c.species]} · {c.rescuer!.name}

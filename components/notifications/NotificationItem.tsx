@@ -52,9 +52,9 @@ export default function NotificationItem({
         <a
           href={`tel:${n.callPhone.replace(/s/g, "")}`}
           onClick={() => markRead(n.id)}
-          className="ml-4 mt-2 inline-flex min-h-11 items-center gap-2 rounded-md bg-fg px-4 text-sm font-medium text-black transition-colors hover:bg-fg/85"
+          className="ml-4 mt-2 inline-flex min-h-12 items-center gap-2 rounded-md bg-yellow px-5 text-base font-medium text-black transition-colors hover:bg-yellow-hover"
         >
-          <Phone size={16} strokeWidth={1.5} aria-hidden />
+          <Phone size={20} strokeWidth={1.75} aria-hidden />
           Call {n.callPhone}
         </a>
       )}

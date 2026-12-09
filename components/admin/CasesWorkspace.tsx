@@ -50,7 +50,7 @@ const Row = memo(function Row({
             e.stopPropagation();
             onSelect(c.id, e.currentTarget);
           }}
-          className="-my-2 min-h-11 rounded-md py-2 text-left"
+          className="-my-2 min-h-12 min-w-12 rounded-[10px] py-2 text-left"
           aria-label={`Open case: ${SPECIES_LABEL[c.species]}, ${c.landmark}`}
         >
           <span className="block">
@@ -206,7 +206,7 @@ export default function CasesWorkspace({ cases, orgs, compact }: { cases: Case[]
           </span>
           <span className="flex items-center gap-3">
             {compact && (
-              <Link href="/admin/cases" className="inline-flex min-h-11 items-center text-fg underline">
+              <Link href="/admin/cases" className="inline-flex min-h-12 items-center text-orange underline">
                 Open the full table
               </Link>
             )}
@@ -232,7 +232,7 @@ export default function CasesWorkspace({ cases, orgs, compact }: { cases: Case[]
             </Button>
             <Link
               href={`/admin/case/${selected}`}
-              className="inline-flex min-h-11 items-center gap-2 rounded-md px-2 text-sm text-muted transition-colors duration-150 hover:text-fg"
+              className="inline-flex min-h-12 items-center gap-2 rounded-md px-2 text-sm text-muted transition-colors duration-150 hover:text-fg"
             >
               Open full page
               <Icon as={ExternalLink} />

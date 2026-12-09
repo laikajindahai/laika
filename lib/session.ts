@@ -3,6 +3,10 @@ import { useSyncExternalStore } from "react";
 // Who is logged in on a dashboard, for display and for scoping what that dashboard shows (an NGO sees
 // its own cases; a volunteer sees their own task). The real gate is the httpOnly cookie plus
 // proxy.ts. Kept in this browser. Demo grade, not real authentication.
+//
+// The identity is kept per tab (sessionStorage), with the last login mirrored to localStorage so a new
+// tab of the same browser picks it up. That lets several organizations or volunteers be logged in in
+// different tabs of one browser, while the role cookie (one per role) still gates the area.
 
 function createSession<T>(key: string) {
   const listeners = new Set<() => void>();
@@ -11,7 +15,7 @@ function createSession<T>(key: string) {
 
   const readRaw = (): string | null => {
     try {
-      return window.localStorage.getItem(key);
+      return window.sessionStorage.getItem(key) ?? window.localStorage.getItem(key);
     } catch {
       return null;
     }
@@ -41,8 +45,13 @@ function createSession<T>(key: string) {
     get: getSnapshot,
     set(value: T | null) {
       try {
-        if (value) window.localStorage.setItem(key, JSON.stringify(value));
-        else window.localStorage.removeItem(key);
+        if (value) {
+          window.sessionStorage.setItem(key, JSON.stringify(value));
+          window.localStorage.setItem(key, JSON.stringify(value));
+        } else {
+          window.sessionStorage.removeItem(key);
+          window.localStorage.removeItem(key);
+        }
       } catch {
         // storage blocked: the nav just will not show the name
       }

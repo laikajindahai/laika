@@ -50,7 +50,7 @@ export function SwitchLink() {
     <Link
       href="/welcome"
       onClick={clearEntered}
-      className="inline-flex min-h-11 items-center text-sm text-muted underline transition-colors duration-150 hover:text-fg"
+      className="inline-flex min-h-12 items-center text-sm text-muted underline transition-colors duration-150 hover:text-fg"
     >
       Switch role
     </Link>
@@ -72,7 +72,7 @@ export function WelcomeChoices() {
           href={c.href}
           onClick={markEntered}
           className={`flex min-h-16 items-center gap-4 rounded-md border px-4 py-3 transition-colors duration-150 ${
-            i === 0 ? "border-fg bg-fg text-black hover:bg-fg/85" : "border-line-strong bg-surface text-fg hover:border-muted"
+            i === 0 ? "border-yellow bg-yellow text-black hover:bg-yellow-hover" : "border-line-strong bg-surface text-fg hover:border-muted"
           }`}
         >
           <Icon as={c.icon} size={20} />

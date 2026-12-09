@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { ngoStats } from "@/lib/ngoStats";
+import { useNow } from "@/lib/useNow";
 import ActiveCaseTable from "./ActiveCaseTable";
 import NgoGate from "./NgoGate";
 import OfferCard from "./OfferCard";
@@ -16,17 +17,22 @@ import type { Case, Org, StoreData } from "@/lib/types";
 const OFFER_PAGE = 50;
 
 function Dashboard({ data, org }: { data: StoreData; org: Org }) {
+  const now = useNow(30000);
   const view = useMemo(() => {
     // Only what is addressed to this NGO: pending offers, and cases it accepted. Newest first.
     const offers: Case[] = data.cases
       .filter((c) => c.status === "offered" && c.offers.some((o) => o.orgId === org.id && o.state === "pending"))
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    // Offers lost to another organization stay visible for ten minutes, muted.
+    const taken: Case[] = now === null ? [] : data.cases
+      .filter((c) => c.acceptedByOrgId && c.acceptedByOrgId !== org.id && c.offers.some((o) => o.orgId === org.id && o.state === "cancelled" && !c.offers.some((p) => p.orgId === org.id && p.state === "pending") && now - Date.parse(o.decidedAt ?? c.updatedAt) < 10 * 60_000))
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
     const active = data.cases
       .filter((c) => c.acceptedByOrgId === org.id && c.status !== "closed")
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
     const vols = data.volunteers.filter((v) => v.orgId === org.id && v.approval !== "pending");
-    return { offers, active, vols, stats: ngoStats(data, org.id) };
-  }, [data, org]);
+    return { offers, taken, active, vols, stats: ngoStats(data, org.id) };
+  }, [data, org, now]);
 
   const free = org.kennels.total - org.kennels.used;
   const onShift = view.vols.filter((v) => v.onShift).length;
@@ -79,15 +85,18 @@ function Dashboard({ data, org }: { data: StoreData; org: Org }) {
             ) : (
               <ActiveCaseTable rows={view.active} org={org} volunteers={view.vols} cases={data.cases} />
             )
-          ) : view.offers.length === 0 ? (
+          ) : view.offers.length === 0 && view.taken.length === 0 ? (
             <EmptyState
-              title="No offers right now. New cases near you appear here with a countdown."
-              action={view.active.length > 0 ? <LinkButton variant="accent" href="/ngo?tab=active">See active cases</LinkButton> : undefined}
+              title={org.onDuty === false ? "You are off duty. Offers will not arrive until you switch on duty." : "No offers right now. New cases near you appear here with a countdown."}
+              action={view.active.length > 0 ? <LinkButton variant="secondary" href="/ngo?tab=active">See active cases</LinkButton> : undefined}
             />
           ) : (
             <div className="flex flex-col gap-3">
               {view.offers.slice(0, OFFER_PAGE).map((c) => (
                 <OfferCard key={c.id} c={c} org={org} orgs={data.orgs} />
+              ))}
+              {view.taken.map((c) => (
+                <OfferCard key={`taken-${c.id}`} c={c} org={org} orgs={data.orgs} />
               ))}
             </div>
           )

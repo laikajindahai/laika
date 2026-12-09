@@ -4,6 +4,7 @@ import { buildSeed } from "./mockData";
 import { aiNeedsConfirm } from "./ai/merge";
 import { CARE_LEVEL_LABEL, type AiAssessmentRecord } from "./ai/schemas";
 import { tickOffers } from "./offers";
+import { dispatchCase } from "./autoDispatch";
 import { replaceMessages } from "./messages";
 import { readMyReportIds, setMyReports } from "./myReports";
 import { addNotification, removeNotifications, replaceNotifications } from "./notifications";
@@ -97,11 +98,24 @@ function save(data: StoreData) {
   writeRaw(JSON.stringify(data));
 }
 
+// Compute and write in one step. Tabs of one browser share this storage and each read-modify-write is
+// not atomic across tabs, so if another tab wrote between our read and our write we redo the change on
+// the fresh data (a few tries) instead of overwriting it. `compute` returns the new data, or null to skip.
+function txn(compute: (d: StoreData) => StoreData | null): void {
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const raw0 = readRaw();
+    const d = parse(raw0) ?? applySeed(Date.now());
+    const out = compute(d);
+    if (out === null) return;
+    if (attempt < 5 && raw0 !== null && readRaw() !== raw0) continue;
+    save(out);
+    return;
+  }
+}
+
 // Change the store in one step. `fn` edits the data in place; return false to skip saving.
 export function mutate(fn: (d: StoreData) => boolean | void): void {
-  const d = load();
-  if (fn(d) === false) return;
-  save(d);
+  txn((d) => (fn(d) === false ? null : d));
 }
 
 // Admin: put the demo data back: the one demo organization, no volunteers, no cases (the imported
@@ -282,38 +296,54 @@ export function addReport(
   result: TriageResult,
   opts?: { possibleDuplicate?: { caseId: string; distanceM: number } },
 ): { case: Case; reportId: string } {
-  const data = load();
   const now = new Date().toISOString();
-  const stamp = `${Date.now().toString(36)}${Math.floor(Math.random() * 1296).toString(36)}`;
+  const stamp = `${Date.now().toString(36)}${Math.floor(Math.random() * 1296).toString(36)}${Math.floor(Math.random() * 1296).toString(36)}`;
   const animalId = `a-${stamp}`;
   const reportId = `r-${stamp}`;
   const caseId = `c-${stamp}`;
+  let c!: Case;
+  let keepReport!: Report;
+  let keepAnimal!: Animal;
 
-  const report = makeReport(input, reportId, animalId, now);
-  // Silent verification: never blocks first-aid guidance, never shown to the citizen.
-  const verification = verifyReport(report, {
-    now: Date.now(),
-    reports: data.reports,
-    ownReportIds: readMyReportIds(),
-    selfId: reportId,
-  });
-  const dupe = opts?.possibleDuplicate;
-  const c = makeCase(report, result, caseId, now, verification, dupe, input.ai, input.aiUnavailable);
-  const animal = makeAnimal(result, animalId, reportId, caseId, c, now);
-  if (dupe) {
-    animal.timeline.push({
-      at: now,
-      event: `Possible duplicate of #${dupe.caseId}: ${dupe.distanceM.toFixed(1)} m away, no photo comparison was possible`,
-      by: "System",
-      internal: true,
+  txn((data) => {
+    const report = makeReport(input, reportId, animalId, now);
+    keepReport = report;
+    // Silent verification: never blocks first-aid guidance, never shown to the citizen.
+    const verification = verifyReport(report, {
+      now: Date.now(),
+      reports: data.reports,
+      ownReportIds: readMyReportIds(),
+      selfId: reportId,
     });
+    const dupe = opts?.possibleDuplicate;
+    c = makeCase(report, result, caseId, now, verification, dupe, input.ai, input.aiUnavailable);
+    const animal = makeAnimal(result, animalId, reportId, caseId, c, now);
+    keepAnimal = animal;
+    if (dupe) {
+      animal.timeline.push({
+        at: now,
+        event: `Possible duplicate of #${dupe.caseId}: ${dupe.distanceM.toFixed(1)} m away, no photo comparison was possible`,
+        by: "System",
+        internal: true,
+      });
+    }
+    return { ...data, animals: [...data.animals, animal], reports: [...data.reports, report], cases: [...data.cases, c] };
+  });
+  // Two tabs can submit in the same millisecond, and the browser's per-tab storage cache can let one
+  // write overwrite the other. A report must never be lost, so check shortly after and put it back.
+  for (const delay of [400, 1500]) {
+    setTimeout(() => {
+      txn((d) => {
+        if (d.cases.some((x) => x.id === caseId)) return null;
+        return { ...d, animals: [...d.animals, keepAnimal], reports: [...d.reports, keepReport], cases: [...d.cases, c] };
+      });
+    }, delay);
   }
-
-  save({ ...data, animals: [...data.animals, animal], reports: [...data.reports, report], cases: [...data.cases, c] });
   notifyNewCase(c);
-  // Start the offers now, at submit time, so a verified case does not wait for a dashboard timer.
-  // (A Suspicious or possible-duplicate case is "under_review" and is skipped by the engine.)
-  tickOffers();
+  // Start dispatch now, at submit time, so a verified case does not wait for a dashboard timer. It is
+  // idempotent and the 2-second tick would start it anyway. (A Suspicious or possible-duplicate case is
+  // "under_review" and is skipped until a person releases it.)
+  void dispatchCase(caseId);
   return { case: c, reportId };
 }
 

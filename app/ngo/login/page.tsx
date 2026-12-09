@@ -8,7 +8,7 @@ export default function NgoLoginPage() {
   return (
     <AuthCard title="Organization login" subtitle="Hospitals, veterinarians and NGOs.">
       <LoginForm />
-      <Link href="/ngo/register" className="mt-5 flex min-h-11 items-center justify-center text-sm text-muted underline hover:text-fg">
+      <Link href="/ngo/register" className="mt-5 flex min-h-12 items-center justify-center text-sm text-orange underline hover:text-orange-hover">
         Register your organization
       </Link>
       <DemoCredentials

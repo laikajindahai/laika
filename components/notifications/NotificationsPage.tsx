@@ -44,7 +44,7 @@ export default function NotificationsPage({ audience }: { audience: Audience }) 
               <section key={caseId} className="overflow-hidden rounded-md border border-line bg-surface">
                 <header className="flex items-center justify-between gap-3 border-b border-line bg-raised px-4 py-2.5">
                   <span className="min-w-0 truncate text-sm font-medium">{c ? `${c.label} · ${c.landmark}` : caseId}</span>
-                  <Link href={notificationHref(audience, caseId)} className="inline-flex min-h-11 items-center text-sm underline">
+                  <Link href={notificationHref(audience, caseId)} className="inline-flex min-h-12 items-center text-sm underline">
                     Open
                   </Link>
                 </header>

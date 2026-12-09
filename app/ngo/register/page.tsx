@@ -185,7 +185,7 @@ export default function OrgRegisterPage() {
         <Button type="submit" variant="primary" loading={busy} block>
           Register
         </Button>
-        <Link href="/ngo/login" className="flex min-h-11 items-center justify-center text-sm text-muted underline hover:text-fg">
+        <Link href="/ngo/login" className="flex min-h-12 items-center justify-center text-sm text-orange underline hover:text-orange-hover">
           Already registered? Log in
         </Link>
       </form>

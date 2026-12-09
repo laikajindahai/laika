@@ -209,6 +209,44 @@ export interface Offer {
   decidedAt?: string;
   manual?: boolean; // routed by an admin
   passedFrom?: string; // org that passed it on
+  rank?: number; // position in the AI-assisted ranking when it was sent
+  score?: number; // final score 0-100
+  why?: string; // one-line reason for the rank (AI-suggested)
+  seenAt?: string; // the organization opened the offer
+  wave?: number; // which release wave sent it
+}
+
+// ---- Automatic dispatch (lib/autoDispatch.ts) ----
+export type FactorKey = "distance" | "capability" | "availability" | "volunteers" | "reviews" | "past";
+export type Factors = Record<FactorKey, number>; // each 0-100
+export type Weights = Record<FactorKey, number>; // integers summing to 100
+
+export interface RankedOrg {
+  orgId: string;
+  rank: number; // 1 is best
+  score: number; // sum(weight x factor) / 100
+  factors: Factors;
+  km: number;
+  why?: string; // per-organization reason from the ranking step
+  sentWave?: number; // set once an offer was sent
+}
+
+export interface Dispatch {
+  phase: "ranking" | "active" | "exhausted";
+  paused?: boolean; // an admin paused dispatch: no new offers until resumed
+  exhaustedReason?: string; // set with phase "exhausted"
+  radiusKm: number;
+  rankToken: string; // identifies the ranking request in flight, so only one result is applied
+  rankStartedAt: string;
+  weights?: Weights;
+  weightsSource?: "ai" | "default";
+  rationale?: string;
+  ranked: RankedOrg[]; // the current round, best first
+  wave: number; // release waves already sent in this round
+  nextWaveAt?: string; // ISO, when the next wave is due
+  round: number; // 1 for the first radius, up by one for each widening
+  filtered: { orgId: string; reason: string; radiusKm: number }[]; // hard-filter reasons, for the admin
+  overridden?: boolean;
 }
 
 export interface Rescuer {
@@ -243,6 +281,7 @@ export interface Case {
   status: CaseStatus;
   offers: Offer[];
   offerRadiusKm?: number; // current search radius
+  dispatch?: Dispatch; // the automatic dispatch state (lib/autoDispatch.ts)
   acceptedByOrgId?: string;
   rescuer?: Rescuer; // the volunteer assigned by the NGO
   volunteerResponse?: "pending" | "accepted"; // has the volunteer accepted the task?
@@ -285,6 +324,9 @@ export interface Org {
   emergency?: boolean; // hospitals and veterinarians: emergency services offered
   listingId?: string; // the imported directory listing this organization claimed
   demoAccess?: boolean; // a demo login, not an active partner
+  onDuty?: boolean; // missing means on duty; off-duty organizations get no offers
+  rating?: { count: number; mean: number }; // review count and mean (1-5), used by the ranking
+  test?: boolean; // a labelled test organization
   salt: string;
   passwordHash: string;
   verified: boolean; // false until an admin approves ("Pending verification")

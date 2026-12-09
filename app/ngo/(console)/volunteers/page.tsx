@@ -61,7 +61,7 @@ const ApprovedRow = memo(function ApprovedRow({ v, task }: { v: VolunteerRec; ta
           {task && (
             <p className="mt-2 text-sm">
               <span className="text-muted">On a task: </span>
-              <Link href={`/ngo/case/${task.id}`} className="underline">
+              <Link href={`/ngo/case/${task.id}`} className="text-orange underline">
                 {task.label}, {task.landmark}
               </Link>
             </p>

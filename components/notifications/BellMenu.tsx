@@ -38,9 +38,9 @@ export default function BellMenu({ audience }: { audience: Audience }) {
         onClick={() => setOpen((o) => !o)}
         aria-label={`Notifications${unread ? `, ${unread} unread` : ""}`}
         aria-expanded={open}
-        className="relative inline-flex h-11 w-11 items-center justify-center rounded-md text-muted transition-colors duration-150 hover:bg-raised hover:text-fg"
+        className="relative inline-flex h-12 w-12 items-center justify-center rounded-md text-muted transition-colors duration-150 hover:bg-hover hover:text-fg"
       >
-        <Bell size={16} strokeWidth={1.5} aria-hidden />
+        <Bell size={20} strokeWidth={1.75} aria-hidden />
         {unread > 0 && <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-critical" />}
       </button>
 
@@ -48,7 +48,7 @@ export default function BellMenu({ audience }: { audience: Audience }) {
         <div className="enter absolute right-0 top-full z-50 mt-2 w-80 max-w-[calc(100vw-2rem)] overflow-hidden rounded-md border border-line-strong bg-surface text-left">
           <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
             <span className="text-sm font-medium">Notifications</span>
-            <button type="button" onClick={() => markAllRead(audience, scope)} disabled={unread === 0} className="min-h-11 text-xs text-muted underline transition-colors hover:text-fg disabled:opacity-40">
+            <button type="button" onClick={() => markAllRead(audience, scope)} disabled={unread === 0} className="min-h-12 text-xs text-muted underline transition-colors hover:text-fg disabled:opacity-40">
               Mark all read
             </button>
           </div>
@@ -59,7 +59,7 @@ export default function BellMenu({ audience }: { audience: Audience }) {
               items.slice(0, 8).map((n) => <NotificationItem key={n.id} n={n} now={now} onOpen={() => setOpen(false)} />)
             )}
           </div>
-          <Link href={NOTIFICATIONS_HREF[audience]} onClick={() => setOpen(false)} className="block border-t border-line px-4 py-3 text-center text-sm transition-colors hover:bg-raised">
+          <Link href={NOTIFICATIONS_HREF[audience]} onClick={() => setOpen(false)} className="block border-t border-line px-4 py-3 text-center text-sm transition-colors hover:bg-hover">
             See all
           </Link>
         </div>

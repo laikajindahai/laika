@@ -32,7 +32,9 @@ export async function proxy(request: NextRequest) {
   if (!area) return NextResponse.next();
 
   const authed = request.cookies.get(COOKIE[area.role])?.value === (await sessionToken(area.role));
-  if (pathname === area.login && authed) return NextResponse.redirect(new URL(area.prefix, request.url));
+  // ?switch=1 lets a logged-in browser reach the login page to sign in as a different account (each tab
+  // keeps its own identity, see lib/session.ts).
+  if (pathname === area.login && authed && !request.nextUrl.searchParams.has("switch")) return NextResponse.redirect(new URL(area.prefix, request.url));
   if (!area.open.includes(pathname) && !authed) return NextResponse.redirect(new URL(area.login, request.url));
   return NextResponse.next();
 }

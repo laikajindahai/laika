@@ -2,12 +2,12 @@ import "server-only";
 import { z } from "zod";
 import { aiConfigured } from "./gemini";
 
-// Shared guards for the AI routes: body cap, input validation, a 10 requests a minute limit per IP.
+// Shared guards for the AI routes: body cap, input validation, a 30 requests a minute limit per IP (about three calls per report).
 // Every failure is reported as { ok: false, reason } with HTTP 200 so the app can fall back silently.
 
 const MAX_BODY = 3 * 1024 * 1024;
 const WINDOW_MS = 60_000;
-const LIMIT = 10;
+const LIMIT = 30;
 const hits = new Map<string, number[]>();
 
 export function rateLimited(ip: string, now = Date.now()): boolean {

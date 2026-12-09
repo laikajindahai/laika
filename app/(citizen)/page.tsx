@@ -8,7 +8,7 @@ import Icon from "@/components/ui/Icon";
 import { SectionTitle } from "@/components/ui/Card";
 
 const QUIET =
-  "flex min-h-11 items-center justify-between gap-3 border-b border-line py-2 text-sm text-fg transition-colors duration-150 hover:text-muted";
+  "flex min-h-12 items-center justify-between gap-3 border-b border-line py-2 text-sm text-fg transition-colors duration-150 hover:text-muted";
 
 export default function Home() {
   return (

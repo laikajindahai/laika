@@ -49,7 +49,7 @@ export default function AdminAnalyticsPage() {
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 md:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-xl">Analytics</h1>
-        <Link href="/admin" className="inline-flex min-h-11 items-center text-sm text-muted hover:text-fg">
+        <Link href="/admin" className="inline-flex min-h-12 items-center text-sm text-muted hover:text-fg">
           Back to overview
         </Link>
       </div>

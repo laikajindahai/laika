@@ -2,18 +2,22 @@
 
 import { useState } from "react";
 import { resetListings } from "@/lib/hospitals";
-import { DEFAULT_SETTINGS, resetSettings, saveSettings, useSettings } from "@/lib/settings";
+import { DEFAULT_SETTINGS, resetSettings, saveSettings, useSettings, type Tier } from "@/lib/settings";
+import { addTestOrganizations, TEST_PASSWORD } from "@/lib/testData";
+import type { Urgency } from "@/lib/types";
 import { resetAiStats, useAiStats } from "@/lib/ai/client";
 import { clearAllCases, resetDemo, simulateSurge } from "@/lib/store";
 import DemoBadge from "@/components/DemoBadge";
 import Button from "@/components/ui/Button";
 import Card, { SectionTitle } from "@/components/ui/Card";
-import { Field, Input } from "@/components/ui/Field";
+import { Field, Input, Select } from "@/components/ui/Field";
 import Modal from "@/components/ui/Modal";
 import Switch from "@/components/ui/Switch";
 import { useToast } from "@/components/ui/Toast";
 
-type Demo = "surge" | "load" | "clear";
+type Demo = "surge" | "load" | "clear" | "test";
+const URGENCIES: Urgency[] = ["CRITICAL", "HIGH", "WATCH", "LOW"];
+type TierForm = { first: string; second: string; delayMin: string; thereafter: Tier["thereafter"] };
 
 const DEMO_COPY: Record<Demo, { title: string; body: string; action: string; danger?: boolean }> = {
   surge: {
@@ -26,6 +30,11 @@ const DEMO_COPY: Record<Demo, { title: string; body: string; action: string; dan
     body: "Resets to the starting data: the imported hospital listings and the one demo organization. Cases and volunteers are removed.",
     action: "Load demo data",
     danger: true,
+  },
+  test: {
+    title: "Add test organizations",
+    body: "Adds three labelled test organizations (NGO, veterinarian, hospital) with volunteers on shift, so dispatch has someone to rank. Safe to run twice.",
+    action: "Add test organizations",
   },
   clear: {
     title: "Clear all cases",
@@ -42,6 +51,8 @@ export default function AdminSettingsPage() {
   const toast = useToast();
   const [edit, setEdit] = useState<{ steps: string; timeout: string; critical: string; parallel: string } | null>(null);
   const [error, setError] = useState("");
+  const [tierEdit, setTierEdit] = useState<Record<Urgency, TierForm> | null>(null);
+  const [tierError, setTierError] = useState("");
   const [pending, setPending] = useState<Demo | null>(null);
   const [busy, setBusy] = useState(false);
   const form = edit ?? {
@@ -51,6 +62,34 @@ export default function AdminSettingsPage() {
     parallel: String(current.criticalParallel),
   };
   const set = (k: keyof typeof form, v: string) => setEdit({ ...form, [k]: v });
+  const tierForm =
+    tierEdit ??
+    (Object.fromEntries(
+      URGENCIES.map((u) => {
+        const t = current.tiers[u];
+        return [u, { first: String(t.first), second: String(t.second), delayMin: String(t.delayMin), thereafter: t.thereafter }];
+      }),
+    ) as Record<Urgency, TierForm>);
+  const setTier = (u: Urgency, k: keyof TierForm, v: string) => setTierEdit({ ...tierForm, [u]: { ...tierForm[u], [k]: v } });
+
+  function saveTiers() {
+    const tiers = {} as Record<Urgency, Tier>;
+    for (const u of URGENCIES) {
+      const f = tierForm[u];
+      const first = Number(f.first);
+      const second = Number(f.second);
+      const delayMin = Number(f.delayMin);
+      if (![first, second].every((n) => Number.isInteger(n) && n >= 0) || !(Number.isFinite(delayMin) && delayMin >= 0)) {
+        setTierError(`Check ${u}: counts are whole numbers from 0 and the delay is 0 or more minutes.`);
+        return;
+      }
+      tiers[u] = { first, second, delayMin, thereafter: f.thereafter };
+    }
+    setTierError("");
+    saveSettings({ ...current, tiers });
+    setTierEdit(null);
+    toast("Saved. New offers use these tiers.");
+  }
 
   function save() {
     const steps = form.steps.split(",").map((x) => Number(x.trim())).filter((n) => Number.isFinite(n) && n > 0);
@@ -73,6 +112,14 @@ export default function AdminSettingsPage() {
     setBusy(true);
     try {
       if (pending === "surge") toast(`Added ${simulateSurge()} reports at once.`);
+      else if (pending === "test") {
+        const n = await addTestOrganizations();
+        toast(
+          n === 0
+            ? "The test organizations are already there."
+            : `Added ${n} test organization${n === 1 ? "" : "s"}. Log in with test-ngo@demo.pawalert, test-vet@demo.pawalert or test-hospital@demo.pawalert, password ${TEST_PASSWORD}.`,
+        );
+      }
       else if (pending === "clear") {
         clearAllCases();
         toast("All cases cleared.");
@@ -139,6 +186,67 @@ export default function AdminSettingsPage() {
         </form>
       </Card>
 
+      <Card>
+        <form
+          className="flex flex-col gap-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            saveTiers();
+          }}
+        >
+          <SectionTitle>Dispatch tiers</SectionTitle>
+          <p className="text-sm text-muted">
+            How many organizations are asked at a time, best ranked first. The second wave goes out after the delay if nobody has answered. Then
+            the rest go all at once or one at a time. 0 means everyone left.
+          </p>
+          {URGENCIES.map((u) => (
+            <fieldset key={u} className="flex flex-col gap-2 border-t border-line pt-3">
+              <legend className="sr-only">{u}</legend>
+              <p className="text-sm font-medium">{u}</p>
+              <div className="grid gap-3 sm:grid-cols-4">
+                <Field label="First wave">
+                  {(id) => <Input id={id} inputMode="numeric" value={tierForm[u].first} onChange={(e) => setTier(u, "first", e.target.value)} />}
+                </Field>
+                <Field label="Second wave">
+                  {(id) => <Input id={id} inputMode="numeric" value={tierForm[u].second} onChange={(e) => setTier(u, "second", e.target.value)} />}
+                </Field>
+                <Field label="Delay (min)">
+                  {(id) => <Input id={id} inputMode="decimal" value={tierForm[u].delayMin} onChange={(e) => setTier(u, "delayMin", e.target.value)} />}
+                </Field>
+                <Field label="Thereafter">
+                  {(id) => (
+                    <Select id={id} value={tierForm[u].thereafter} onChange={(e) => setTier(u, "thereafter", e.target.value)}>
+                      <option value="all">All at once</option>
+                      <option value="one">One at a time</option>
+                    </Select>
+                  )}
+                </Field>
+              </div>
+            </fieldset>
+          ))}
+          {tierError && (
+            <p role="alert" className="text-sm">
+              {tierError}
+            </p>
+          )}
+          <div className="flex flex-wrap items-center gap-3">
+            <Button type="submit" variant="primary">
+              Save tiers
+            </Button>
+            <Button
+              onClick={() => {
+                saveSettings({ ...current, tiers: DEFAULT_SETTINGS.tiers });
+                setTierEdit(null);
+                setTierError("");
+                toast("Tiers are back to the defaults.");
+              }}
+            >
+              Reset tiers
+            </Button>
+          </div>
+        </form>
+      </Card>
+
       <Card className="flex flex-col gap-3">
         <SectionTitle>Gemini AI (advisory)</SectionTitle>
         <div className="flex items-center justify-between gap-3 text-sm">
@@ -167,7 +275,8 @@ export default function AdminSettingsPage() {
         </div>
         <p className="text-sm text-muted">These change the data in this browser. Each one asks you to confirm.</p>
         <div className="flex flex-wrap gap-2">
-          <Button variant="accent" onClick={() => setPending("surge")}>Simulate surge</Button>
+          <Button variant="secondary" onClick={() => setPending("surge")}>Simulate surge</Button>
+          <Button onClick={() => setPending("test")}>Add test organizations</Button>
           <Button variant="danger" onClick={() => setPending("load")}>
             Load demo data
           </Button>

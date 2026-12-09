@@ -17,9 +17,9 @@ export default function BackButton({ fallback, label = "Back", className }: { fa
     <button
       type="button"
       onClick={back}
-      className={cn("-ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 text-sm text-muted transition-colors duration-150 hover:text-fg", className)}
+      className={cn("-ml-2 inline-flex min-h-12 items-center gap-1.5 rounded-md px-2 text-sm text-muted transition-colors duration-150 hover:text-fg", className)}
     >
-      <ArrowLeft size={16} strokeWidth={1.5} aria-hidden />
+      <ArrowLeft size={20} strokeWidth={1.75} aria-hidden />
       {label}
     </button>
   );

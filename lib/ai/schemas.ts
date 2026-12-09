@@ -103,3 +103,33 @@ export interface AiAssessmentRecord extends AiAssessResult {
 }
 
 export type AiReply<T> = { ok: true; data: T; model: string } | { ok: false; reason: string };
+
+// ---- Dispatch ranking (anonymous): the model only sees labels and numbers ----
+export const FACTOR_KEYS = ["distance", "capability", "availability", "volunteers", "reviews", "past"] as const;
+const factor = z.number().min(0).max(100);
+const factorsSchema = z.object({ distance: factor, capability: factor, availability: factor, volunteers: factor, reviews: factor, past: factor }).strict();
+
+export const RankIn = z
+  .object({
+    urgency: z.enum(["CRITICAL", "HIGH", "WATCH", "LOW"]),
+    care_level: z.enum(CARE_LEVELS),
+    capabilities: z.array(z.string().max(80)).max(6),
+    radius_km: z.number().min(1).max(100),
+    candidates: z.array(z.object({ id: z.string().regex(/^[A-Z]{1,2}$/), factors: factorsSchema }).strict()).min(1).max(30),
+  })
+  .strict();
+export type RankInput = z.infer<typeof RankIn>;
+
+export const RankOut = z.object({
+  weights: z.object({
+    distance: z.number().int(),
+    capability: z.number().int(),
+    availability: z.number().int(),
+    volunteers: z.number().int(),
+    reviews: z.number().int(),
+    past: z.number().int(),
+  }),
+  rationale: z.string().max(300),
+  reasons: z.array(z.object({ id: z.string().max(3), reason: z.string().max(160) })).max(30),
+});
+export type RankResult = z.infer<typeof RankOut>;

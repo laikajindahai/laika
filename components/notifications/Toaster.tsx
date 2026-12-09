@@ -43,7 +43,7 @@ export default function Toaster({ audience }: { audience: Audience }) {
         <div key={n.id} role="status" className="enter pointer-events-auto rounded-md border border-line-strong bg-raised">
           <button
             type="button"
-            className="block min-h-11 w-full p-3 text-left"
+            className="block min-h-12 w-full p-3 text-left"
             onClick={() => {
               markRead(n.id);
               setToasts((t) => t.filter((x) => x.id !== n.id));

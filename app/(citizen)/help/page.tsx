@@ -195,7 +195,7 @@ function CallCard({ href, title, phone, children }: { href: string; title: strin
         {children}
         <span className="tnum block text-sm text-muted">{phone}</span>
       </span>
-      <span className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md bg-fg px-4 text-sm font-medium text-black">
+      <span className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-md bg-yellow px-4 text-sm font-medium text-black">
         <Icon as={Phone} />
         Call
       </span>
