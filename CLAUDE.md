@@ -51,5 +51,8 @@ Related safety rules:
 - Demo scope is defined in `docs/BUILD_PLAN.md`. Do not build PRD features outside it.
 - Anything simulated must be labeled **"Demo"** in the UI (see BUILD_PLAN).
 - Claude API is used for **triage only**. Everything else is scripted or seeded.
-- No database. Seeded mock data in code.
+- **Backend: Supabase (Postgres, Auth, Storage).** It is the source of truth for the store, offers, sessions, auth and role gating (`proxy.ts`). Decided on Dec 9, 2026, replacing the earlier "no database" demo rule; the user accepted this scope.
+- **localStorage is only for drafts and UI preferences** (for example the report draft and display settings). No case, org, volunteer, offer, notification or session data lives there.
+- **Supabase secrets:** `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_PROJECT_REF` are in `.env.local`; never open or print that file. The service-role key is server-only (route handlers, server actions), never `NEXT_PUBLIC_` and never in client code. The CLI token and DB password come from the terminal env vars `SUPABASE_ACCESS_TOKEN` and `SUPABASE_DB_PASSWORD`; never write them to a file, a commit or a log.
+- Row Level Security on every table. Anonymous reporters stay anonymous by default (see the privacy rules above).
 - Never put the Anthropic API key in client code; call it from a Next.js route handler.
