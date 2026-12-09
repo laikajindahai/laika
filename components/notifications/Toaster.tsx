@@ -29,7 +29,6 @@ export default function Toaster({ audience }: { audience: Audience }) {
     );
     for (const n of items) seen.current.add(n.id);
     if (fresh.length === 0) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- reacting to new notifications from outside React
     setToasts((t) => [...fresh.reverse(), ...t].slice(0, 3));
     for (const n of fresh) {
       setTimeout(() => setToasts((t) => t.filter((x) => x.id !== n.id)), SHOW_MS);

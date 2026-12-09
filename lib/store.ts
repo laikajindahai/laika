@@ -515,7 +515,8 @@ export function assignVolunteer(caseId: string, volunteerId: string, by: string)
     c.etaMinutes = etaMinutes(view, c);
     c.status = "volunteer_assigned";
     c.updatedAt = new Date().toISOString();
-    logEvent(d, c, `Volunteer assigned: ${v.name}`, by);
+    // Internal until the volunteer accepts: the citizen is not shown a name that may still decline.
+    logEvent(d, c, `Volunteer assigned: ${v.name}`, by, true);
     name = v.name;
     task = `${c.label}, ${c.landmark}`;
     out = { ok: true };
