@@ -1,3 +1,4 @@
+import type { AiAssessmentRecord } from "./ai/schemas";
 // Core domain types. The Animal is the core entity (PRD 1.2, 34): reports and cases attach to it.
 // Four areas use this data: citizens (no login), volunteers, NGOs and the platform admin.
 
@@ -166,6 +167,7 @@ export interface Report {
   location: Location;
   reporterContact?: string; // only if the reporter chose to share it
   reporterName?: string; // optional, shared only the same way
+  aiPhotoMatches?: boolean; // the AI's view of whether the photo matches the description
   fingerprint?: Fingerprint; // photo fingerprint for duplicate detection
   // Set when a coordinator merged this report's own case into another. Lets "Undo merge" restore it.
   mergedFrom?: { caseId: string; animalId: string };
@@ -235,7 +237,9 @@ export interface Case {
   verification?: Verification;
   // A case within 20 m whose photo could not be compared. An admin confirms or dismisses it.
   possibleDuplicateOf?: { caseId: string; distanceM: number };
-  needsHumanConfirm: boolean; // Tier 2 when confidence is below 0.75
+  needsHumanConfirm: boolean; // Tier 2 when confidence is below 0.75, or the AI is unsure
+  aiUnavailable?: boolean; // the AI was switched on but the call failed (the case says "AI unavailable")
+  ai?: AiAssessmentRecord; // advisory Gemini assessment; staff only, never shown to the citizen
   status: CaseStatus;
   offers: Offer[];
   offerRadiusKm?: number; // current search radius

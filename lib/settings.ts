@@ -6,6 +6,7 @@ export interface Settings {
   timeoutMin: number; // how long one NGO has to answer an offer
   criticalTimeoutMin: number; // shorter window for CRITICAL cases
   criticalParallel: number; // CRITICAL cases are offered to this many NGOs at once
+  useAi?: boolean; // ask Gemini for follow-up questions and an advisory assessment (default on)
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -13,6 +14,7 @@ export const DEFAULT_SETTINGS: Settings = {
   timeoutMin: 5,
   criticalTimeoutMin: 2,
   criticalParallel: 3,
+  useAi: true,
 };
 
 const store = createListStore<Settings>("platformSettings");

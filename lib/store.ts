@@ -1,6 +1,8 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { etaMinutes, VEHICLE_LABEL } from "./dispatch";
 import { buildSeed } from "./mockData";
+import { aiNeedsConfirm } from "./ai/merge";
+import { CARE_LEVEL_LABEL, type AiAssessmentRecord } from "./ai/schemas";
 import { tickOffers } from "./offers";
 import { replaceMessages } from "./messages";
 import { readMyReportIds, setMyReports } from "./myReports";
@@ -176,6 +178,8 @@ export interface NewReport {
   location: Location;
   reporterContact?: string;
   reporterName?: string;
+  ai?: AiAssessmentRecord; // advisory Gemini result, already merged into `result` by the caller
+  aiUnavailable?: boolean; // the AI was on but the call failed
   answers: Record<string, string>;
   channel?: Channel;
 }
@@ -191,6 +195,7 @@ function makeReport(input: NewReport, id: string, animalId: string, now: string)
     location: input.location,
     reporterContact: input.reporterContact,
     reporterName: input.reporterName,
+    aiPhotoMatches: input.ai?.photo_matches_description,
     fingerprint: input.fingerprint,
     answers: input.answers,
     createdAt: now,
@@ -210,6 +215,8 @@ function makeCase(
   now: string,
   verification: Verification,
   possibleDuplicate?: { caseId: string; distanceM: number },
+  ai?: AiAssessmentRecord,
+  input_aiUnavailable = false,
 ): Case {
   const loc = report.location;
   return {
@@ -217,7 +224,7 @@ function makeCase(
     animalId: report.animalId,
     reportIds: [report.id],
     species: result.species,
-    label: SPECIES_LABEL[result.species],
+    label: result.speciesLabel ?? SPECIES_LABEL[result.species],
     urgency: result.urgency,
     confidence: result.confidence,
     parameters: result.parameters,
@@ -230,7 +237,9 @@ function makeCase(
     photoThumb: report.photoThumb,
     verification,
     possibleDuplicateOf: possibleDuplicate,
-    needsHumanConfirm: result.confidence < 0.75,
+    needsHumanConfirm: result.confidence < 0.75 || aiNeedsConfirm(ai),
+    ai,
+    aiUnavailable: input_aiUnavailable || undefined,
     status: entryStatus(verification, Boolean(possibleDuplicate)),
     offers: [],
     createdAt: now,
@@ -241,7 +250,10 @@ function makeCase(
 function makeAnimal(result: TriageResult, animalId: string, reportId: string, caseId: string, c: Case, now: string): Animal {
   const timeline: TimelineEvent[] = [
     { at: now, event: "Report received", by: "Reporter" },
-    { at: now, event: `Triaged ${result.urgency}`, by: "System" },
+    { at: now, event: `Triaged ${result.urgency}`, by: "System", internal: true },
+    ...(c.ai
+      ? [{ at: now, event: `AI assessed: ${CARE_LEVEL_LABEL[c.ai.care_level]}, ${c.ai.urgency}`, by: "AI", internal: true }]
+      : []),
     {
       at: now,
       event:
@@ -255,7 +267,7 @@ function makeAnimal(result: TriageResult, animalId: string, reportId: string, ca
   return {
     id: animalId,
     species: result.species,
-    label: SPECIES_LABEL[result.species],
+    label: result.speciesLabel ?? SPECIES_LABEL[result.species],
     identitySignals: [],
     currentLocationType: "street",
     reportIds: [reportId],
@@ -286,7 +298,7 @@ export function addReport(
     selfId: reportId,
   });
   const dupe = opts?.possibleDuplicate;
-  const c = makeCase(report, result, caseId, now, verification, dupe);
+  const c = makeCase(report, result, caseId, now, verification, dupe, input.ai, input.aiUnavailable);
   const animal = makeAnimal(result, animalId, reportId, caseId, c, now);
   if (dupe) {
     animal.timeline.push({
@@ -864,7 +876,7 @@ function notifyNewCase(c: Case) {
     audience: "citizen",
     caseId: c.id,
     type: "triaged",
-    title: `Checked: ${c.urgency}`,
+    title: "Report checked", // the citizen never sees the urgency, the AI or the verification
     body: "Follow the first-aid steps while help is arranged.",
   });
   addNotification({

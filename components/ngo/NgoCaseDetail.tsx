@@ -1,6 +1,7 @@
 "use client";
 
 import { telHref } from "@/lib/contacts";
+import AiAssessmentCard from "@/components/AiAssessmentCard";
 import ReportedAt, { NewBadge } from "@/components/ReportedAt";
 import Link from "next/link";
 import { useNgo } from "@/lib/useNgo";
@@ -74,6 +75,8 @@ export default function NgoCaseDetail({ id }: { id: string }) {
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
         <div className="flex flex-col gap-4">
+          <AiAssessmentCard c={c} />
+
           <section className={box}>
             <h2 className={h2}>Summary (facts only)</h2>
             <p>{c.summary}</p>

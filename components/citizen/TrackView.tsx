@@ -13,7 +13,6 @@ import BellMenu from "@/components/notifications/BellMenu";
 import LiveMap from "@/components/LiveMap";
 import MessageThread from "@/components/MessageThread";
 import Timeline from "@/components/Timeline";
-import UrgencyChip from "@/components/UrgencyChip";
 
 // The citizen sees simplified steps only. Never the internal lifecycle, offers or verification.
 function RescuerCard({ c }: { c: Case }) {
@@ -81,7 +80,6 @@ export default function TrackView({ id }: { id: string }) {
         <p className="text-2xl font-extrabold">
           {SPECIES_EMOJI[c.species]} {c.label}
         </p>
-        <UrgencyChip urgency={c.urgency} big />
       </div>
 
       <ReportedAt at={c.createdAt} label="Reported at" className="text-sm font-semibold text-stone-700" />

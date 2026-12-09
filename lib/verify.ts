@@ -14,6 +14,7 @@ export interface VerifyInput {
   description: string;
   photoName?: string;
   photoThumb?: string;
+  aiPhotoMatches?: boolean; // set when the AI looked at the photo
   location: { lat?: number; lng?: number };
 }
 
@@ -57,7 +58,7 @@ export function verifyReport(r: VerifyInput, ctx: VerifyContext): Verification {
 
   const inCity =
     hasGps && lat! >= BENGALURU.latMin && lat! <= BENGALURU.latMax && lng! >= BENGALURU.lngMin && lng! <= BENGALURU.lngMax;
-  const photoMatches = hasPhoto && detectSpecies(r.description, r.photoName) !== "other";
+  const photoMatches = hasPhoto && (r.aiPhotoMatches ?? detectSpecies(r.description, r.photoName) !== "other");
 
   const signals: VerifySignal[] = [
     signal("photo", "Photo present", 25, hasPhoto, "A photo was attached.", "No photo was attached."),
@@ -90,8 +91,12 @@ export function verifyReport(r: VerifyInput, ctx: VerifyContext): Verification {
       "Photo matches description",
       10,
       photoMatches,
-      "An animal keyword appears in the filename or the text.",
-      hasPhoto ? "No animal keyword in the filename or the text." : "No photo to compare.",
+      r.aiPhotoMatches !== undefined ? "The AI sees an animal that fits the description." : "An animal keyword appears in the filename or the text.",
+      hasPhoto
+        ? r.aiPhotoMatches !== undefined
+          ? "The AI does not see a matching animal in the photo."
+          : "No animal keyword in the filename or the text."
+        : "No photo to compare.",
     ),
     signal(
       "corroboration",

@@ -1,0 +1,105 @@
+import { z } from "zod";
+
+// Shapes shared by the AI routes and the browser. No secrets here.
+// Inputs are .strict(): a field the schema does not list (a name, a phone number, coordinates) is
+// refused, so personal data cannot be sent to Gemini by accident.
+
+export const FIRST_AID_CARD_IDS = [
+  "dog_injured",
+  "dog_watch",
+  "cat_injured",
+  "kitten_alone",
+  "cow_down",
+  "bird_injured",
+  "snake_sighting",
+  "bite_wash",
+  "dead_animal",
+  "generic_injured",
+  "generic_watch",
+  "cruelty_evidence",
+] as const;
+
+export const CARE_LEVELS = [
+  "first_aid_and_shelter",
+  "veterinary_clinic",
+  "emergency_hospital",
+  "wildlife_specialist",
+  "snake_handler",
+  "other",
+] as const;
+export type CareLevel = (typeof CARE_LEVELS)[number];
+
+export const CARE_LEVEL_LABEL: Record<CareLevel, string> = {
+  first_aid_and_shelter: "First aid and shelter",
+  veterinary_clinic: "Veterinary clinic",
+  emergency_hospital: "Emergency hospital",
+  wildlife_specialist: "Wildlife specialist",
+  snake_handler: "Snake handler",
+  other: "Other",
+};
+
+const photo = z.object({ mime: z.literal("image/jpeg"), data: z.string().max(2_900_000) }).strict();
+
+export const QuestionsIn = z
+  .object({
+    description: z.string().max(1500),
+    photo: photo.optional(),
+    // Facts the citizen already gave, so the model does not ask for them again.
+    known: z.array(z.string().max(200)).max(10).optional(),
+  })
+  .strict();
+export type QuestionsInput = z.infer<typeof QuestionsIn>;
+
+export const AssessIn = z
+  .object({
+    description: z.string().max(1500),
+    photo: photo.optional(),
+    answers: z.array(z.object({ question: z.string().max(300), answer: z.string().max(300) }).strict()).max(8),
+  })
+  .strict();
+export type AssessInput = z.infer<typeof AssessIn>;
+
+export const QuestionsOut = z.object({
+  observations: z.object({
+    species_guess: z.string().max(80),
+    visible_condition: z.string().max(400),
+    confidence: z.number().min(0).max(1),
+  }),
+  questions: z
+    .array(
+      z.object({
+        id: z.string().min(1).max(40),
+        text: z.string().min(3).max(200),
+        type: z.enum(["yes_no", "choice", "text"]),
+        options: z.array(z.string().max(80)).max(6).optional(),
+        why: z.string().max(200),
+      }),
+    )
+    .min(3)
+    .max(5),
+});
+export type AiQuestions = z.infer<typeof QuestionsOut>;
+export type AiQuestion = AiQuestions["questions"][number];
+
+export const AssessOut = z.object({
+  species: z.enum(["dog", "cat", "cow", "bird", "snake", "other", "unknown"]), // "unknown" only when no animal is visible
+  condition_summary: z.string().max(500),
+  visible_signs: z.array(z.string().max(160)).max(8),
+  urgency: z.enum(["CRITICAL", "HIGH", "WATCH", "LOW"]),
+  urgency_reasons: z.array(z.string().max(200)).max(6),
+  care_level: z.enum(CARE_LEVELS),
+  required_capabilities: z.array(z.string().max(80)).max(6),
+  confidence: z.number().min(0).max(1),
+  needs_human_review: z.boolean(),
+  photo_matches_description: z.boolean(),
+  first_aid_card_id: z.enum(FIRST_AID_CARD_IDS),
+});
+export type AiAssessResult = z.infer<typeof AssessOut>;
+
+// What the case keeps: the advisory result plus which model said it and when.
+export interface AiAssessmentRecord extends AiAssessResult {
+  model: string;
+  at: string; // ISO
+}
+
+export type AiReply<T> = { ok: true; data: T; model: string } | { ok: false; reason: string };

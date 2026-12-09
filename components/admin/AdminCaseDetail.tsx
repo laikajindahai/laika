@@ -15,6 +15,7 @@ import LiveMap from "@/components/LiveMap";
 import StatusChip from "@/components/StatusChip";
 import Timeline from "@/components/Timeline";
 import UrgencyChip from "@/components/UrgencyChip";
+import AiAssessmentCard from "@/components/AiAssessmentCard";
 import ReportedAt, { NewBadge } from "@/components/ReportedAt";
 import ReferByPhone from "./ReferByPhone";
 import VerifyButtons from "./VerifyButtons";
@@ -113,6 +114,8 @@ export default function AdminCaseDetail({ id }: { id: string }) {
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
         <div className="flex flex-col gap-4">
+          <AiAssessmentCard c={c} />
+
           <section className={box}>
             <h2 className={h2}>Summary (facts only)</h2>
             <p>{c.summary}</p>

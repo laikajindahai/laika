@@ -2,11 +2,14 @@
 
 import { useState } from "react";
 import { DEFAULT_SETTINGS, resetSettings, saveSettings, useSettings } from "@/lib/settings";
+import { resetAiStats, useAiStats } from "@/lib/ai/client";
+import Switch from "@/components/Switch";
 import { Field, INPUT } from "@/components/Field";
 
 // Matching settings: how far a case is offered, and how long each NGO has to answer.
 export default function AdminSettingsPage() {
   const current = useSettings();
+  const stats = useAiStats();
   const [edit, setEdit] = useState<{ steps: string; timeout: string; critical: string; parallel: string } | null>(null);
   const [msg, setMsg] = useState("");
   const form = edit ?? {
@@ -27,7 +30,7 @@ export default function AdminSettingsPage() {
       setMsg("Enter at least one radius, positive timeouts, and at least 1 organization for CRITICAL cases.");
       return;
     }
-    saveSettings({ radiusSteps: sorted, timeoutMin: timeout, criticalTimeoutMin: critical, criticalParallel: parallel });
+    saveSettings({ ...current, radiusSteps: sorted, timeoutMin: timeout, criticalTimeoutMin: critical, criticalParallel: parallel });
     setEdit(null);
     setMsg("Saved. New offers use these settings.");
   }
@@ -72,6 +75,25 @@ export default function AdminSettingsPage() {
           {msg && <p className="text-sm text-stone-700">{msg}</p>}
         </div>
       </div>
+
+      <section className="mt-6 flex flex-col gap-3 rounded-xl border border-stone-200 bg-white p-5">
+        <h2 className="text-lg font-extrabold">Gemini AI (advisory)</h2>
+        <label className="flex items-center justify-between gap-3 text-sm font-bold">
+          Use Gemini AI
+          <Switch on={current.useAi !== false} label="Use Gemini AI" onToggle={() => saveSettings({ ...current, useAi: current.useAi === false })} />
+        </label>
+        <p className="text-sm text-stone-600">
+          When on, the report form asks Gemini for follow-up questions and an advisory assessment. It can raise the urgency, never lower
+          it, and never blocks a report. No name, phone or exact location is sent. If the key is missing or a call fails, the app silently
+          uses its static questions and rule-based triage.
+        </p>
+        <p className="text-sm">
+          AI calls: <b>{stats.calls}</b> · answered <b>{stats.ok}</b> · fell back <b>{stats.fallbacks}</b>{" "}
+          <button onClick={resetAiStats} className="ml-2 text-xs font-bold underline">
+            Reset counter
+          </button>
+        </p>
+      </section>
     </main>
   );
 }

@@ -10,7 +10,7 @@ export const SPECIES_LABEL: Record<Species, string> = {
   cow: "Cow",
   bird: "Bird",
   snake: "Snake",
-  other: "Animal (not identified)",
+  other: "Animal (species not confirmed)",
 };
 
 export const SPECIES_EMOJI: Record<Species, string> = {
@@ -104,6 +104,7 @@ export interface TriageResult {
   summary: string;
   firstAidScriptId: string;
   serviceType: ServiceType;
+  speciesLabel?: string; // overrides SPECIES_LABEL for the case label (set when the AI is unavailable or saw no animal)
 }
 
 interface Signal {
