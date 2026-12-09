@@ -115,7 +115,7 @@ function vehicleWord(v: Volunteer): string {
 
 export function buildPlan(input: AllocatorInput): Plan {
   const { now, rescuers } = input;
-  const orgName = (id: string | undefined) => (id && input.orgNames?.[id]) || "the accepting NGO";
+  const orgName = (id: string | undefined) => (id && input.orgNames?.[id]) || "the accepting organization";
   const live = input.cases.filter((c) => isOpen(c.status));
 
   // Volunteers already out on a case are busy. Each takes one case at a time.
@@ -211,7 +211,7 @@ export function buildPlan(input: AllocatorInput): Plan {
       .sort((x, y) => x.score - y.score);
     const v = victims[0];
     if (!v) {
-      w.reason += " Every active rescue at that NGO is CRITICAL or cannot be swapped, so nothing is suggested.";
+      w.reason += " Every active rescue at that organization is CRITICAL or cannot be swapped, so nothing is suggested.";
       continue;
     }
     taken.add(v.r.id);

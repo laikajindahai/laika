@@ -18,7 +18,7 @@ export async function hashSecret(secret: string, salt: string): Promise<string> 
   return toHex(new Uint8Array(await crypto.subtle.digest("SHA-256", data)));
 }
 
-// Last 10 digits, so "+91 90000 20001" and "9000020001" are the same phone.
+// Last 10 digits, so "+91 98765 43210" and "9876543210" are the same phone.
 export function phoneKey(phone: string): string {
   return phone.replace(/\D/g, "").slice(-10);
 }

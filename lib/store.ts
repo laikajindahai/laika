@@ -1,6 +1,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { etaMinutes, VEHICLE_LABEL } from "./dispatch";
 import { buildSeed } from "./mockData";
+import { tickOffers } from "./offers";
 import { replaceMessages } from "./messages";
 import { readMyReportIds, setMyReports } from "./myReports";
 import { addNotification, removeNotifications, replaceNotifications } from "./notifications";
@@ -19,6 +20,7 @@ import {
   type Fingerprint,
   type Location,
   type Org,
+  type OrgKind,
   type Report,
   type StoreData,
   type TimelineEvent,
@@ -31,7 +33,7 @@ import {
 // storage must run in an event handler or effect, never during server render.
 // Everything the four areas share lives here: cases, reports, animals, NGOs and volunteers.
 
-const KEY = "pawalert:v3"; // v3: orgs, volunteers and the offer lifecycle (older keys are simply ignored)
+const KEY = "pawalert:v4"; // v4: one organization type, volunteer approval, no seed data (older keys are ignored)
 const POLL_MS = 2000;
 let memoryRaw: string | null = null; // fallback when localStorage is blocked
 const listeners = new Set<() => void>();
@@ -58,10 +60,21 @@ function parse(raw: string | null): StoreData | null {
   if (!raw) return null;
   try {
     const d = JSON.parse(raw) as StoreData;
-    return Array.isArray(d.cases) && Array.isArray(d.orgs) && Array.isArray(d.volunteers) ? d : null;
+    if (!Array.isArray(d.cases) || !Array.isArray(d.orgs) || !Array.isArray(d.volunteers)) return null;
+    for (const o of d.orgs) o.type = migrateOrgKind(o.type as string);
+    return d;
   } catch {
     return null;
   }
+}
+
+// Older accounts used other type names: vet hospital becomes Hospital, vet clinic becomes Veterinarian,
+// everything else becomes NGO.
+export function migrateOrgKind(t: string): OrgKind {
+  if (t === "hospital" || t === "veterinarian" || t === "ngo") return t;
+  if (t === "vet_hospital" || t === "vet hospital") return "hospital";
+  if (t === "vet_clinic" || t === "vet clinic") return "veterinarian";
+  return "ngo";
 }
 
 // Writes the demo data into every list the app keeps. Used on first load and by "Load demo data".
@@ -89,9 +102,34 @@ export function mutate(fn: (d: StoreData) => boolean | void): void {
   save(d);
 }
 
-// Admin: put the demo data back (orgs, volunteers, cases, notifications, messages).
+// Admin: put the demo data back: the one demo organization, no volunteers, no cases (the imported
+// hospital listings are reloaded by the caller, see resetListings in lib/hospitals.ts).
 export function resetDemo(): void {
   applySeed(Date.now());
+}
+
+// Admin: a fresh start. Removes every case, report, animal timeline and offer (offers live on the
+// cases), plus notifications, citizen messages and this device's "myReports" list. NGOs, volunteers
+// and their logins, contacts and matching settings are kept.
+export function clearAllCases(): void {
+  const d = load();
+  save({ ...d, cases: [], reports: [], animals: [] });
+  replaceNotifications([]);
+  replaceMessages([]);
+  setMyReports([]);
+}
+
+// Admin: note that a case was referred to a directory listing by phone. Internal, and it does not
+// change the case status.
+export function logReferral(caseId: string, listingName: string, note?: string): void {
+  mutate((d) => {
+    const c = d.cases.find((x) => x.id === caseId);
+    if (!c) return false;
+    const text = note?.trim()
+      ? `Note on referral to ${listingName}: ${note.trim()}`
+      : `Admin referred case to ${listingName} by phone`;
+    logEvent(d, c, text, "Admin", true);
+  });
 }
 
 // ---- Reading ----
@@ -137,6 +175,7 @@ export interface NewReport {
   fingerprint?: Fingerprint;
   location: Location;
   reporterContact?: string;
+  reporterName?: string;
   answers: Record<string, string>;
   channel?: Channel;
 }
@@ -151,6 +190,7 @@ function makeReport(input: NewReport, id: string, animalId: string, now: string)
     photoThumb: input.photoThumb,
     location: input.location,
     reporterContact: input.reporterContact,
+    reporterName: input.reporterName,
     fingerprint: input.fingerprint,
     answers: input.answers,
     createdAt: now,
@@ -259,6 +299,9 @@ export function addReport(
 
   save({ ...data, animals: [...data.animals, animal], reports: [...data.reports, report], cases: [...data.cases, c] });
   notifyNewCase(c);
+  // Start the offers now, at submit time, so a verified case does not wait for a dashboard timer.
+  // (A Suspicious or possible-duplicate case is "under_review" and is skipped by the engine.)
+  tickOffers();
   return { case: c, reportId };
 }
 
@@ -419,6 +462,7 @@ export function dismissDuplicate(caseId: string): void {
     c.updatedAt = new Date().toISOString();
     logEvent(d, c, "Not a duplicate (confirmed by an admin)", "Admin", true);
   });
+  tickOffers();
 }
 
 // ---- Admin: verification and triage overrides ----
@@ -457,13 +501,14 @@ export function setVerificationDecision(id: string, decision: "genuine" | "fake"
     }
     c.updatedAt = now;
   });
+  if (decision === "genuine") tickOffers(); // a case released by an admin is offered at once
   if (decision === "fake") {
     addNotification({
       audience: "admin",
       caseId: id,
       type: "flagged",
       title: `Case flagged as fake: ${label}`,
-      body: `Flagged by ${by} and hidden from NGOs.`,
+      body: `Flagged by ${by} and hidden from organizations.`,
     });
   }
 }
@@ -484,7 +529,7 @@ export type ActionResult = { ok: true } | { ok: false; error: string };
 
 const fail = (error: string): ActionResult => ({ ok: false, error });
 
-// An NGO gives an accepted case to one of its own volunteers. The volunteer then accepts or declines.
+// An organization gives an accepted case to one of its own approved volunteers. The volunteer then accepts or declines.
 export function assignVolunteer(caseId: string, volunteerId: string, by: string): ActionResult {
   let out: ActionResult = fail("Case not found.");
   let name = "";
@@ -498,7 +543,11 @@ export function assignVolunteer(caseId: string, volunteerId: string, by: string)
       return false;
     }
     if (v.orgId !== c.acceptedByOrgId) {
-      out = fail("That volunteer belongs to another NGO.");
+      out = fail("That volunteer belongs to another organization.");
+      return false;
+    }
+    if (v.approval === "pending") {
+      out = fail(`${v.name} has not been approved yet.`);
       return false;
     }
     if (!v.onShift) {
@@ -699,7 +748,7 @@ export function unassignVolunteer(caseId: string, by: string): ActionResult {
       caseId,
       type: "task_cancelled",
       title: "Task cancelled",
-      body: "Your NGO took you off this task.",
+      body: "Your organization took you off this task.",
     });
   }
   return out;
@@ -779,6 +828,20 @@ export function addVolunteer(v: VolunteerRec): void {
   });
 }
 
+// An organization answers a volunteer's request to join. Declining removes the request.
+export function decideVolunteer(id: string, approve: boolean): void {
+  mutate((d) => {
+    const i = d.volunteers.findIndex((x) => x.id === id);
+    if (i < 0) return false;
+    if (approve) {
+      d.volunteers[i].approval = "approved";
+      d.volunteers[i].onShift = true;
+    } else {
+      d.volunteers.splice(i, 1);
+    }
+  });
+}
+
 export function setVolunteerOnShift(id: string, onShift: boolean): void {
   mutate((d) => {
     const v = d.volunteers.find((x) => x.id === id);
@@ -848,7 +911,7 @@ export function checkOverdueCases(): void {
           caseId: c.id,
           type: "critical_waiting",
           title: `CRITICAL case waiting: ${c.label}`,
-          body: `${c.landmark}. No NGO has accepted it after more than 2 minutes.`,
+          body: `${c.landmark}. No organization has accepted it after more than 2 minutes.`,
         },
         { once: true },
       );

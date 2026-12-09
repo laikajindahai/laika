@@ -1,5 +1,6 @@
 "use client";
 
+import { resetListings } from "@/lib/hospitals";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { buildPlan } from "@/lib/allocator";
@@ -8,12 +9,14 @@ import {
   confirmTriage,
   dismissDuplicate,
   mergeCaseInto,
+  clearAllCases,
   resetDemo,
   simulateSurge,
   useStore,
 } from "@/lib/store";
 import { SPECIES_EMOJI } from "@/lib/triage";
 import { formatWait, useNow } from "@/lib/useNow";
+import ReportedAt, { NewBadge } from "@/components/ReportedAt";
 import { volunteerView } from "@/lib/volunteers";
 import { effectiveLabel } from "@/lib/verify";
 import { isOpen, STATUS_LABEL, type Case, type CaseStatus, type Org, type Urgency } from "@/lib/types";
@@ -27,7 +30,6 @@ import StatusChip from "@/components/StatusChip";
 import UrgencyChip from "@/components/UrgencyChip";
 
 const URGENCIES: Urgency[] = ["CRITICAL", "HIGH", "WATCH", "LOW"];
-const RANK: Record<Urgency, number> = { CRITICAL: 0, HIGH: 1, WATCH: 2, LOW: 3 };
 const SELECT = "rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm";
 
 function offerSummary(c: Case, orgs: Org[]): string {
@@ -50,6 +52,7 @@ function UnacceptedCard({ c, orgs }: { c: Case; orgs: Org[] }) {
         </Link>
       </div>
       <p className="mt-1 text-sm text-stone-600">{offerSummary(c, orgs)}</p>
+      <p className="mt-0.5 flex items-center gap-2"><ReportedAt at={c.createdAt} /><NewBadge at={c.createdAt} /></p>
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <button
           onClick={() => {
@@ -60,8 +63,8 @@ function UnacceptedCard({ c, orgs }: { c: Case; orgs: Org[] }) {
         >
           Widen radius
         </button>
-        <select aria-label="Route to NGO" value={org} onChange={(e) => setOrg(e.target.value)} className={SELECT}>
-          <option value="">Route to an NGO…</option>
+        <select aria-label="Route to organization" value={org} onChange={(e) => setOrg(e.target.value)} className={SELECT}>
+          <option value="">Route to an organization…</option>
           {candidates.map((o) => (
             <option key={o.id} value={o.id}>
               {o.name}
@@ -91,6 +94,7 @@ export default function AdminDashboard() {
   const [fStatus, setFStatus] = useState<CaseStatus | "all">("all");
   const [fUrgency, setFUrgency] = useState<Urgency | "all">("all");
   const [note, setNote] = useState("");
+  const [confirmClear, setConfirmClear] = useState(false);
 
   const plan = useMemo(() => {
     if (!data || planNow === null) return null;
@@ -106,7 +110,7 @@ export default function AdminDashboard() {
   if (!data) return <p className="p-8 text-stone-500">Loading…</p>;
 
   const orgName = (id?: string) => data.orgs.find((o) => o.id === id)?.name ?? "–";
-  const sorted = [...data.cases].sort((a, b) => RANK[a.urgency] - RANK[b.urgency] || a.createdAt.localeCompare(b.createdAt));
+  const sorted = [...data.cases].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const unaccepted = sorted.filter((c) => c.status === "unaccepted");
   const review = sorted.filter((c) => c.status === "under_review" && !c.possibleDuplicateOf);
   const confirm = sorted.filter((c) => c.needsHumanConfirm && isOpen(c.status) && c.status !== "under_review");
@@ -125,10 +129,10 @@ export default function AdminDashboard() {
 
       <section>
         <h2 className="mb-1 text-lg font-extrabold">Unaccepted{unaccepted.length ? ` (${unaccepted.length})` : ""}</h2>
-        <p className="mb-3 text-sm text-stone-500">Rejected by every NGO in range. Widen the radius or route a case by hand.</p>
+        <p className="mb-3 text-sm text-stone-500">Rejected by every organization in range. Widen the radius or route a case by hand.</p>
         {unaccepted.length === 0 ? (
           <p className="rounded-xl border border-dashed border-stone-300 p-6 text-center text-sm text-stone-500">
-            Every case has an NGO.
+            Every case has an organization.
           </p>
         ) : (
           <ul className={`${box} border-red-300`}>
@@ -154,6 +158,8 @@ export default function AdminDashboard() {
                 <Link href={`/admin/case/${c.id}`} className="min-w-0 flex-1 hover:underline">
                   <span className="font-semibold">{c.label}</span>
                   <span className="text-sm text-stone-600"> · {c.landmark}</span>
+                  <span className="ml-2"><NewBadge at={c.createdAt} /></span>
+                  <ReportedAt at={c.createdAt} className="block text-xs text-stone-500" />
                 </Link>
                 <VerificationBadge label={effectiveLabel(c)} />
                 <VerifyButtons c={c} />
@@ -168,6 +174,7 @@ export default function AdminDashboard() {
                     {" "}
                     · confidence {Math.round(c.confidence * 100)}%, below 75%
                   </span>
+                  <ReportedAt at={c.createdAt} className="block text-xs text-stone-500" />
                 </Link>
                 <button
                   onClick={() => confirmTriage(c.id)}
@@ -250,6 +257,8 @@ export default function AdminDashboard() {
                   {c.reportIds.length > 1 && (
                     <span className="ml-2 rounded bg-stone-200 px-1.5 py-0.5 text-[11px] font-bold">×{c.reportIds.length}</span>
                   )}
+                  <span className="ml-2"><NewBadge at={c.createdAt} /></span>
+                  <ReportedAt at={c.createdAt} className="block text-xs font-normal text-stone-500" />
                 </span>
                 <span className="hidden truncate text-sm text-stone-600 md:block">{c.landmark}</span>
                 <span className="hidden truncate text-sm text-stone-600 md:block">{orgName(c.acceptedByOrgId)}</span>
@@ -272,22 +281,52 @@ export default function AdminDashboard() {
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <button
-            onClick={() => setNote(`Added ${simulateSurge()} reports at once. NGOs are being offered them now.`)}
+            onClick={() => setNote(`Added ${simulateSurge()} reports at once. Organizations are being offered them now.`)}
             className="rounded-lg border border-stone-400 bg-white px-4 py-2 text-sm font-bold hover:bg-stone-100"
           >
             Simulate surge
           </button>
           <button
             onClick={() => {
-              if (window.confirm("Reset all demo data (cases, NGOs, volunteers, notifications)?")) {
+              if (window.confirm("Reset to the starting data: the imported hospital listings and the one demo organization? Cases and volunteers are removed.")) {
                 resetDemo();
-                setNote("Demo data loaded.");
+                void resetListings().then((r) => setNote(`Demo data loaded: ${r.imported} listings, 1 demo organization, no volunteers, no cases.`));
               }
             }}
             className="rounded-lg border border-red-700 bg-white px-4 py-2 text-sm font-bold text-red-800 hover:bg-red-50"
           >
             Load demo data
           </button>
+          {!confirmClear ? (
+            <button
+              onClick={() => setConfirmClear(true)}
+              className="rounded-lg border border-red-700 bg-white px-4 py-2 text-sm font-bold text-red-800 hover:bg-red-50"
+            >
+              Clear all cases
+            </button>
+          ) : (
+            <span role="alertdialog" aria-label="Confirm clear all cases" className="flex flex-wrap items-center gap-2 rounded-lg border border-red-300 bg-red-50 px-3 py-2">
+              <span className="text-sm font-semibold text-red-900">
+                Delete every case, timeline, offer, notification and citizen message? Organizations, volunteers, listings and settings stay.
+              </span>
+              <button
+                onClick={() => {
+                  clearAllCases();
+                  setConfirmClear(false);
+                  setNote("All cases cleared.");
+                }}
+                className="rounded-md bg-red-700 px-3 py-1.5 text-sm font-bold text-white"
+              >
+                Yes, clear all
+              </button>
+              <button
+                onClick={() => setConfirmClear(false)}
+                className="rounded-md border border-stone-400 bg-white px-3 py-1.5 text-sm font-bold"
+              >
+                Cancel
+              </button>
+            </span>
+          )}
           {note && <p className="text-sm text-stone-700">{note}</p>}
         </div>
       </section>

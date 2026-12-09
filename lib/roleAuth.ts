@@ -14,19 +14,14 @@ export const COOKIE: Record<Role, string> = {
   volunteer: "volunteer_session",
 };
 
-const DEMO_NGO_KEY = "rescue2026";
 const DEMO_ADMIN_KEY = "admin2026";
-
-export function ngoKey(): string {
-  return process.env.NGO_ACCESS_KEY || process.env.ORG_ACCESS_KEY || DEMO_NGO_KEY;
-}
 
 export function adminKey(): string {
   return process.env.ADMIN_ACCESS_KEY || DEMO_ADMIN_KEY;
 }
 
 function secretFor(role: Role): string {
-  if (role === "ngo") return ngoKey();
+  if (role === "ngo") return process.env.ORG_SESSION_SECRET || "organization-demo-secret";
   if (role === "admin") return adminKey();
   return process.env.VOLUNTEER_SESSION_SECRET || "volunteer-demo-secret";
 }
@@ -40,7 +35,7 @@ export async function sessionToken(role: Role): Promise<string> {
 
 // For the login pages (server components): show demo credentials only while the key is still the
 // built-in demo value. With a real key set in the environment, nothing is shown.
-export function demoKeyHint(role: "ngo" | "admin"): string | null {
-  if (role === "ngo") return process.env.NGO_ACCESS_KEY || process.env.ORG_ACCESS_KEY ? null : DEMO_NGO_KEY;
+export function demoKeyHint(role: "admin"): string | null {
+  void role;
   return process.env.ADMIN_ACCESS_KEY ? null : DEMO_ADMIN_KEY;
 }

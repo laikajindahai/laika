@@ -30,7 +30,7 @@ export function volunteerView(v: VolunteerRec): Volunteer {
     name: v.name,
     skills: [...v.animals, ...(general ? ["general"] : [])],
     vehicle: VEHICLE_OF[v.vehicle],
-    onShift: v.onShift,
+    onShift: v.onShift && v.approval !== "pending",
     reliability: v.reliability,
     lat: v.lat,
     lng: v.lng,

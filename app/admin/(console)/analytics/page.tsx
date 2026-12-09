@@ -30,7 +30,7 @@ export default function AdminAnalyticsPage() {
   const cards = [
     ["Cases", data.cases.length],
     ["Offers sent", offersSent],
-    ["Accepted by an NGO", `${accepted} (${decided.length ? Math.round((accepted / decided.length) * 100) : 0}%)`],
+    ["Accepted by an organization", `${accepted} (${decided.length ? Math.round((accepted / decided.length) * 100) : 0}%)`],
     ["Average time to accept", mean(toAccept) === null ? "–" : `${mean(toAccept)} min`],
     ["Unaccepted now", byStatus.get("unaccepted") ?? 0],
     ["Rescued or closed", rescued],
@@ -77,12 +77,12 @@ export default function AdminAnalyticsPage() {
       </div>
 
       <section>
-        <h2 className="mb-2 text-lg font-extrabold">NGO response</h2>
+        <h2 className="mb-2 text-lg font-extrabold">Organization response</h2>
         <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white">
           <table className="w-full text-sm">
             <thead className="bg-stone-50 text-left text-xs uppercase text-stone-500">
               <tr>
-                <th className="px-4 py-2">NGO</th>
+                <th className="px-4 py-2">Organization</th>
                 <th className="px-3 py-2">Offers</th>
                 <th className="px-3 py-2">Accepted</th>
                 <th className="px-3 py-2">Rejected</th>

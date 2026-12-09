@@ -10,12 +10,13 @@ import { getScript } from "@/lib/firstAid";
 import { VEHICLE_LABEL } from "@/lib/dispatch";
 import { SPECIES_EMOJI } from "@/lib/triage";
 import { effectiveLabel } from "@/lib/verify";
-import { SERVICE_LABEL } from "@/lib/contacts";
 import { HumanConfirmTag, VerificationBadge } from "@/components/badges";
 import LiveMap from "@/components/LiveMap";
 import StatusChip from "@/components/StatusChip";
 import Timeline from "@/components/Timeline";
 import UrgencyChip from "@/components/UrgencyChip";
+import ReportedAt, { NewBadge } from "@/components/ReportedAt";
+import ReferByPhone from "./ReferByPhone";
 import VerifyButtons from "./VerifyButtons";
 
 const time = (iso?: string) => (iso ? new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "–");
@@ -78,7 +79,8 @@ export default function AdminCaseDetail({ id }: { id: string }) {
             </button>
           </span>
         )}
-        <span className="ml-auto font-mono text-lg font-bold">{formatWait(c.createdAt, now)} old</span>
+        <NewBadge at={c.createdAt} />
+        <span className="ml-auto text-right"><span className="block font-mono text-lg font-bold">{formatWait(c.createdAt, now)} old</span><ReportedAt at={c.createdAt} className="text-sm text-stone-600" /></span>
       </header>
 
       {c.possibleDuplicateOf && (
@@ -122,7 +124,7 @@ export default function AdminCaseDetail({ id }: { id: string }) {
               ))}
             </div>
             <p className="mt-3 flex flex-wrap items-center gap-3 text-sm text-stone-700">
-              Confidence {Math.round(c.confidence * 100)}% · suits a {SERVICE_LABEL[c.serviceType].toLowerCase()}
+              Confidence {Math.round(c.confidence * 100)}%
               {c.needsHumanConfirm && (
                 <button
                   onClick={() => confirmTriage(c.id)}
@@ -208,13 +210,13 @@ export default function AdminCaseDetail({ id }: { id: string }) {
 
         <div className="flex flex-col gap-4">
           <section className={box}>
-            <h2 className={h2}>NGO and volunteer</h2>
+            <h2 className={h2}>Organization and volunteer</h2>
             {acceptedBy ? (
               <p className="text-sm">
                 Accepted by <b>{acceptedBy.name}</b> · {acceptedBy.phone}
               </p>
             ) : (
-              <p className="text-sm text-stone-600">No NGO has accepted this case.</p>
+              <p className="text-sm text-stone-600">No organization has accepted this case.</p>
             )}
             {c.rescuer && (
               <p className="mt-1 text-sm">
@@ -259,12 +261,12 @@ export default function AdminCaseDetail({ id }: { id: string }) {
                   Widen radius
                 </button>
                 <select
-                  aria-label="Route to NGO"
+                  aria-label="Route to organization"
                   value={route}
                   onChange={(e) => setRoute(e.target.value)}
                   className="rounded-md border border-stone-300 bg-white px-2 py-1.5 text-xs"
                 >
-                  <option value="">Route to an NGO…</option>
+                  <option value="">Route to an organization…</option>
                   {data.orgs
                     .filter((o) => o.verified)
                     .map((o) => (
@@ -287,6 +289,8 @@ export default function AdminCaseDetail({ id }: { id: string }) {
             )}
             {err && <p className="mt-1 text-xs font-semibold text-red-700">{err}</p>}
           </section>
+
+          <ReferByPhone c={c} />
 
           <section className={box}>
             <h2 className={h2}>Timeline (everything)</h2>

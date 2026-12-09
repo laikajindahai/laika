@@ -61,6 +61,7 @@ function ReportFlow() {
   const [description, setDescription] = useState("");
   const [landmark, setLandmark] = useState("");
   const [phone, setPhone] = useState("");
+  const [reporterName, setReporterName] = useState("");
   const [demoLoc, setDemoLoc] = useState("");
   const [geo, setGeo] = useState<{ lat: number; lng: number } | null>(null);
   const [qIndex, setQIndex] = useState(0);
@@ -90,6 +91,7 @@ function ReportFlow() {
     file: File | null;
     landmark: string;
     phone: string;
+    name?: string;
     point: { lat: number; lng: number } | null;
     answers: Record<string, string>;
   }
@@ -108,6 +110,7 @@ function ReportFlow() {
       fingerprint,
       location,
       reporterContact: p.phone.trim() || undefined,
+      reporterName: p.name?.trim() || undefined,
       answers: p.answers,
       channel: sos ? "sos" : "web",
     };
@@ -137,7 +140,7 @@ function ReportFlow() {
 
   async function finish(finalAnswers: Record<string, string>) {
     // the demo location wins over GPS, so one laptop can test duplicates
-    await submit({ description, file, landmark, phone, point: demoPoint ?? geo, answers: finalAnswers });
+    await submit({ description, file, landmark, phone, name: reporterName, point: demoPoint ?? geo, answers: finalAnswers });
   }
 
   // Chat answers fill the same fields. Movement and danger fill the matching follow-up questions.
@@ -283,13 +286,21 @@ function ReportFlow() {
       />
 
       <input
+        value={reporterName}
+        onChange={(e) => setReporterName(e.target.value)}
+        autoComplete="off"
+        placeholder="Your name (optional)"
+        className="rounded-2xl border-2 border-stone-500 bg-white p-4 text-lg"
+      />
+      <input
         value={phone}
         onChange={(e) => setPhone(e.target.value)}
         type="tel"
         inputMode="tel"
-        placeholder="Phone for a callback (optional)"
+        placeholder="Your phone (optional)"
         className="rounded-2xl border-2 border-stone-500 bg-white p-4 text-lg"
       />
+      <p className="-mt-2 text-sm text-stone-600">Your name and phone are shared with the rescuer only after they accept.</p>
 
       <button
         disabled={!canContinue}

@@ -23,7 +23,7 @@ export default function AdminNav() {
       home="/admin"
       links={[
         { href: "/admin", label: "Overview", exact: true },
-        { href: "/admin/ngos", label: "NGOs" },
+        { href: "/admin/ngos", label: "Organizations" },
         { href: "/admin/contacts", label: "Contacts" },
         { href: "/admin/settings", label: "Matching" },
         { href: "/admin/analytics", label: "Analytics" },

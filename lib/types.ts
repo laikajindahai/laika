@@ -36,8 +36,8 @@ export const STATUS_LABEL: Record<CaseStatus, string> = {
   submitted: "Submitted",
   under_review: "Under review",
   verified: "Verified",
-  offered: "Offered to NGOs",
-  accepted: "Accepted by NGO",
+  offered: "Offered to organizations",
+  accepted: "Accepted by organization",
   volunteer_assigned: "Volunteer assigned",
   on_the_way: "On the way",
   arrived: "Arrived",
@@ -165,6 +165,7 @@ export interface Report {
   photoThumb?: string; // small data URL, keeps localStorage light
   location: Location;
   reporterContact?: string; // only if the reporter chose to share it
+  reporterName?: string; // optional, shared only the same way
   fingerprint?: Fingerprint; // photo fingerprint for duplicate detection
   // Set when a coordinator merged this report's own case into another. Lets "Undo merge" restore it.
   mergedFrom?: { caseId: string; animalId: string };
@@ -251,7 +252,16 @@ export interface Case {
   updatedAt: string;
 }
 
-export type OrgKind = Extract<ServiceType, "NGO" | "vet_hospital" | "wildlife" | "gaushala" | "municipality" | "snake_handler">;
+// One kind of organization account. Hospitals, veterinarians (a clinic or an individual vet) and NGOs share
+// the same dashboard, login, offers and volunteers.
+export type OrgKind = "hospital" | "veterinarian" | "ngo";
+
+export const ORG_KIND_LABEL: Record<OrgKind, string> = {
+  hospital: "Hospital",
+  veterinarian: "Veterinarian",
+  ngo: "NGO",
+};
+export const ORG_KINDS: OrgKind[] = ["hospital", "veterinarian", "ngo"];
 
 export interface Org {
   id: string;
@@ -268,13 +278,16 @@ export interface Org {
   species: string[];
   kennels: { total: number; used: number };
   open24x7: boolean;
+  emergency?: boolean; // hospitals and veterinarians: emergency services offered
+  listingId?: string; // the imported directory listing this organization claimed
+  demoAccess?: boolean; // a demo login, not an active partner
   salt: string;
   passwordHash: string;
   verified: boolean; // false until an admin approves ("Pending verification")
   createdAt: string;
 }
 
-// A volunteer belongs to one NGO. The PIN is hashed, never stored in plain text.
+// A volunteer belongs to one organization. The PIN is hashed, never stored in plain text.
 export interface VolunteerRec {
   id: string;
   orgId: string;
@@ -291,6 +304,7 @@ export interface VolunteerRec {
   to: string;
   languages: string[];
   onShift: boolean;
+  approval?: "pending" | "approved"; // missing means approved; new sign-ups wait for the organization
   reliability: number; // 0-1, PRIVATE: used for matching only, never shown (PRD 8.2)
   salt: string;
   pinHash: string;

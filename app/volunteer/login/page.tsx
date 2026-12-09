@@ -1,6 +1,4 @@
 import Link from "next/link";
-import DemoCredentials from "@/components/DemoCredentials";
-import { DEMO_VOLUNTEER_PHONE, DEMO_VOLUNTEER_PIN } from "@/lib/demoLogins";
 import VolunteerLoginForm from "./LoginForm";
 
 export default function VolunteerLoginPage() {
@@ -13,12 +11,6 @@ export default function VolunteerLoginPage() {
         <Link href="/volunteer/register" className="mt-5 block text-center text-sm font-semibold underline">
           New here? Become a volunteer
         </Link>
-        <DemoCredentials
-          lines={[
-            { label: "Phone", value: DEMO_VOLUNTEER_PHONE },
-            { label: "PIN", value: DEMO_VOLUNTEER_PIN },
-          ]}
-        />
       </div>
     </main>
   );

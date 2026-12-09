@@ -1,5 +1,6 @@
 "use client";
 
+import ReportedAt, { NewBadge } from "@/components/ReportedAt";
 import Link from "next/link";
 import { closeCase, unassignVolunteer } from "@/lib/store";
 import { SPECIES_EMOJI } from "@/lib/triage";
@@ -43,6 +44,7 @@ export default function ActiveCaseCard({
         <StatusChip status={c.status} />
       </div>
       <p className="mt-1 text-sm text-stone-600">{c.landmark}</p>
+      <p className="mt-0.5 flex items-center gap-2"><ReportedAt at={c.createdAt} /><NewBadge at={c.createdAt} /></p>
 
       {c.status === "accepted" && <AssignVolunteer c={c} org={org} volunteers={volunteers} cases={cases} />}
 

@@ -6,8 +6,8 @@ const LATLNG = /^-?\d{1,2}(\.\d+)?\s*,\s*-?\d{1,3}(\.\d+)?$/;
 export const orgSchema = z
   .object({
     name: z.string().trim().min(2, "Enter the organization name"),
-    type: z.enum(["NGO", "vet_hospital", "wildlife", "gaushala", "municipality", "snake_handler"], {
-      message: "Pick a type",
+    type: z.enum(["hospital", "veterinarian", "ngo"], {
+      message: "Choose a type",
     }),
     registrationNumber: z.string().trim().min(3, "Enter the registration number"),
     contactPerson: z.string().trim().min(2, "Enter a contact person"),
@@ -19,6 +19,7 @@ export const orgSchema = z
     location: z.string().trim().refine((v) => v === "" || LATLNG.test(v), "Use the form 12.9352, 77.6245"),
     species: z.array(z.string()).min(1, "Pick at least one species"),
     kennels: z.string().trim().regex(/^\d{1,4}$/, "Enter a whole number"),
+    emergency: z.boolean().optional(),
     open24x7: z.boolean({ message: "Choose yes or no" }),
     password: z.string().min(8, "Use at least 8 characters"),
     confirmPassword: z.string(),
@@ -30,7 +31,7 @@ export const orgSchema = z
 
 export const volunteerSchema = z
   .object({
-    orgId: z.string().min(1, "Pick the NGO you volunteer with"),
+    orgId: z.string().min(1, "Pick the organization you want to join"),
     name: z.string().trim().min(2, "Enter your name"),
     phone: z.string().trim().regex(PHONE, "Enter a valid phone number"),
     pin: z.string().regex(/^\d{4}$/, "Use a 4-digit PIN"),

@@ -22,7 +22,7 @@ export default function AssignVolunteer({
   const [sel, setSel] = useState("");
   const [err, setErr] = useState("");
 
-  const mine = volunteers.filter((v) => v.orgId === org.id);
+  const mine = volunteers.filter((v) => v.orgId === org.id && v.approval !== "pending");
   const busyIds = new Set(cases.filter((x) => x.rescuer && isActiveRescue(x.status)).map((x) => x.rescuer!.id));
   const usable = (v: VolunteerRec) => v.onShift && !busyIds.has(v.id);
 

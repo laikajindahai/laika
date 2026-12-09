@@ -14,10 +14,10 @@ export default function ResourceStrip({
 }) {
   const items = [
     { label: "Active cases", value: String(activeCases) },
-    { label: "Offered, no NGO yet", value: String(waitingForNgo), warn: waitingForNgo > 0 },
+    { label: "Offered, no organization yet", value: String(waitingForNgo), warn: waitingForNgo > 0 },
     { label: "Unaccepted", value: String(unaccepted), warn: unaccepted > 0 },
     { label: "Volunteers free / busy", value: plan ? `${plan.free.length} / ${plan.busy.length}` : "–" },
-    { label: "Kennels free (all NGOs)", value: plan ? String(plan.kennelsFree) : "–" },
+    { label: "Kennels free (all organizations)", value: plan ? String(plan.kennelsFree) : "–" },
     { label: "Waiting for a volunteer", value: plan ? String(plan.waiting.length) : "–", warn: (plan?.waiting.length ?? 0) > 0 },
   ];
   return (

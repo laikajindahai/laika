@@ -1,5 +1,7 @@
 "use client";
 
+import { DEMO_ACCESS_LABEL } from "@/lib/demoLogins";
+import { ORG_KIND_LABEL } from "@/lib/types";
 import { useMemo } from "react";
 import Link from "next/link";
 import { ngoStats } from "@/lib/ngoStats";
@@ -7,22 +9,20 @@ import { useNgo } from "@/lib/useNgo";
 import ActiveCaseCard from "./ActiveCaseCard";
 import OfferCard from "./OfferCard";
 
-const URGENCY_ORDER: Record<string, number> = { CRITICAL: 0, HIGH: 1, WATCH: 2, LOW: 3 };
 
 export default function NgoDashboard() {
   const { data, org } = useNgo();
 
   const view = useMemo(() => {
     if (!data || !org) return null;
-    const rank = (u: string) => URGENCY_ORDER[u] ?? 9;
     // Only what is addressed to this NGO: pending offers, and cases it accepted.
     const offers = data.cases
       .filter((c) => c.status === "offered" && c.offers.some((o) => o.orgId === org.id && o.state === "pending"))
-      .sort((a, b) => rank(a.urgency) - rank(b.urgency));
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
     const active = data.cases
       .filter((c) => c.acceptedByOrgId === org.id && c.status !== "closed")
-      .sort((a, b) => rank(a.urgency) - rank(b.urgency));
-    const vols = data.volunteers.filter((v) => v.orgId === org.id);
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    const vols = data.volunteers.filter((v) => v.orgId === org.id && v.approval !== "pending");
     return { offers, active, vols, stats: ngoStats(data, org.id) };
   }, [data, org]);
 
@@ -44,11 +44,18 @@ export default function NgoDashboard() {
     { label: "Offers waiting", value: String(view.offers.length), warn: view.offers.length > 0 },
     { label: "Active cases", value: String(view.active.filter((c) => c.status !== "rescued").length) },
     { label: "Volunteers on shift", value: `${onShift} / ${view.vols.length}` },
-    { label: "Kennels free", value: `${free} / ${org.kennels.total}` },
+    { label: org.type === "ngo" ? "Foster capacity free" : "Kennels free", value: `${free} / ${org.kennels.total}` },
   ];
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-6 py-8">
+      <div className="flex flex-wrap items-center gap-2">
+        <h1 className="text-2xl font-extrabold">{org.name}</h1>
+        <span className="rounded-full bg-stone-900 px-2.5 py-1 text-xs font-bold text-white">{ORG_KIND_LABEL[org.type]}</span>
+        {org.demoAccess && (
+          <span className="rounded-full bg-sky-100 px-2.5 py-1 text-xs font-bold text-sky-900">{DEMO_ACCESS_LABEL}</span>
+        )}
+      </div>
       {!org.verified && (
         <p className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
           <b>Pending verification.</b> The platform admin has not approved your organization yet, so no cases are

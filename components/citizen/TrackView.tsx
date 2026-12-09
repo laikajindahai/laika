@@ -1,5 +1,6 @@
 "use client";
 
+import ReportedAt from "@/components/ReportedAt";
 import Link from "next/link";
 import { useStore } from "@/lib/store";
 import { getScript } from "@/lib/firstAid";
@@ -82,6 +83,8 @@ export default function TrackView({ id }: { id: string }) {
         </p>
         <UrgencyChip urgency={c.urgency} big />
       </div>
+
+      <ReportedAt at={c.createdAt} label="Reported at" className="text-sm font-semibold text-stone-700" />
 
       <p className="rounded-2xl border-2 border-stone-400 bg-white p-4">{c.summary}</p>
 

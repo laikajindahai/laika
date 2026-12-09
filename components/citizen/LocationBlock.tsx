@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
+import MapBoundary from "@/components/maps/MapBoundary";
 import type { Point } from "./LeafletPinPreview";
 
 // Leaflet and OpenStreetMap, loaded on the client only.
@@ -77,7 +78,9 @@ export default function LocationBlock({
 
       {point && (
         <div>
-          <LeafletPinPreview point={point} onMove={movePin} />
+          <MapBoundary className="h-44 w-full">
+            <LeafletPinPreview point={point} onMove={movePin} />
+          </MapBoundary>
           <p className="mt-1 text-xs font-bold text-stone-600">Drag the pin to correct the position.</p>
         </div>
       )}

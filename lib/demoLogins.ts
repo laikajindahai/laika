@@ -1,7 +1,8 @@
-// Demo logins shown on the login pages. All fictional. The admin key is not here: it stays on the
-// server (see lib/roleAuth.ts) and the admin login page reads it there.
-export const DEMO_NGO_ID = "org-koramangala";
-export const DEMO_NGO_EMAIL = "koramangala@pawrescue.example";
-export const DEMO_NGO_PASSWORD = "ngo2026";
-export const DEMO_VOLUNTEER_PHONE = "+91 90000 20001";
-export const DEMO_VOLUNTEER_PIN = "1234";
+// The demo organization login shown on /ngo/login. It is fictional and not an active partner. Only a
+// salted SHA-256 hash of the password is stored in the app (lib/mockData.ts). The admin key is not here:
+// it stays on the server (see lib/roleAuth.ts).
+export const DEMO_ORG_ID = "org-supertails";
+export const DEMO_ORG_EMAIL = "supertails@demo.pawalert";
+export const DEMO_ORG_PASSWORD = "Supertails@2026";
+export const SUPERTAILS_LISTING_ID = "supertails-bannerghatta-road-pet-clinic-and-grooming-centre-560076";
+export const DEMO_ACCESS_LABEL = "Demo access - not an active partner";

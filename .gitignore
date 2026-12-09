@@ -40,3 +40,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# hospital source data (the cleaned data/hospitals.json stays committed)
+/data/hospitals.csv
+/xx.csv

@@ -17,15 +17,20 @@ const CITY = { lat: 12.9716, lng: 77.5946 }; // used when a case has no pin
 const round1 = (n: number) => Math.round(n * 10) / 10;
 const iso = (ms: number) => new Date(ms).toISOString();
 
-// An NGO suits a case if it is the kind of organization the case needs, or a general rescue NGO.
-function suits(o: Org, c: Case): boolean {
-  return o.type === c.serviceType || o.type === "NGO";
+// Hospitals, veterinarians and NGOs are matched the same way: by distance (below), and by whether
+// they handle the species, are open right now, and have room.
+function suits(o: Org, c: Case, nowMs: number): boolean {
+  if (o.species.length > 0 && c.species !== "other" && !o.species.includes(c.species)) return false;
+  const hour = new Date(nowMs).getHours();
+  if (!o.open24x7 && (hour < 8 || hour >= 21)) return false; // otherwise open roughly 8 am to 9 pm
+  if (o.kennels.total > 0 && o.kennels.used >= o.kennels.total) return false; // no room
+  return true;
 }
 
 function candidates(d: StoreData, c: Case, radiusKm: number, exclude: Set<string>): { org: Org; km: number }[] {
   const at = c.lat !== undefined && c.lng !== undefined ? { lat: c.lat, lng: c.lng } : CITY;
   return d.orgs
-    .filter((o) => o.verified && suits(o, c) && !exclude.has(o.id))
+    .filter((o) => o.verified && suits(o, c, Date.now()) && !exclude.has(o.id))
     .map((org) => ({ org, km: round1(distanceKm(at.lat, at.lng, org.lat, org.lng)) }))
     .filter((x) => x.km <= radiusKm)
     .sort((a, b) => a.km - b.km);
@@ -53,7 +58,7 @@ function offerTo(c: Case, org: Org, km: number, radius: number, nowMs: number, m
     caseId: c.id,
     type: "offer_received",
     title: `New ${c.urgency} case near you`,
-    body: `${c.label}, ${c.landmark}. ${km} km away. ${c.urgency === "CRITICAL" ? "The first NGO to accept gets it. " : ""}Answer within ${minutes} minutes.`,
+    body: `${c.label}, ${c.landmark}. ${km} km away. ${c.urgency === "CRITICAL" ? "The first organization to accept gets it. " : ""}Answer within ${minutes} minutes.`,
   });
 }
 
@@ -73,7 +78,7 @@ function openNextOffers(d: StoreData, c: Case, nowMs: number, s: Settings) {
         d,
         c,
         chosen.length > 1
-          ? `Offered to ${chosen.length} nearby NGOs at once (${c.urgency}, radius ${radius} km, ${minutes} minute window)`
+          ? `Offered to ${chosen.length} nearby organizations at once (${c.urgency}, radius ${radius} km, ${minutes} minute window)`
           : `Offered to ${chosen[0].org.name} (${c.urgency}, radius ${radius} km, ${minutes} minute window)`,
         "System",
         true,
@@ -83,13 +88,13 @@ function openNextOffers(d: StoreData, c: Case, nowMs: number, s: Settings) {
     const next = s.radiusSteps.find((x) => x > radius);
     if (next === undefined) {
       c.status = "unaccepted";
-      logEvent(d, c, `Rejected by all NGOs within ${radius} km: moved to the admin Unaccepted list`, "System", true);
+      logEvent(d, c, `Rejected by all organizations within ${radius} km: moved to the admin Unaccepted list`, "System", true);
       addNotification({
         audience: "admin",
         caseId: c.id,
         type: "unaccepted",
         title: `Unaccepted: ${c.label}`,
-        body: `${c.landmark}. No NGO accepted it within ${radius} km. Widen the radius or route it by hand.`,
+        body: `${c.landmark}. No organization accepted it within ${radius} km. Widen the radius or route it by hand.`,
       });
       return;
     }
@@ -116,14 +121,14 @@ function progress(d: StoreData, c: Case, nowMs: number, s: Settings): boolean {
       o.state = "timeout";
       o.decidedAt = iso(nowMs);
       const org = d.orgs.find((x) => x.id === o.orgId);
-      logEvent(d, c, `${org?.name ?? "An NGO"} did not respond in time`, "System", true);
+      logEvent(d, c, `${org?.name ?? "An organization"} did not respond in time`, "System", true);
       addNotification({
         audience: "ngo",
         recipientId: o.orgId,
         caseId: c.id,
         type: "offer_expired",
         title: "Offer expired",
-        body: `You did not answer in time for the ${c.label} at ${c.landmark}. It moved on to another NGO.`,
+        body: `You did not answer in time for the ${c.label} at ${c.landmark}. It moved on to another organization.`,
       });
       changed = true;
     }
@@ -165,7 +170,7 @@ export function acceptOffer(caseId: string, orgId: string): ActionResult {
     for (const o of c.offers) {
       if (o.state === "pending") {
         o.state = "cancelled";
-        o.reason = "Accepted by another NGO";
+        o.reason = "Accepted by another organization";
         o.decidedAt = now;
         withdrawn.push(o.orgId);
       }
@@ -183,7 +188,7 @@ export function acceptOffer(caseId: string, orgId: string): ActionResult {
       caseId,
       type: "help_found",
       title: `Help found: ${orgName}`,
-      body: "A rescue NGO accepted your report and is arranging a volunteer.",
+      body: "A rescue organization accepted your report and is arranging a volunteer.",
     });
     for (const id of withdrawn) {
       addNotification({
@@ -192,7 +197,7 @@ export function acceptOffer(caseId: string, orgId: string): ActionResult {
         caseId,
         type: "offer_cancelled",
         title: "Offer withdrawn",
-        body: "Another NGO accepted this case first.",
+        body: "Another organization accepted this case first.",
       });
     }
   }
@@ -261,14 +266,14 @@ export function widenRadius(caseId: string, by = "Admin"): ActionResult {
     const picks = candidates(d, c, c.offerRadiusKm, exclude);
     if (picks.length === 0) {
       c.status = "unaccepted";
-      logEvent(d, c, `No other NGO within ${c.offerRadiusKm} km`, "System", true);
+      logEvent(d, c, `No other organization within ${c.offerRadiusKm} km`, "System", true);
     } else {
       const minutes = windowMin(c, s);
       const nowMs = Date.now();
       for (const p of picks.slice(0, c.urgency === "CRITICAL" ? s.criticalParallel : 1)) {
         offerTo(c, p.org, p.km, c.offerRadiusKm, nowMs, minutes);
       }
-      logEvent(d, c, `Offered to the next nearest NGO within ${c.offerRadiusKm} km`, "System", true);
+      logEvent(d, c, `Offered to the next nearest organization within ${c.offerRadiusKm} km`, "System", true);
     }
     c.updatedAt = new Date().toISOString();
     out = { ok: true };
@@ -284,15 +289,15 @@ export function manualRoute(caseId: string, orgId: string, by = "Admin"): Action
     const c = d.cases.find((x) => x.id === caseId);
     const org = d.orgs.find((x) => x.id === orgId);
     if (!c || !org || !org.verified) {
-      out = fail("Pick a verified NGO.");
+      out = fail("Pick a verified organization.");
       return false;
     }
     if (c.status !== "unaccepted" && c.status !== "offered" && c.status !== "verified") {
-      out = fail("This case already has an NGO.");
+      out = fail("This case already has an organization.");
       return false;
     }
     if (c.offers.some((o) => o.orgId === orgId && o.state === "pending")) {
-      out = fail("That NGO already has this offer.");
+      out = fail("That organization already has this offer.");
       return false;
     }
     const km = c.lat !== undefined && c.lng !== undefined ? round1(distanceKm(c.lat, c.lng, org.lat, org.lng)) : 0;

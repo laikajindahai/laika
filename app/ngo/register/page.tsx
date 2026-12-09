@@ -4,18 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import { emailTaken, hashSecret, randomSalt } from "@/lib/accounts";
 import { addOrg, getSnapshotData } from "@/lib/store";
-import type { Org, OrgKind } from "@/lib/types";
+import { ORG_KIND_LABEL, ORG_KINDS, type Org } from "@/lib/types";
 import { fieldErrors, orgSchema } from "@/lib/schemas";
 import { Chips, DemoNote, Field, INPUT } from "@/components/Field";
 
-const ORG_KINDS: { value: OrgKind; label: string }[] = [
-  { value: "NGO", label: "Rescue NGO" },
-  { value: "vet_hospital", label: "Vet hospital" },
-  { value: "wildlife", label: "Wildlife rescue" },
-  { value: "gaushala", label: "Gaushala" },
-  { value: "municipality", label: "Municipality" },
-  { value: "snake_handler", label: "Snake handler" },
-];
 const SPECIES_OPTIONS = ["dog", "cat", "cow", "bird", "snake", "other"] as const;
 const CITY_CENTRE = { lat: 12.9716, lng: 77.5946 };
 
@@ -38,6 +30,7 @@ export default function OrgRegisterPage() {
   const [f, setF] = useState(EMPTY);
   const [species, setSpecies] = useState<string[]>([]);
   const [open24x7, setOpen24x7] = useState<boolean | null>(null);
+  const [emergency, setEmergency] = useState<boolean | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<string | null>(null);
@@ -47,7 +40,7 @@ export default function OrgRegisterPage() {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    const parsed = orgSchema.safeParse({ ...f, species, open24x7: open24x7 ?? undefined });
+    const parsed = orgSchema.safeParse({ ...f, species, open24x7: open24x7 ?? undefined, emergency: emergency ?? undefined });
     if (!parsed.success) {
       setErrors(fieldErrors(parsed.error));
       return;
@@ -76,6 +69,7 @@ export default function OrgRegisterPage() {
       species: d.species,
       kennels: { total: Number(d.kennels), used: 0 },
       open24x7: d.open24x7,
+      emergency: d.type === "ngo" ? undefined : (d.emergency ?? false),
       salt,
       passwordHash: await hashSecret(d.password, salt), // never the plain password
       verified: false,
@@ -115,12 +109,12 @@ export default function OrgRegisterPage() {
         <Field label="Organization name" error={errors.name}>
           <input className={INPUT} value={f.name} onChange={set("name")} />
         </Field>
-        <Field label="Type" error={errors.type}>
+        <Field label="Type (required)" error={errors.type}>
           <select className={INPUT} value={f.type} onChange={set("type")}>
             <option value="">Choose a type</option>
             {ORG_KINDS.map((k) => (
-              <option key={k.value} value={k.value}>
-                {k.label}
+              <option key={k} value={k}>
+                {ORG_KIND_LABEL[k]}
               </option>
             ))}
           </select>
@@ -151,7 +145,7 @@ export default function OrgRegisterPage() {
         <Field label="Species handled" error={errors.species}>
           <Chips options={SPECIES_OPTIONS} value={species} onChange={setSpecies} />
         </Field>
-        <Field label="Kennels / capacity" error={errors.kennels}>
+        <Field label={f.type === "ngo" ? "Foster capacity" : "Kennels"} error={errors.kennels}>
           <input className={INPUT} inputMode="numeric" value={f.kennels} onChange={set("kennels")} />
         </Field>
         <Field label="Open 24x7?" error={errors.open24x7}>
@@ -171,6 +165,25 @@ export default function OrgRegisterPage() {
             ))}
           </div>
         </Field>
+        {(f.type === "hospital" || f.type === "veterinarian") && (
+          <Field label="Emergency services?">
+            <div className="flex gap-2">
+              {[true, false].map((v) => (
+                <button
+                  type="button"
+                  key={String(v)}
+                  aria-pressed={emergency === v}
+                  onClick={() => setEmergency(v)}
+                  className={`flex-1 rounded-lg border py-2.5 font-semibold ${
+                    emergency === v ? "border-stone-950 bg-stone-950 text-white" : "border-stone-300 bg-white"
+                  }`}
+                >
+                  {v ? "Yes" : "No"}
+                </button>
+              ))}
+            </div>
+          </Field>
+        )}
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Password" error={errors.password} hint="At least 8 characters">
             <input className={INPUT} type="password" value={f.password} onChange={set("password")} />

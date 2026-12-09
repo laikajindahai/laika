@@ -1,0 +1,35 @@
+HOSPITAL IMPORT REPORT
+Source: data/hospitals.csv  rows: 112  columns: 40
+
+By type_group: {"animal hospital":32,"vet clinic":59,"wildlife rescue":5,"NGO / shelter":8,"govt helpline / contact":2,"govt vet hospital":6}
+By zone: {"Jayanagar-Basavanagudi-Wilson Garden":13,"BTM-Bannerghatta Rd-Bommanahalli-Begur":14,"Koramangala-HSR Layout":22,"JP Nagar-Uttarahalli-Kumaraswamy Layout":11,"Banashankari-Padmanabhanagar-Girinagar":11,"Electronic City-Hosur Road":8,"Kengeri-RR Nagar-Kanakapura Rd":24,"Citywide / govt helpline":4,"Citywide reference (North/East based)":4,"Citywide / location not found":1}
+Rows missing lat/lon: 5
+   - Karnataka Forest Department helpline 1926 (wildlife rescue)
+   - BBMP / GBA Animal helpline 1533 (stray rescue, snake & monkey calls) (govt helpline / contact)
+   - ARRC - Avian & Reptile Rehabilitation Centre (urban wildlife helpline) (wildlife rescue)
+   - WRRC Bannerughatta Rehabilitation Centre (Karnataka Forest Dept + Wildlife Rescue & Rehabilitation Centre) (wildlife rescue)
+   - District SPCA, Bengaluru South (NGO / shelter)
+Rows missing phones: 7
+Rows with several phones: 12
+Duplicate names (after shortening): 4  jeeva pet hospital x2; zigly x2; manu pet clinic x2; government veterinary hospital x2
+Rows with a missing pincode: 6; unparseable pincode: 0
+
+Listings written: 112   skipped: 0
+Citywide (no coordinates, no pin): 5
+   - Karnataka Forest Department helpline 1926
+   - BBMP / GBA Animal helpline 1533 (stray rescue, snake & monkey calls)
+   - ARRC - Avian & Reptile Rehabilitation Centre (urban wildlife helpline)
+   - WRRC Bannerughatta Rehabilitation Centre (Karnataka Forest Dept + Wildlife Rescue & Rehabilitation Centre)
+   - District SPCA, Bengaluru South
+Flagged "Same name as another listing": 8
+Rows with no phone (7):
+   - Dr Chandraiah Veterinary Clinic (560062)
+   - Pet Life Line Vet Veterinary and Pet Store (560098)
+   - Government Veterinary Hospital (560004)
+   - Govt. Veterinary Clinic (560068)
+   - Veterinary Dispensary, Bannerughatta (560083)
+   - Veterinary Dispensary Kengeri (560060)
+   - Government Veterinary Hospital (560091)
+Emergency (starts with yes): 44; Open 24x7 (Yes): 15; claimed: 3; ambulance mentioned: 3
+Species not listed: 9
+Not exported: pros, cons, ai_note, lead_doctors_vets.

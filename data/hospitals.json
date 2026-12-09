@@ -1,0 +1,5387 @@
+[
+ {
+  "id": "pets-first-hospital-jayanagar-560041",
+  "name": "Pets First Hospital Jayanagar",
+  "originalName": "Pets First Hospital Jayanagar – 24/7 Pet Clinic ( Veterinarian, Surgery, Vaccination, Grooming, Pet Food) – Vet Clinic",
+  "type": "vet hospital",
+  "area": "Jayanagar",
+  "zone": "Jayanagar-Basavanagudi-Wilson Garden",
+  "address": "417, 18th Main Rd, 4th T Block East, Pattabhirama Nagar, Jayanagar, Bengaluru, Karnataka 560041, India",
+  "pincode": "560041",
+  "lat": 12.9250222,
+  "lng": 77.5893898,
+  "citywide": false,
+  "primaryPhone": "+91 93537 23548",
+  "phones": [
+   "+91 93537 23548"
+  ],
+  "open24x7": true,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery",
+   "General consultation",
+   "Vaccination",
+   "Emergency care",
+   "Grooming"
+  ],
+  "hours": "Mon–Sun Open 24 hours",
+  "website": "https://www.petsfirst.care/",
+  "rating": 4.9,
+  "ratingCount": 214,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 9.5,
+  "topInZone": true,
+  "overallTop10": true,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/pets-first-hospital-jayanagar-24-7-pet-clinic-veterinarian-surgery-vaccination-grooming-pet-food-vet-clinic/",
+   "https://www.petsfirst.care/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "cosmos-companion-care-24-7-560076",
+  "name": "Cosmos Companion Care 24/7",
+  "originalName": "Cosmos Companion Care 24/7 | Best Pet Hospital BTM Layout",
+  "type": "vet hospital",
+  "area": "BDA Layout BTM 4th Stage",
+  "zone": "BTM-Bannerghatta Rd-Bommanahalli-Begur",
+  "address": "967, BTM 4th Stage, 1st Block, Kodichikknahalli, DUO Layout, BDA Layout BTM 4th Stage, Bengaluru, Karnataka 560076, India",
+  "pincode": "560076",
+  "lat": 12.8933266,
+  "lng": 77.6121763,
+  "citywide": false,
+  "primaryPhone": "+91 76763 53305",
+  "phones": [
+   "+91 76763 53305"
+  ],
+  "open24x7": true,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Vaccination",
+   "Emergency care"
+  ],
+  "hours": "Mon–Sun Open 24 hours",
+  "website": null,
+  "rating": 4.8,
+  "ratingCount": 430,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 9.4,
+  "topInZone": true,
+  "overallTop10": true,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/cosmos-companion-care-24-7-best-pet-hospital-btm-layout/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "healthy-pawz-pets-veterinary-hospital-24-7-560029",
+  "name": "Healthy Pawz Pets Veterinary Hospital 24/7",
+  "type": "vet hospital",
+  "area": "BTM 1st Stage",
+  "zone": "BTM-Bannerghatta Rd-Bommanahalli-Begur",
+  "address": "100, 16th, 12th Cross Rd, opposite to Canara Bank ATM, near Apollo pharmacy, Tavarekere, Narayan Gowda Layout, 1st Stage, BTM 1st Stage, Bengaluru, Karnataka 560029, India",
+  "pincode": "560029",
+  "lat": 12.9211626,
+  "lng": 77.6110265,
+  "citywide": false,
+  "primaryPhone": "+91 96202 03849",
+  "phones": [
+   "+91 96202 03849"
+  ],
+  "open24x7": true,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery",
+   "Diagnostics",
+   "Grooming"
+  ],
+  "hours": "Mon–Sun Open 24 hours",
+  "website": "https://thebowmeow.com/",
+  "rating": 4.8,
+  "ratingCount": 119,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 9.2,
+  "topInZone": true,
+  "overallTop10": true,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/healthy-pawz-pets-veterinary-hospital-24-7/",
+   "https://thebowmeow.com/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "dr-doodley-pet-hospital-jayanagar-560041",
+  "name": "Dr. Doodley Pet Hospital Jayanagar",
+  "originalName": "Dr. Doodley Pet Hospital Jayanagar – 24×7",
+  "type": "vet hospital",
+  "area": "Jayanagar",
+  "zone": "Jayanagar-Basavanagudi-Wilson Garden",
+  "address": "No. 18, 1356, 32nd E Cross Rd, 4th T Block East, Jayanagar, Bengaluru, Karnataka 560041, India",
+  "pincode": "560041",
+  "lat": 12.9268742,
+  "lng": 77.5964714,
+  "citywide": false,
+  "primaryPhone": "+91 99023 56133",
+  "phones": [
+   "+91 99023 56133"
+  ],
+  "open24x7": true,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery",
+   "General consultation"
+  ],
+  "hours": "Mon–Sun Open 24 hours",
+  "website": "https://www.doodley.in/",
+  "rating": 4.6,
+  "ratingCount": 476,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 9,
+  "topInZone": true,
+  "overallTop10": true,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/dr-doodley-pet-hospital-jayanagar-24-7/",
+   "https://www.doodley.in/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "leelavet-multispeciality-veterinary-hospital-560068",
+  "name": "LeelaVet Multispeciality Veterinary Hospital",
+  "type": "vet hospital",
+  "area": "BTM 1st Stage",
+  "zone": "Koramangala-HSR Layout",
+  "address": "4, 36th Main, 2nd Cross, Dolar Scheme Street, Madiwala, 1st Phase, BTM 1st Stage, Bengaluru, Karnataka 560068, India",
+  "pincode": "560068",
+  "lat": 12.916946,
+  "lng": 77.6192374,
+  "citywide": false,
+  "primaryPhone": "+91 74066 55660",
+  "phones": [
+   "+91 74066 55660"
+  ],
+  "open24x7": true,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery",
+   "General consultation"
+  ],
+  "hours": "Mon–Sun Open 24 hours",
+  "website": "http://leela.vet/",
+  "rating": 4.6,
+  "ratingCount": 457,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 9,
+  "topInZone": true,
+  "overallTop10": true,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/leelavet-multispeciality-veterinary-hospital/",
+   "http://leela.vet/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "dr-paws-hsr-layout-560102",
+  "name": "Dr. Paws HSR Layout",
+  "originalName": "Dr. Paws HSR Layout | 24×7 Veterinary Hospital",
+  "type": "vet hospital",
+  "area": "HSR Layout",
+  "zone": "Koramangala-HSR Layout",
+  "address": "ground floor, 551, 14th Main Rd, 7th Sector, HSR Layout, Bengaluru, Karnataka 560102, India",
+  "pincode": "560102",
+  "lat": 12.9083341,
+  "lng": 77.6378864,
+  "citywide": false,
+  "primaryPhone": "+91 72049 96902",
+  "phones": [
+   "+91 72049 96902"
+  ],
+  "open24x7": true,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Emergency care",
+   "Grooming"
+  ],
+  "hours": "Mon–Sun Open 24 hours",
+  "website": "https://visitdrpaws.com/",
+  "rating": 4.7,
+  "ratingCount": 409,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 8.8,
+  "topInZone": true,
+  "overallTop10": true,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/dr-paws-hsr-layout-24-7-veterinary-hospital/",
+   "https://visitdrpaws.com/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "crown-vet-koramangala-560095",
+  "name": "Crown Vet Koramangala",
+  "type": "vet hospital",
+  "area": "Koramangala",
+  "zone": "Koramangala-HSR Layout",
+  "address": "10, Orchids Centre, No, Jyoti Nivas College Rd, KHB Colony, 5th Block, Koramangala, Bengaluru, Karnataka 560095, India",
+  "pincode": "560095",
+  "lat": 12.9333866,
+  "lng": 77.6216957,
+  "citywide": false,
+  "primaryPhone": "080 6274 4105",
+  "phones": [
+   "080 6274 4105"
+  ],
+  "open24x7": true,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery",
+   "General consultation",
+   "Emergency care"
+  ],
+  "hours": "Mon–Sun Open 24 hours",
+  "website": "https://crown.vet/koramangala-vet.asp",
+  "rating": 4.6,
+  "ratingCount": 361,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 8.8,
+  "topInZone": false,
+  "overallTop10": true,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/crown-vet-koramangala/",
+   "https://crown.vet/koramangala-vet.asp"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "papas-lifeline-pet-clinic-and-veterinary-hospital-560041",
+  "name": "Papas Lifeline Pet Clinic & Veterinary Hospital",
+  "originalName": "Papas Lifeline Pet Clinic & Veterinary Hospital – 24×7 Care Jayanagar",
+  "type": "vet hospital",
+  "area": "Jayanagar",
+  "zone": "Jayanagar-Basavanagudi-Wilson Garden",
+  "address": "Papa's Life Line Veterinary Hospital, Induleela, 1610/52, 40th cross, 18th Main Rd, Kottapalya, 4th T Block East, Jayanagara 9th Block, Jayanagar, Bengaluru, Karnataka 560041, India",
+  "pincode": "560041",
+  "lat": 12.9197018,
+  "lng": 77.5896622,
+  "citywide": false,
+  "primaryPhone": "+91 73494 50915",
+  "phones": [
+   "+91 73494 50915"
+  ],
+  "open24x7": true,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat",
+   "Other"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat",
+   "other"
+  ],
+  "services": [
+   "Emergency care"
+  ],
+  "hours": "Mon–Sun Open 24 hours",
+  "website": "https://papaslifeline.com/",
+  "rating": 4.4,
+  "ratingCount": 1228,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 8.6,
+  "topInZone": false,
+  "overallTop10": true,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/papas-lifeline-pet-clinic-and-veterinary-hospital-24-7-care-jayanagar/",
+   "https://papaslifeline.com/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "btm-vet-clinic-560076",
+  "name": "BTM VET clinic",
+  "type": "vet hospital",
+  "area": "BTM Layout",
+  "zone": "BTM-Bannerghatta Rd-Bommanahalli-Begur",
+  "address": "296, 7th main road, 7th Cross Rd, Mico Layout, Stage 2, BTM Layout, Bengaluru, Karnataka 560076, India",
+  "pincode": "560076",
+  "lat": 12.9137868,
+  "lng": 77.6060349,
+  "citywide": false,
+  "primaryPhone": "+91 82774 31186",
+  "phones": [
+   "+91 82774 31186"
+  ],
+  "open24x7": true,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery",
+   "Home visit"
+  ],
+  "hours": "Mon–Sun Open 24 hours",
+  "website": null,
+  "rating": 4.4,
+  "ratingCount": 248,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 8.6,
+  "topInZone": false,
+  "overallTop10": true,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/btm-vet-clinic/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "supertails-bannerghatta-road-pet-clinic-and-grooming-centre-560076",
+  "name": "Supertails Bannerghatta Road Pet Clinic & Grooming Centre",
+  "type": "vet hospital",
+  "area": "Hulimavu",
+  "zone": "BTM-Bannerghatta Rd-Bommanahalli-Begur",
+  "address": "29/2, Bannerghatta Rd, Vijayashri Layout, Syndicate Bank Colony, Omkar Nagar, Hulimavu, Bengaluru, Karnataka 560076, India",
+  "pincode": "560076",
+  "lat": 12.8825101,
+  "lng": 77.5958304,
+  "citywide": false,
+  "primaryPhone": "080 6213 7197",
+  "phones": [
+   "080 6213 7197"
+  ],
+  "open24x7": true,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Grooming"
+  ],
+  "hours": "Mon–Sun Open 24 hours",
+  "website": "https://healthcare.supertails.com/bannerghatta-clinic-lp/?utm_source=google_mapsutm_medium=listingutm_campaign=bngt",
+  "rating": 4.9,
+  "ratingCount": 377,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 8.5,
+  "topInZone": false,
+  "overallTop10": true,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/supertails-bannerghatta-road-pet-clinic-and-grooming-centre/",
+   "https://healthcare.supertails.com/bannerghatta-clinic-lp/?utm_source=google_mapsutm_medium=listingutm_campaign=bngt"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "jeeva-pet-hospital-560078",
+  "name": "Jeeva Pet Hospital",
+  "type": "vet hospital",
+  "area": "JP Nagar",
+  "zone": "JP Nagar-Uttarahalli-Kumaraswamy Layout",
+  "address": "1360, 9th Cross Rd, opposite Rajshekar Hospital, Jeewan Sathi Colony, 1st Phase, J. P. Nagar, Bengaluru, Karnataka 560078, India, JP Nagar, Bangalore",
+  "pincode": "560078",
+  "lat": 12.9105262,
+  "lng": 77.5803063,
+  "citywide": false,
+  "primaryPhone": "080 4268 7782",
+  "phones": [
+   "080 4268 7782"
+  ],
+  "open24x7": true,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Dermatology",
+   "Grooming"
+  ],
+  "hours": "Mon–Sun Open 24 hours",
+  "website": "http://www.jeevapethospital.in/",
+  "rating": 4.3,
+  "ratingCount": 3021,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 8.4,
+  "topInZone": true,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/jeeva-pet-hospital-jp-nagar/",
+   "http://www.jeevapethospital.in/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": true
+ },
+ {
+  "id": "vetic-pet-clinic-hsr-layout-560102",
+  "name": "Vetic Pet Clinic HSR Layout",
+  "type": "vet hospital",
+  "area": "HSR Layout",
+  "zone": "Koramangala-HSR Layout",
+  "address": "1070, Ground Floor, MM Heights, 24th Main Rd, opp. Karnataka Bank, 1st Sector, HSR Layout, Bengaluru, Karnataka 560102, India",
+  "pincode": "560102",
+  "lat": 12.9177514,
+  "lng": 77.6490908,
+  "citywide": false,
+  "primaryPhone": "+91 92051 40300",
+  "phones": [
+   "+91 92051 40300"
+  ],
+  "open24x7": true,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "General consultation",
+   "Grooming"
+  ],
+  "hours": "Mon–Sun Open 24 hours",
+  "website": "https://vetic.in/clinics/bengaluru/hsr-bengaluru?utm_source=organic",
+  "rating": 4.5,
+  "ratingCount": 787,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 8.3,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/vetic-pet-clinic-hsr-layout/",
+   "https://vetic.in/clinics/bengaluru/hsr-bengaluru?utm_source=organic"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "supertails-banashankari-pet-clinic-and-grooming-centre-560070",
+  "name": "Supertails Banashankari Pet Clinic & Grooming Centre",
+  "type": "vet clinic",
+  "area": "Banashankari",
+  "zone": "Banashankari-Padmanabhanagar-Girinagar",
+  "address": "1587, 36th, Cross, Outer Ring Rd, Kadarenahalli Park, Banashankari 2nd Stage, Banashankari, Bengaluru, Karnataka 560070, India",
+  "pincode": "560070",
+  "lat": 12.9190414,
+  "lng": 77.5639995,
+  "citywide": false,
+  "primaryPhone": "080 6213 7125",
+  "phones": [
+   "080 6213 7125"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "General consultation",
+   "Grooming"
+  ],
+  "hours": "Mon–Sun 9:00 AM - 10:00 PM",
+  "website": "https://healthcare.supertails.com/banashankari-clinic-lp/?utm_source=google_mapsutm_medium=listingutm_campaign=bnsk",
+  "rating": 4.9,
+  "ratingCount": 648,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 8.3,
+  "topInZone": true,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/supertails-banashankari-pet-clinic-and-grooming-centre/",
+   "https://healthcare.supertails.com/banashankari-clinic-lp/?utm_source=google_mapsutm_medium=listingutm_campaign=bnsk"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "renee-vet-hospital-560076",
+  "name": "Renee Vet Hospital",
+  "type": "vet hospital",
+  "area": "JP Nagar",
+  "zone": "JP Nagar-Uttarahalli-Kumaraswamy Layout",
+  "address": "30-31, 1st Floor, B K Circle, Kothnur Main Rd, opp. Medplus, Kothnur, 8th Phase, J. P. Nagar, Bengaluru, Karnataka 560076, India, JP Nagar, Bangalore",
+  "pincode": "560076",
+  "lat": 12.8719268,
+  "lng": 77.5835603,
+  "citywide": false,
+  "primaryPhone": "+91 99720 36524",
+  "phones": [
+   "+91 99720 36524"
+  ],
+  "open24x7": true,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "General consultation",
+   "Emergency care",
+   "Diagnostics"
+  ],
+  "hours": "Mon–Sun Open 24 hours",
+  "website": null,
+  "rating": 4.3,
+  "ratingCount": 497,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 8.2,
+  "topInZone": true,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/renee-vet-hospital/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "advitha-pet-hospital-electronic-city-560100",
+  "name": "ADVITHA PET HOSPITAL Electronic City",
+  "type": "vet hospital",
+  "area": "Konappana Agrahara",
+  "zone": "Electronic City-Hosur Road",
+  "address": "90, Hewlett Packard Avenue, Opp to Kauvery Hospital Konappana Agrahara, Electronic City Phase I, Electronic City, Konappana Agrahara, Karnataka 560100, India",
+  "pincode": "560100",
+  "lat": 12.8546738,
+  "lng": 77.663312,
+  "citywide": false,
+  "primaryPhone": "+91 81235 87661",
+  "phones": [
+   "+91 81235 87661"
+  ],
+  "open24x7": true,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat",
+   "Bird"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat",
+   "bird"
+  ],
+  "services": [
+   "Surgery",
+   "General consultation"
+  ],
+  "hours": "Mon–Sun Open 24 hours",
+  "website": "https://advithapethospital.com/",
+  "rating": 4.6,
+  "ratingCount": 1842,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 7.9,
+  "topInZone": true,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/advitha-pet-hospital-electronic-city/",
+   "https://advithapethospital.com/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "supertails-koramangala-pet-clinic-and-grooming-centre-560034",
+  "name": "Supertails Koramangala Pet Clinic & Grooming Centre",
+  "type": "vet clinic",
+  "area": "Koramangala",
+  "zone": "Koramangala-HSR Layout",
+  "address": "156, 1st Cross Rd, 1st Block Koramangala, Koramangala, Bengaluru, Karnataka 560034, India",
+  "pincode": "560034",
+  "lat": 12.9255068,
+  "lng": 77.6356692,
+  "citywide": false,
+  "primaryPhone": "080 6213 7123",
+  "phones": [
+   "080 6213 7123"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Grooming"
+  ],
+  "hours": "Mon–Sun 9:00 AM - 10:00 PM",
+  "website": "https://healthcare.supertails.com/koramangala-clinic-lp/?utm_source=google_mapsutm_medium=listingutm_campaign=kora",
+  "rating": 4.9,
+  "ratingCount": 909,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 7.9,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/supertails-koramangala-pet-clinic-and-grooming-centre/",
+   "https://healthcare.supertails.com/koramangala-clinic-lp/?utm_source=google_mapsutm_medium=listingutm_campaign=kora"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "snake-catcher-bangalore-south-forestfriend5-560076",
+  "name": "Snake catcher Bangalore - South (forestfriend5)",
+  "type": "wildlife",
+  "area": "Arekere / Bannerghatta Rd",
+  "zone": "BTM-Bannerghatta Rd-Bommanahalli-Begur",
+  "address": "466, K Main, Shantiniketan Layout, Arekere Main Road, Bannerghatta Rd, Muthuraya Swamy Layout, Hanuman Nagar, Arekere 560076",
+  "pincode": "560076",
+  "lat": 12.88211,
+  "lng": 77.60662,
+  "citywide": false,
+  "primaryPhone": "+91 99002 06859",
+  "phones": [
+   "+91 99002 06859"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (snake rescue; hours not found)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Snakes (reptiles)"
+  ],
+  "speciesTags": [
+   "snake"
+  ],
+  "services": [
+   "Snake rescue"
+  ],
+  "hours": null,
+  "website": "https://forestfriend5.wordpress.com/",
+  "rating": 4.9,
+  "ratingCount": 168,
+  "ratingSource": "exa.ai Places page (Google Places data), opened via WebFetch",
+  "suitabilityScore": 7.9,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://forestfriend5.wordpress.com/",
+   "https://exa.ai/library/places?ids=b4260n346d6%2Cschf9f30mwj%2Cdh0jqgnjkff%2Cs998wl1b4wp%2C483cgr9g3y7%2Cgn3l26y19by%2C38f8mp0crkw%2C1z107qx1kg2%2C542v5f0p94x%2Czwqpl1jkkl1"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "praana-animal-foundation-560078",
+  "name": "Praana Animal Foundation",
+  "type": "NGO",
+  "area": "Kumaraswamy Layout",
+  "zone": "JP Nagar-Uttarahalli-Kumaraswamy Layout",
+  "address": "Kumaraswamy Layout, Bengaluru, Karnataka 560078 (street address not published)",
+  "pincode": "560078",
+  "lat": 12.9075,
+  "lng": 77.5638,
+  "citywide": false,
+  "primaryPhone": "+91 91088 19998",
+  "phones": [
+   "+91 91088 19998"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": true,
+  "emergency": true,
+  "emergencyNote": "yes (24/7 ambulance + helpline per TOI 2023)",
+  "ambulanceMentioned": true,
+  "ambulanceNote": "Yes - dedicated ambulance stationed in South Bengaluru (TOI 2023; site)",
+  "speciesHandled": [
+   "Community animals / strays",
+   "urban wildlife ambulance",
+   "cats (shelter)"
+  ],
+  "speciesTags": [
+   "cat",
+   "other"
+  ],
+  "services": [
+   "Ambulance",
+   "trauma care",
+   "vaccination & birth control",
+   "cat rehabilitation & adoption",
+   "cruelty control"
+  ],
+  "hours": "24/7 ambulance + helpline (per Times of India, 14 Feb 2023 launch story; site lists ambulance but not hours)",
+  "website": "https://www.thepraanaanimalfoundation.com/",
+  "rating": null,
+  "ratingCount": null,
+  "ratingSource": null,
+  "suitabilityScore": 7.9,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://www.thepraanaanimalfoundation.com/",
+   "https://www.thepraanaanimalfoundation.com/",
+   "https://timesofindia.indiatimes.com/entertainment/events/bangalore/samyukta-hornads-praana-animal-foundation-launches-ambulance-service-and-24/7-helpline/articleshow/97923327.cms"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "zigly-pet-care-560078",
+  "name": "Zigly Pet Care",
+  "originalName": "Zigly Pet Care – Vet Clinic, Pet Grooming & Pet Products | JP Nagar, Bengaluru",
+  "type": "vet clinic",
+  "area": "JP Nagar",
+  "zone": "JP Nagar-Uttarahalli-Kumaraswamy Layout",
+  "address": "Site No 18, Survey No 99, 2A and 99/2B, Kothnur Main Rd, nearby Lions Eye Hospital, Puttenahalli, JP Nagar 7th Phase, J. P. Nagar, Bengaluru, Karnataka 560078, India",
+  "pincode": "560078",
+  "lat": 12.888243,
+  "lng": 77.5820827,
+  "citywide": false,
+  "primaryPhone": "08071 936 822",
+  "phones": [
+   "08071 936 822"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Dermatology",
+   "Grooming"
+  ],
+  "hours": "Mon–Sun 9:00 AM - 10:00 PM",
+  "website": "https://stores.zigly.com/zigly/pet-shop-in-bengaluru/pet-shop-in-jp-nagar/zigly-vet-clinic-pet-grooming-pet-products-in-jp-nagar-bengaluru--3989b290-4cce-4ff9-a089-d3168a38ea3c/home",
+  "rating": 4.7,
+  "ratingCount": 291,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 7.8,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/zigly-pet-care-vet-clinic-pet-grooming-and-pet-products-jp-nagar-bengaluru/",
+   "https://stores.zigly.com/zigly/pet-shop-in-bengaluru/pet-shop-in-jp-nagar/zigly-vet-clinic-pet-grooming-pet-products-in-jp-nagar-bengaluru--3989b290-4cce-4ff9-a089-d3168a38ea3c/home"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "dr-paws-jayanagar-560069",
+  "name": "Dr. Paws Jayanagar",
+  "originalName": "Dr. Paws Jayanagar | Veterinary Clinic",
+  "type": "vet clinic",
+  "area": "Jayanagar",
+  "zone": "Jayanagar-Basavanagudi-Wilson Garden",
+  "address": "Site No. 893, 28th Main Rd, Putlanpalya, Jayanagara 9th Block, Jayanagar, Bengaluru, Karnataka 560069, India",
+  "pincode": "560069",
+  "lat": 12.9190869,
+  "lng": 77.5953027,
+  "citywide": false,
+  "primaryPhone": "+91 91084 67650",
+  "phones": [
+   "+91 91084 67650"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "General consultation",
+   "Emergency care",
+   "Grooming"
+  ],
+  "hours": "Mon–Sun 9:00 AM - 9:00 PM",
+  "website": "https://visitdrpaws.com/",
+  "rating": 4.8,
+  "ratingCount": 127,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 7.8,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/dr-paws-jayanagar-veterinary-clinic/",
+   "https://visitdrpaws.com/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "people-for-animals-pfa-bengaluru-wildlife-rescue-and-conservation-centre-pfa-pet-clinic-560060",
+  "name": "People for Animals (PfA) Bengaluru - Wildlife Rescue & Conservation Centre + PfA Pet Clinic",
+  "type": "wildlife",
+  "area": "Kengeri / Sunkalpalya, Uttarahalli Main Rd",
+  "zone": "Kengeri-RR Nagar-Kanakapura Rd",
+  "address": "#67, Uttarahalli Main Road, Next to BGS Global Hospital, Kengeri, Bengaluru 560060",
+  "pincode": "560060",
+  "lat": 12.90376,
+  "lng": 77.497763,
+  "citywide": false,
+  "primaryPhone": "+91 99000 25370",
+  "phones": [
+   "+91 99000 25370",
+   "+91 99803 39880",
+   "080-28611986",
+   "080-28612767",
+   "+91 97417 83232"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (wildlife rescue helpline; hours of helpline not found)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Wildlife (birds, reptiles, mammals - 203 species rescued)",
+   "pets at PfA Pet Clinic",
+   "NOT authorised to rescue domestic animals (dogwithblog)"
+  ],
+  "speciesTags": [
+   "bird",
+   "snake",
+   "other"
+  ],
+  "services": [
+   "Wildlife hospital & rehab",
+   "rescue",
+   "pet clinic",
+   "pet cemetery",
+   "recognised by AWBI",
+   "Karnataka Forest Dept",
+   "CZA"
+  ],
+  "hours": "Google listing: Mon–Sun 8:30 AM–10:30 PM; PfA Pet Clinic 9:00 AM–7:30 PM daily (pfapetclinic.com)",
+  "website": "http://www.pfawildlifehospital.org/ ; https://www.pfapetclinic.com/",
+  "rating": 4.9,
+  "ratingCount": 1425,
+  "ratingSource": "exa.ai Places snippet (Google Places data) via search - not the Google listing itself",
+  "suitabilityScore": 7.5,
+  "topInZone": true,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "http://www.pfawildlifehospital.org/",
+   "https://www.pfapetclinic.com/",
+   "https://www.pfawildlifehospital.org/contact-us",
+   "https://cza.nic.in/uploads/documents/reports/hindi/AR_pfabengluru_2425.pdf",
+   "https://www.pfapetclinic.com/",
+   "https://exa.ai/library/place/2lcswqzv58x"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "aasra-pet-clinic-560004",
+  "name": "AASRA PET CLINIC",
+  "type": "vet clinic",
+  "area": "Basavanagudi",
+  "zone": "Jayanagar-Basavanagudi-Wilson Garden",
+  "address": "28, 1st Main Rd, NR Colony, Basavanagudi, Bengaluru, Karnataka 560004, India",
+  "pincode": "560004",
+  "lat": 12.9386962,
+  "lng": 77.5686055,
+  "citywide": false,
+  "primaryPhone": "+91 98865 20049",
+  "phones": [
+   "+91 98865 20049"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Emergency care"
+  ],
+  "hours": "Mon–Sat 10:00 AM - 6:00 PM; Sun Closed",
+  "website": null,
+  "rating": 4.7,
+  "ratingCount": 190,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 7.5,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/aasra-pet-clinic/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "vetic-pet-clinic-bannerghatta-road-560076",
+  "name": "Vetic Pet Clinic Bannerghatta Road",
+  "type": "vet hospital",
+  "area": "Bilekahalli",
+  "zone": "BTM-Bannerghatta Rd-Bommanahalli-Begur",
+  "address": "9, 1, Bannerghatta Rd, Sundar Ram Shetty Nagar, Bilekahalli, Bengaluru, Karnataka 560076, India",
+  "pincode": "560076",
+  "lat": 12.9017624,
+  "lng": 77.6012778,
+  "citywide": false,
+  "primaryPhone": "+91 92051 49100",
+  "phones": [
+   "+91 92051 49100"
+  ],
+  "open24x7": true,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery",
+   "Grooming"
+  ],
+  "hours": "Mon–Sun Open 24 hours",
+  "website": "https://vetic.in/clinics/bengaluru/banerghatta-bengaluru?utm_source=organic",
+  "rating": 4.3,
+  "ratingCount": 972,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 7.4,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/vetic-pet-clinic-bannerghatta-road/",
+   "https://vetic.in/clinics/bengaluru/banerghatta-bengaluru?utm_source=organic"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "vetic-pet-clinic-koramangala-560034",
+  "name": "Vetic Pet Clinic Koramangala",
+  "type": "vet clinic",
+  "area": "Koramangala",
+  "zone": "Koramangala-HSR Layout",
+  "address": "Ground Floor, 981, 80 Feet Rd, 1st A Cross, near Maharaja Signal, AVS Layout, Koramangala, Bengaluru, Karnataka 560034, India",
+  "pincode": "560034",
+  "lat": 12.9349304,
+  "lng": 77.6295428,
+  "citywide": false,
+  "primaryPhone": "+91 92203 14800",
+  "phones": [
+   "+91 92203 14800"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Emergency care",
+   "Dental care"
+  ],
+  "hours": "Mon–Sun 10:00 AM - 8:00 PM",
+  "website": "https://vetic.in/clinics/bengaluru/koramangala?utm_source=organic",
+  "rating": 4.7,
+  "ratingCount": 319,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 7.4,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/vetic-pet-clinic-koramangala/",
+   "https://vetic.in/clinics/bengaluru/koramangala?utm_source=organic"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "zigly-560076",
+  "name": "Zigly",
+  "originalName": "Zigly – Vet Clinic, Pet Grooming & Pet Products | Bengaluru",
+  "type": "vet clinic",
+  "area": "BTM Layout",
+  "zone": "BTM-Bannerghatta Rd-Bommanahalli-Begur",
+  "address": "693, 29th Main Rd, near SS Carcare, BTM 2nd Stage, Kuvempu Nagar, BTM Layout 2nd Stage, BTM Layout, Bengaluru, Karnataka 560076, India",
+  "pincode": "560076",
+  "lat": 12.9156643,
+  "lng": 77.6154064,
+  "citywide": false,
+  "primaryPhone": "08071 821 298",
+  "phones": [
+   "08071 821 298"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Grooming"
+  ],
+  "hours": "Mon–Sun 9:00 AM - 10:00 PM",
+  "website": "https://stores.zigly.com/locations/bengaluru/btm-layout/zigly-pet-care-vet-clinic-pet-grooming-pet-products-in-btm-layout-bengaluru--57s18v/home",
+  "rating": 4.7,
+  "ratingCount": 57,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 7.4,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/zigly-vet-clinic-pet-grooming-and-pet-products-bengaluru/",
+   "https://stores.zigly.com/locations/bengaluru/btm-layout/zigly-pet-care-vet-clinic-pet-grooming-pet-products-in-btm-layout-bengaluru--57s18v/home"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": true
+ },
+ {
+  "id": "pet-zone-560034",
+  "name": "Pet Zone",
+  "type": "vet clinic",
+  "area": "Koramangala",
+  "zone": "Koramangala-HSR Layout",
+  "address": "437, 8th Main Rd, 4th Block, Koramangala, Bengaluru, Karnataka 560034, India",
+  "pincode": "560034",
+  "lat": 12.9335732,
+  "lng": 77.6268009,
+  "citywide": false,
+  "primaryPhone": "+91 90352 97484",
+  "phones": [
+   "+91 90352 97484"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Grooming"
+  ],
+  "hours": "Mon–Fri 8:00 AM - 10:00 PM; Sat 8:00 AM - 9:30 PM; Sun 8:00 AM - 10:00 PM",
+  "website": null,
+  "rating": 4.6,
+  "ratingCount": 648,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 7.3,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/pet-zone/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "i-vet-pet-clinic-and-pet-store-560076",
+  "name": "i-Vet Pet Clinic & Pet Store",
+  "type": "vet clinic",
+  "area": "Bommanahalli",
+  "zone": "BTM-Bannerghatta Rd-Bommanahalli-Begur",
+  "address": "ground floor No:1533, 33/2, Devarachikkanahalli Main Rd, opp. to Dmart, Maruthi Layout, Seenappa Layout, Bommanahalli, Bengaluru, Karnataka 560076, India",
+  "pincode": "560076",
+  "lat": 12.8959802,
+  "lng": 77.6206059,
+  "citywide": false,
+  "primaryPhone": "+91 76768 15571",
+  "phones": [
+   "+91 76768 15571"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery",
+   "General consultation"
+  ],
+  "hours": "Mon–Sun 9:00 AM - 9:00 PM",
+  "website": null,
+  "rating": 4.7,
+  "ratingCount": 618,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 7.2,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/i-vet-pet-clinic-and-pet-store/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "leela-pet-clinic-hsr-layout-560102",
+  "name": "Leela pet clinic(hsr layout)",
+  "type": "vet clinic",
+  "area": "HSR Layout",
+  "zone": "Koramangala-HSR Layout",
+  "address": "111, 27th Main Rd, Sector 2, HSR Layout, Bengaluru, Karnataka 560102, India",
+  "pincode": "560102",
+  "lat": 12.9103131,
+  "lng": 77.6520466,
+  "citywide": false,
+  "primaryPhone": "+91 97318 99239",
+  "phones": [
+   "+91 97318 99239"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Vaccination"
+  ],
+  "hours": "Mon 9:00 AM - 10:00 PM; Tue 9:00 AM - 8:30 PM; Wed–Sun 9:00 AM - 10:00 PM",
+  "website": "https://www.leelavetclinic.com/",
+  "rating": 4.7,
+  "ratingCount": 327,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 7.2,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/leela-pet-clinic-hsr-layout/",
+   "https://www.leelavetclinic.com/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "petmates-companion-animal-care-clinic-560098",
+  "name": "Petmates Companion Animal Care Clinic",
+  "type": "vet clinic",
+  "area": "Rajarajeshwari Nagar",
+  "zone": "Kengeri-RR Nagar-Kanakapura Rd",
+  "address": "door no. 4, 1st cross, Ashwini Primary & High School, road, marappa layout, Javarandoddi, Rajarajeshwari Nagar, Bengaluru, Karnataka 560098, India",
+  "pincode": "560098",
+  "lat": 12.9302458,
+  "lng": 77.5218568,
+  "citywide": false,
+  "primaryPhone": "+91 80507 03260",
+  "phones": [
+   "+91 80507 03260"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [],
+  "speciesTags": [],
+  "services": [
+   "General consultation",
+   "Vaccination",
+   "Emergency care",
+   "Diagnostics"
+  ],
+  "hours": null,
+  "website": null,
+  "rating": 4.9,
+  "ratingCount": 141,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 7.2,
+  "topInZone": true,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/petmates-companion-animal-care-clinic/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "bozo-wags-veterinary-hospital-and-pet-services-560068",
+  "name": "Bozo Wags Veterinary Hospital & Pet Services",
+  "type": "vet hospital",
+  "area": "Akshayanagar",
+  "zone": "BTM-Bannerghatta Rd-Bommanahalli-Begur",
+  "address": "No. 16/1, Akshaya Complex, 5th Cross Rd, Yelenahalli, Akshayanagar, Bengaluru, Karnataka 560068, India",
+  "pincode": "560068",
+  "lat": 12.8702541,
+  "lng": 77.6164928,
+  "citywide": false,
+  "primaryPhone": "+91 97405 08008",
+  "phones": [
+   "+91 97405 08008"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery",
+   "General consultation",
+   "Emergency care",
+   "Diagnostics",
+   "Grooming"
+  ],
+  "hours": "Mon–Sun 8:00 AM - 11:55 PM",
+  "website": "http://www.bozowags.com/",
+  "rating": 4.5,
+  "ratingCount": 869,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 7.1,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/bozo-wags-veterinary-hospital-and-pet-services/",
+   "http://www.bozowags.com/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "petbee-vet-clinic-560078",
+  "name": "Petbee Vet Clinic",
+  "type": "vet clinic",
+  "area": "JP Nagar",
+  "zone": "JP Nagar-Uttarahalli-Kumaraswamy Layout",
+  "address": "46, Jumbo Sawari Dinne, 2nd Main Rd, beside Swad Puneri & Hot Chips, Jumbo Sawari, Royal County, 8th Phase, J. P. Nagar, Bengaluru, Karnataka 560078, India, JP Nagar, Bangalore",
+  "pincode": "560078",
+  "lat": 12.8660342,
+  "lng": 77.5793341,
+  "citywide": false,
+  "primaryPhone": "+91 98444 76555",
+  "phones": [
+   "+91 98444 76555"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery",
+   "General consultation",
+   "Vaccination",
+   "Home visit"
+  ],
+  "hours": "Mon–Sat 9:00 AM - 9:00 PM; Sun 9:00 AM - 8:00 PM",
+  "website": "https://petbeevetclinic.com/",
+  "rating": 4.9,
+  "ratingCount": 152,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 7.1,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/petbee-vet-clinic/",
+   "https://petbeevetclinic.com/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "bluecross-veterinary-centre-560041",
+  "name": "Bluecross Veterinary Centre",
+  "type": "vet clinic",
+  "area": "Jayanagar",
+  "zone": "Jayanagar-Basavanagudi-Wilson Garden",
+  "address": "45, Inspire, H.B, 11th Main Rd, 4th Block, Jayanagar, Bengaluru, Karnataka 560041, India",
+  "pincode": "560041",
+  "lat": 12.9247265,
+  "lng": 77.5857395,
+  "citywide": false,
+  "primaryPhone": "+91 94494 83294",
+  "phones": [
+   "+91 94494 83294"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery",
+   "Emergency care"
+  ],
+  "hours": "Mon–Sat 10:30 AM - 5:30 PM; Sun 10:00 AM - 12:00 PM",
+  "website": null,
+  "rating": 4.3,
+  "ratingCount": 810,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 7,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/bluecross-veterinary-centre/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "herriots-pet-shop-and-clinic-560102",
+  "name": "Herriots Pet Shop And Clinic",
+  "type": "vet clinic",
+  "area": "HSR Layout",
+  "zone": "Koramangala-HSR Layout",
+  "address": "454, 17th cross, next to Cafe Coffee Day, near BDA Complex, Sector 4, HSR Layout, Bengaluru, Karnataka 560102, India",
+  "pincode": "560102",
+  "lat": 12.9124059,
+  "lng": 77.6410108,
+  "citywide": false,
+  "primaryPhone": "+91 98452 99502",
+  "phones": [
+   "+91 98452 99502"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [],
+  "hours": "Mon–Sun 10:00 AM - 10:00 PM",
+  "website": "http://herriotspetshop.in/",
+  "rating": 4.5,
+  "ratingCount": 730,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 7,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/herriots-pet-shop-and-clinic/",
+   "http://herriotspetshop.in/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "pampapathi-multi-speciality-pet-hospital-560078",
+  "name": "Pampapathi Multi Speciality Pet Hospital",
+  "type": "vet hospital",
+  "area": "JP Nagar",
+  "zone": "JP Nagar-Uttarahalli-Kumaraswamy Layout",
+  "address": "606 15th Cross, Outer Ring Rd, 1st Phase, J. P. Nagar, Bengaluru, Karnataka 560078, India, JP Nagar, Bangalore",
+  "pincode": "560078",
+  "lat": 12.9065614,
+  "lng": 77.5822423,
+  "citywide": false,
+  "primaryPhone": "+91 97400 66081",
+  "phones": [
+   "+91 97400 66081"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [],
+  "speciesTags": [],
+  "services": [
+   "Surgery",
+   "Emergency care"
+  ],
+  "hours": null,
+  "website": null,
+  "rating": 4.3,
+  "ratingCount": 677,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 7,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/pampapathi-multi-speciality-pet-hospital/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "rs-veterinary-clinic-560070",
+  "name": "RS Veterinary Clinic",
+  "originalName": "RS Veterinary Clinic | Best Pet Clinic in Banashankari",
+  "type": "vet clinic",
+  "area": "Banashankari",
+  "zone": "Jayanagar-Basavanagudi-Wilson Garden",
+  "address": "722/15-1, 23rd Cross Rd, opposite Lakme salon, K.R.Road, Banashankari 2nd Stage, Banashankari, Bengaluru, Karnataka 560070, India",
+  "pincode": "560070",
+  "lat": 12.9237468,
+  "lng": 77.5729467,
+  "citywide": false,
+  "primaryPhone": "+91 72047 61342",
+  "phones": [
+   "+91 72047 61342"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery",
+   "Diagnostics"
+  ],
+  "hours": "Mon–Tue 9:30 AM - 9:00 PM; Wed 9:30 AM - 7:00 PM; Thu–Sat 9:30 AM - 9:00 PM; Sun 9:30 AM - 7:00 PM",
+  "website": null,
+  "rating": 4.7,
+  "ratingCount": 104,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 7,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/rs-veterinary-clinic-best-pet-clinic-in-banashankari/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "himalayan-pet-clinic-hsr-layout-560102",
+  "name": "Himalayan Pet Clinic HSR Layout ✅",
+  "type": "vet clinic",
+  "area": "HSR Layout",
+  "zone": "Koramangala-HSR Layout",
+  "address": "381/1, 17th C main, 15th Cross Rd, 4th Sector, HSR Layout, Bengaluru, Karnataka 560102, India",
+  "pincode": "560102",
+  "lat": 12.9136345,
+  "lng": 77.6433387,
+  "citywide": false,
+  "primaryPhone": "+91 78999 10253",
+  "phones": [
+   "+91 78999 10253"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat",
+   "Other"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat",
+   "other"
+  ],
+  "services": [
+   "General consultation",
+   "Vaccination"
+  ],
+  "hours": "Mon–Fri 8:30 AM - 9:00 PM; Sat–Sun 9:30 AM - 9:00 PM",
+  "website": "https://himalayanpetandvetcare.com/",
+  "rating": 5,
+  "ratingCount": 99,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 7,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/himalayan-pet-clinic-hsr-layout/",
+   "https://himalayanpetandvetcare.com/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "advitha-pet-hospital-560102",
+  "name": "Advitha Pet Hospital",
+  "originalName": "Advitha Pet Hospital – HSR",
+  "type": "vet hospital",
+  "area": "HSR Layout",
+  "zone": "Koramangala-HSR Layout",
+  "address": "1562, Agara Village, 1st Sector, HSR Layout, Bengaluru, Karnataka 560102, India",
+  "pincode": "560102",
+  "lat": 12.9221766,
+  "lng": 77.6453765,
+  "citywide": false,
+  "primaryPhone": "+91 81976 08033",
+  "phones": [
+   "+91 81976 08033"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Diagnostics"
+  ],
+  "hours": "Mon–Sun 10:00 AM - 10:00 PM",
+  "website": "https://advithapethospital.com/hsr-layout/",
+  "rating": 4.9,
+  "ratingCount": 44,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 7,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/advitha-pet-hospital-hsr/",
+   "https://advithapethospital.com/hsr-layout/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "snoopy-s-pet-clinic-store-and-spa-560114",
+  "name": "Snoopy’s Pet clinic, store and spa",
+  "type": "vet clinic",
+  "area": "Begur",
+  "zone": "BTM-Bannerghatta Rd-Bommanahalli-Begur",
+  "address": "Patel Channappa Building, 6, Devarachikkana Halli, cross, Begur, Bengaluru, Karnataka 560114, India",
+  "pincode": "560114",
+  "lat": 12.8808684,
+  "lng": 77.624455,
+  "citywide": false,
+  "primaryPhone": "+91 70909 04400",
+  "phones": [
+   "+91 70909 04400"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat",
+   "Bird"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat",
+   "bird"
+  ],
+  "services": [
+   "Surgery",
+   "General consultation",
+   "Vaccination",
+   "Emergency care",
+   "Dermatology",
+   "Grooming"
+  ],
+  "hours": "Mon–Sun 10:00 AM - 9:30 PM",
+  "website": "http://snoopys.in/",
+  "rating": 4.4,
+  "ratingCount": 1008,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.9,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/snoopy-s-pet-clinic-store-and-spa/",
+   "http://snoopys.in/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "sarvoham-animal-foundation-560083",
+  "name": "Sarvoham Animal Foundation",
+  "type": "NGO",
+  "area": "JP Nagar 8th Phase",
+  "zone": "JP Nagar-Uttarahalli-Kumaraswamy Layout",
+  "address": "No.12, Aishwarya Layout, Jambusawari Dinne Main Rd, Kothnur, Royal County, 8th Phase, J.P. Nagar, Bengaluru 560083",
+  "pincode": "560083",
+  "lat": 12.8618909,
+  "lng": 77.5774764,
+  "citywide": false,
+  "primaryPhone": "1800 102 8032",
+  "phones": [
+   "1800 102 8032",
+   "+91 81235 71619",
+   "+91 96322 01065"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (rescue helpline; hours not found)",
+  "ambulanceMentioned": true,
+  "ambulanceNote": "Building own rescue ambulance (dogwithblog)",
+  "speciesHandled": [
+   "Dogs (street dogs)",
+   "some other street animals"
+  ],
+  "speciesTags": [
+   "dog",
+   "other"
+  ],
+  "services": [
+   "Rescue",
+   "treatment",
+   "rehabilitation",
+   "sanctuary (200+ residents)",
+   "rehoming",
+   "street water bowls"
+  ],
+  "hours": "Mon–Sun 11:00 AM–4:00 PM (Google listing hours via TrustedVets; helpline hours not found)",
+  "website": "https://sarvoham.org/",
+  "rating": 4.4,
+  "ratingCount": 685,
+  "ratingSource": "TrustedVets.in rescue-org page (mirrors Google, Sept 2026)",
+  "suitabilityScore": 6.8,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://sarvoham.org/",
+   "https://sarvoham.org/",
+   "https://trustedvets.in/rescue-orgs/sarvoham-animal-foundation/",
+   "https://dogwithblog.in/bangalore-animal-helpline/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "pawzz-town-clinic-and-pet-store-560098",
+  "name": "Pawzz Town Clinic & Pet Store",
+  "type": "vet clinic",
+  "area": "Rajarajeshwari Nagar",
+  "zone": "Kengeri-RR Nagar-Kanakapura Rd",
+  "address": "44, Double Road, near Arumugam Temple, BEML Layout, 5th Stage, Rajarajeshwari Nagar, Bengaluru, Karnataka 560098, India",
+  "pincode": "560098",
+  "lat": 12.9136648,
+  "lng": 77.5282547,
+  "citywide": false,
+  "primaryPhone": "+91 63620 44588",
+  "phones": [
+   "+91 63620 44588"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Grooming"
+  ],
+  "hours": "Mon–Sun 10:00 AM - 10:00 PM",
+  "website": null,
+  "rating": 4.5,
+  "ratingCount": 340,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.8,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/pawzz-town-clinic-and-pet-store/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "swasthya-pet-clinic-560085",
+  "name": "SWASTHYA PET CLINIC",
+  "type": "vet clinic",
+  "area": "Banashankari",
+  "zone": "Banashankari-Padmanabhanagar-Girinagar",
+  "address": "840, 80 Feet Road, Hosakerehalli Cross Rd, 2nd Phase, Hosakerehalli Layout, Banashankari 3rd Stage, Banashankari, Bengaluru, Karnataka 560085, India",
+  "pincode": "560085",
+  "lat": 12.9335373,
+  "lng": 77.5457966,
+  "citywide": false,
+  "primaryPhone": "+91 72592 99109",
+  "phones": [
+   "+91 72592 99109"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery"
+  ],
+  "hours": "Mon–Sat 9:30 AM - 9:00 PM; Sun 9:30 AM - 1:00 PM",
+  "website": null,
+  "rating": 4.7,
+  "ratingCount": 206,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.8,
+  "topInZone": true,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/swasthya-pet-clinic/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "dr-chandraiah-veterinary-clinic-560062",
+  "name": "Dr Chandraiah Veterinary Clinic",
+  "type": "vet clinic",
+  "area": "JP Nagar",
+  "zone": "JP Nagar-Uttarahalli-Kumaraswamy Layout",
+  "address": "228/31, 1st Main Rd, Srinidhi Layout, JP Nagar 7th Phase, Konanakunte, Bengaluru, Karnataka 560062, India",
+  "pincode": "560062",
+  "lat": 12.88343,
+  "lng": 77.57089,
+  "citywide": false,
+  "primaryPhone": null,
+  "phones": [],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery"
+  ],
+  "hours": "Mon–Sun 10:00 AM - 2:00 PM, 6:30 - 9:30 PM",
+  "website": null,
+  "rating": 4.7,
+  "ratingCount": 72,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.8,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/dr-chandraiah-veterinary-clinic/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "pride-pets-health-and-wellness-center-560098",
+  "name": "Pride Pets Health And Wellness Center",
+  "type": "vet clinic",
+  "area": "Rajarajeshwari Nagar",
+  "zone": "Kengeri-RR Nagar-Kanakapura Rd",
+  "address": "9, SK Complex, Dr.Vishnu Vardhana Road, Channasandra, Rajarajeshwari Nagar, Bengaluru, Karnataka 560098, India",
+  "pincode": "560098",
+  "lat": 12.9028273,
+  "lng": 77.5206415,
+  "citywide": false,
+  "primaryPhone": "+91 97311 44556",
+  "phones": [
+   "+91 97311 44556"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery",
+   "Vaccination",
+   "Emergency care"
+  ],
+  "hours": "Mon–Sat 10:00 AM - 2:00 PM, 6:30 - 8:30 PM; Sun 10:00 AM - 1:00 PM",
+  "website": null,
+  "rating": 5,
+  "ratingCount": 34,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.8,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/pride-pets-health-and-wellness-center/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "cartman-animal-hospital-560095",
+  "name": "Cartman Animal Hospital",
+  "type": "vet hospital",
+  "area": "Koramangala",
+  "zone": "Koramangala-HSR Layout",
+  "address": "CA-18, 17D Main, 6th Block, Koramangala, behind Koramangala Club, 6th Block, Koramangala, Bengaluru, Karnataka 560095, India",
+  "pincode": "560095",
+  "lat": 12.9390087,
+  "lng": 77.6253091,
+  "citywide": false,
+  "primaryPhone": "+91 80415 56868",
+  "phones": [
+   "+91 80415 56868",
+   "+91 91088 05001"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dogs",
+   "cats (strays + pets)"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery",
+   "rescue & rehabilitation of injured strays",
+   "subsidised pet care",
+   "ABC & ARV programs (official site)"
+  ],
+  "hours": "OPD: Mon–Sat 9:30 AM–8:00 PM; Sun 9:30 AM–4:00 PM (official site)",
+  "website": "https://www.cartmanhospital.in/",
+  "rating": 4.3,
+  "ratingCount": 1315,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.7,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/cartman-animal-hospital/",
+   "https://www.cartmanhospital.in/",
+   "https://www.cartmanhospital.in/contact-us"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "zigly-560102",
+  "name": "Zigly",
+  "originalName": "Zigly – Vet Clinic, Pet Grooming & Pet Products | HSR Layout",
+  "type": "vet clinic",
+  "area": "HSR Layout",
+  "zone": "Koramangala-HSR Layout",
+  "address": "Ground Floor, 1068, 24th Main Rd, 1st Sector, HSR Layout, Bengaluru, Karnataka 560102, India",
+  "pincode": "560102",
+  "lat": 12.9180674,
+  "lng": 77.6490923,
+  "citywide": false,
+  "primaryPhone": "08071 912 470",
+  "phones": [
+   "08071 912 470"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Grooming"
+  ],
+  "hours": "Mon–Sun 9:00 AM - 9:30 PM",
+  "website": "https://stores.zigly.com/zigly/stores-in-bengaluru/stores-in-sector-/zigly-vet-clinic-pet-grooming-pet-products-in-sector-1-bengaluru--8b39e09f-d7a0-400e-a772-e67e27cf0bcf/home",
+  "rating": 4.7,
+  "ratingCount": 321,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.7,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/zigly-vet-clinic-pet-grooming-and-pet-products-hsr-layout/",
+   "https://stores.zigly.com/zigly/stores-in-bengaluru/stores-in-sector-/zigly-vet-clinic-pet-grooming-pet-products-in-sector-1-bengaluru--8b39e09f-d7a0-400e-a772-e67e27cf0bcf/home"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": true
+ },
+ {
+  "id": "petlifeline-hospital-and-grooming-center-560098",
+  "name": "PetLifeline Hospital and Grooming center",
+  "type": "vet hospital",
+  "area": "Rajarajeshwari Nagar",
+  "zone": "Kengeri-RR Nagar-Kanakapura Rd",
+  "address": "14/1 UTT Keng, 2nd Main Rd, 5th Stage, Rajarajeshwari Nagar, Bengaluru, Karnataka 560098, India",
+  "pincode": "560098",
+  "lat": 12.9036797,
+  "lng": 77.5146881,
+  "citywide": false,
+  "primaryPhone": "+91 74062 08083",
+  "phones": [
+   "+91 74062 08083"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery",
+   "Emergency care",
+   "Grooming"
+  ],
+  "hours": "Mon–Sat 8:30 AM - 9:30 PM; Sun 8:30 AM - 9:00 PM",
+  "website": null,
+  "rating": 4.6,
+  "ratingCount": 291,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.7,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/petlifeline-hospital-and-grooming-center/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "mr-pawfect-pet-store-spa-and-pet-clinic-girinagar-560050",
+  "name": "Mr. Pawfect - Pet Store, Spa & Pet Clinic (Girinagar)",
+  "type": "vet clinic",
+  "area": "Girinagar / Banashankari",
+  "zone": "Banashankari-Padmanabhanagar-Girinagar",
+  "address": "3985, 80 Feet Rd, near Seetha Circle, 1st Phase Girinagar, VHBSC Layout, Banashankari",
+  "pincode": "560050",
+  "lat": 12.93612,
+  "lng": 77.54798,
+  "citywide": false,
+  "primaryPhone": "+91 80500 55431",
+  "phones": [
+   "+91 80500 55431"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [],
+  "speciesTags": [],
+  "services": [
+   "Pet store",
+   "grooming",
+   "veterinarian (Google categories)"
+  ],
+  "hours": "Mon–Sun 9:45 AM–9:30 PM",
+  "website": null,
+  "rating": 4.8,
+  "ratingCount": 465,
+  "ratingSource": "exa.ai Places page (Google Places data), opened via WebFetch",
+  "suitabilityScore": 6.6,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://exa.ai/library/places?ids=bnxc4qxj8ky%2Cq3nyh508rkf"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "lil-paws-multi-specialty-veterinary-hospital-560099",
+  "name": "Lil Paws Multi-Specialty Veterinary Hospital",
+  "type": "vet hospital",
+  "area": "Electronic City",
+  "zone": "Electronic City-Hosur Road",
+  "address": "30/65, Thirupalya Main Rd, near GM INFINITE, Neotown, phase 1, Electronic City, Hebbagodi, Karnataka 560099, India",
+  "pincode": "560099",
+  "lat": 12.8185635,
+  "lng": 77.6636904,
+  "citywide": false,
+  "primaryPhone": "+91 89491 01639",
+  "phones": [
+   "+91 89491 01639"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Emergency care",
+   "Dermatology"
+  ],
+  "hours": "Mon–Sun 9:30 AM - 8:30 PM",
+  "website": "https://lilpaws.in/",
+  "rating": 4.9,
+  "ratingCount": 305,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.5,
+  "topInZone": true,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/lil-paws-multi-specialty-veterinary-hospital/",
+   "https://lilpaws.in/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "vision-vet-life-clinic-560102",
+  "name": "Vision Vet Life Clinic",
+  "type": "vet clinic",
+  "area": "HSR Layout",
+  "zone": "Koramangala-HSR Layout",
+  "address": "Basement Level, 2796, 27th Main Rd, below TBC Lounge, Agara Village, 1st Sector, HSR Layout, Bengaluru, Karnataka 560102, India",
+  "pincode": "560102",
+  "lat": 12.9228476,
+  "lng": 77.6514342,
+  "citywide": false,
+  "primaryPhone": "+91 90083 53340",
+  "phones": [
+   "+91 90083 53340"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery"
+  ],
+  "hours": "Mon–Sun 8:00 AM - 8:00 PM",
+  "website": "http://www.visionvetlife.com/",
+  "rating": 5,
+  "ratingCount": 146,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.5,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/vision-vet-life-clinic/",
+   "http://www.visionvetlife.com/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "petkrew-pet-clinic-grooming-and-store-uttarahalli-560061",
+  "name": "Petkrew - Pet Clinic, Grooming & Store (Uttarahalli)",
+  "type": "vet clinic",
+  "area": "Uttarahalli (Friends Colony)",
+  "zone": "Banashankari-Padmanabhanagar-Girinagar",
+  "address": "No.2, Sunitha Arcade, Uttarahalli Main Rd, below Ibaco Ice Cream, Friends Colony, Uttarahalli Hobli",
+  "pincode": "560061",
+  "lat": 12.90659,
+  "lng": 77.54508,
+  "citywide": false,
+  "primaryPhone": "+91 79756 65089",
+  "phones": [
+   "+91 79756 65089"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [],
+  "speciesTags": [],
+  "services": [
+   "Veterinarian",
+   "grooming",
+   "pharmacy (Google categories)"
+  ],
+  "hours": "Mon–Sun 10:30 AM–9:30 PM",
+  "website": "http://www.petkrew.com/",
+  "rating": 4.9,
+  "ratingCount": 109,
+  "ratingSource": "exa.ai Places page (Google Places data), opened via WebFetch",
+  "suitabilityScore": 6.5,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "http://www.petkrew.com/",
+   "https://exa.ai/library/places?ids=q5gfntd45sl%2Ccynnyxz0qpp"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "4-paws-pet-clinic-560068",
+  "name": "4 paws pet clinic",
+  "type": "vet clinic",
+  "area": "Muneshwara Nagar",
+  "zone": "Koramangala-HSR Layout",
+  "address": "Kudlu Main Rd, near bbmp office, Vinayaka Nagar, Hosapalaya, Muneshwara Nagar, Bengaluru, Karnataka 560068, India",
+  "pincode": "560068",
+  "lat": 12.8918455,
+  "lng": 77.6494358,
+  "citywide": false,
+  "primaryPhone": "+91 94814 57685",
+  "phones": [
+   "+91 94814 57685"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [],
+  "hours": "Mon–Sun 10:00 AM - 9:30 PM",
+  "website": "https://four-paws-petvet-clinic.grexa.site/",
+  "rating": 4.8,
+  "ratingCount": 92,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.5,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/4-paws-pet-clinic/",
+   "https://four-paws-petvet-clinic.grexa.site/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "oasis-pet-hospital-and-diagnostic-centre-560102",
+  "name": "OASIS PET HOSPITAL AND DIAGNOSTIC CENTRE",
+  "type": "vet hospital",
+  "area": "HSR Layout",
+  "zone": "Koramangala-HSR Layout",
+  "address": "1st Floor, 37, Haralur Main Rd, near Indian Oil Petrol Bunk, HSR Extension, Reliable Residency Layout Phase 3, Reliable Tranquil Layout, HSR Layout, Bengaluru, Karnataka 560102, India",
+  "pincode": "560102",
+  "lat": 12.898954,
+  "lng": 77.6584577,
+  "citywide": false,
+  "primaryPhone": "+91 81052 69415",
+  "phones": [
+   "+91 81052 69415"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Vaccination",
+   "Diagnostics"
+  ],
+  "hours": "Mon–Sun 9:00 AM - 10:00 PM",
+  "website": "http://oasispetcare.in/",
+  "rating": 4.9,
+  "ratingCount": 29,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.5,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/oasis-pet-hospital-and-diagnostic-centre/",
+   "http://oasispetcare.in/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "pet-essentials-560076",
+  "name": "Pet Essentials",
+  "originalName": "Pet Essentials – The Pet Store, Pet Clinic and Pet Spa BTM",
+  "type": "vet clinic",
+  "area": "BTM Layout",
+  "zone": "BTM-Bannerghatta Rd-Bommanahalli-Begur",
+  "address": "Ground Floor, R.K COMPLEX, 6TH CROSS, 4th Main Rd, NS Palya, BTM Layout 2nd Stage, Bilekahalli, Bengaluru, Karnataka 560076, India",
+  "pincode": "560076",
+  "lat": 12.9056563,
+  "lng": 77.6050986,
+  "citywide": false,
+  "primaryPhone": "+91 96829 46829",
+  "phones": [
+   "+91 96829 46829"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "General consultation",
+   "Grooming"
+  ],
+  "hours": "Mon–Sun 9:30 AM - 9:30 PM",
+  "website": "https://www.petessentials.care/",
+  "rating": 5,
+  "ratingCount": 24,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.5,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/pet-essentials-the-pet-store-pet-clinic-and-pet-spa-btm/",
+   "https://www.petessentials.care/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "haarshithaa-pets-clinic-560085",
+  "name": "Haarshithaa pets clinic",
+  "type": "vet clinic",
+  "area": "Banashankari",
+  "zone": "Banashankari-Padmanabhanagar-Girinagar",
+  "address": "32, 2nd floor,3rd cross, 3rd Main Rd, Papaiah Garden, Banagirinagara, Banashankari 3rd Stage, Banashankari, Bengaluru, Karnataka 560085, India",
+  "pincode": "560085",
+  "lat": 12.9264421,
+  "lng": 77.5593408,
+  "citywide": false,
+  "primaryPhone": "+91 83106 96107",
+  "phones": [
+   "+91 83106 96107"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Vaccination"
+  ],
+  "hours": "Mon–Sat 6:00 - 10:00 PM; Sun 6:00 - 9:00 PM",
+  "website": null,
+  "rating": 5,
+  "ratingCount": 21,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.5,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/haarshithaa-pets-clinic/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "healing-tails-pet-hospital-uttarahalli",
+  "name": "Healing Tails Pet Hospital - Uttarahalli",
+  "type": "vet hospital",
+  "area": "Uttarahalli (Happy Valley Layout)",
+  "zone": "Banashankari-Padmanabhanagar-Girinagar",
+  "address": "391, AUM, Happy Valley Layout, Uttarahalli Hobli, Bengaluru, Karnataka",
+  "pincode": null,
+  "lat": 12.9066,
+  "lng": 77.5451,
+  "citywide": false,
+  "primaryPhone": "+91 99864 99494",
+  "phones": [
+   "+91 99864 99494",
+   "+91 97987 18371"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": true,
+  "emergency": true,
+  "emergencyNote": "yes (claimed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dogs",
+   "cats (other not found)"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat",
+   "other"
+  ],
+  "services": [
+   "Surgery",
+   "diagnostics",
+   "critical care",
+   "dental",
+   "24/7 emergency (per search snippet of own site)"
+  ],
+  "hours": "24/7 emergency claimed on own site (search snippet; homepage not opened)",
+  "website": "https://healingtails.co.in/",
+  "rating": 4.6,
+  "ratingCount": 16,
+  "ratingSource": "magicpin snippet via search - low review count",
+  "suitabilityScore": 6.5,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://healingtails.co.in/",
+   "https://healingtails.co.in/contact",
+   "https://magicpin.in/Bangalore/Kodipur/Pet-Care/Healing-Tails-Pet-Hospital-Uttarahalli/store/1c463c8"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "bph-vet-care-clinic-560068",
+  "name": "BPH VET CARE CLINIC",
+  "type": "vet clinic",
+  "area": "Bommanahalli",
+  "zone": "Koramangala-HSR Layout",
+  "address": "Old Post Office Building, 492/361, Mangammanapalya Rd, Rajiv Gandhi Nagar, 7th Sector, Bommanahalli, Bengaluru, Karnataka 560068, India",
+  "pincode": "560068",
+  "lat": 12.906713,
+  "lng": 77.6313076,
+  "citywide": false,
+  "primaryPhone": "+91 72595 93297",
+  "phones": [
+   "+91 72595 93297"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [],
+  "hours": "Mon 11:00 AM - 10:30 PM; Tue 11:00 AM - 10:30 AM; Wed–Sat 11:00 AM - 10:30 PM; Sun 11:00 AM - 10:30 AM",
+  "website": null,
+  "rating": 4,
+  "ratingCount": 4,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.5,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/bph-vet-care-clinic/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "rajeshwari-pet-care-centre-560098",
+  "name": "Rajeshwari Pet Care Centre",
+  "type": "vet clinic",
+  "area": "Rajarajeshwari Nagar",
+  "zone": "Kengeri-RR Nagar-Kanakapura Rd",
+  "address": "193, E Cross Rd, 2nd Stage, Ideal Homes Twp, Rajarajeshwari Nagar, Bengaluru, Karnataka 560098, India",
+  "pincode": "560098",
+  "lat": 12.9256961,
+  "lng": 77.5222695,
+  "citywide": false,
+  "primaryPhone": "+91 63629 79799",
+  "phones": [
+   "+91 63629 79799"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Vaccination",
+   "Grooming"
+  ],
+  "hours": "Mon–Sat 9:30 AM - 9:00 PM; Sun 9:30 AM - 2:00 PM",
+  "website": null,
+  "rating": 4.9,
+  "ratingCount": 61,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.4,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/rajeshwari-pet-care-centre/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "the-eye-vet-560098",
+  "name": "The Eye Vet",
+  "type": "vet clinic",
+  "area": "Rajarajeshwari Nagar",
+  "zone": "Kengeri-RR Nagar-Kanakapura Rd",
+  "address": "Eyevet Clinics Pvt. Ltd No 335, Phase 1, Sector B, above Paakshala Veg Restaurant, Remco Bhel Layout, Ideal Homes Twp, Rajarajeshwari Nagar, Bengaluru, Karnataka 560098, India",
+  "pincode": "560098",
+  "lat": 12.9300538,
+  "lng": 77.5149596,
+  "citywide": false,
+  "primaryPhone": "+91 89563 14457",
+  "phones": [
+   "+91 89563 14457"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery",
+   "General consultation",
+   "Emergency care",
+   "Diagnostics"
+  ],
+  "hours": "Mon–Sat 9:00 AM - 7:00 PM; Sun Closed",
+  "website": "https://theeye.vet/",
+  "rating": 4.8,
+  "ratingCount": 33,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.4,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/the-eye-vet-rajarajeshwari-nagar/",
+   "https://theeye.vet/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "dr-revathi-s-pet-clinic-560076",
+  "name": "Dr Revathi’s Pet Clinic",
+  "type": "vet clinic",
+  "area": "BTM Layout",
+  "zone": "BTM-Bannerghatta Rd-Bommanahalli-Begur",
+  "address": "Shantiniketan, 668 Shantiniketan main road, BTM Layout 2nd Stage, 6th stage, Bengaluru, Karnataka 560076, India",
+  "pincode": "560076",
+  "lat": 12.8823991,
+  "lng": 77.6022722,
+  "citywide": false,
+  "primaryPhone": "+91 98807 10569",
+  "phones": [
+   "+91 98807 10569"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Diagnostics"
+  ],
+  "hours": "Mon–Fri 10:00 AM - 1:30 PM, 5:30 - 8:30 PM; Sat 10:00 AM - 1:00 PM, 5:30 - 8:30 PM; Sun Closed",
+  "website": null,
+  "rating": 4.5,
+  "ratingCount": 730,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.3,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/dr-revathi-s-pet-clinic/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "sanjeevini-veterinary-clinic-and-surgery-centre-560070",
+  "name": "Sanjeevini Veterinary Clinic & Surgery Centre",
+  "type": "vet clinic",
+  "area": "Padmanabhanagar",
+  "zone": "Banashankari-Padmanabhanagar-Girinagar",
+  "address": "8/5, Thimmaiah Rd, near Dr Agarwal's Eye Hospitals, opposite Iyengar's cake world and sweets, RK Layout 2nd Stage, Banashankari 2nd Stage, Padmanabhanagar, Bengaluru, Karnataka 560070, India",
+  "pincode": "560070",
+  "lat": 12.9170832,
+  "lng": 77.5590484,
+  "citywide": false,
+  "primaryPhone": "+91 94827 48348",
+  "phones": [
+   "+91 94827 48348"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery",
+   "General consultation"
+  ],
+  "hours": "Mon–Sat 10:00 AM - 1:00 PM, 5:30 - 8:30 PM; Sun 10:00 AM - 1:00 PM",
+  "website": null,
+  "rating": 4.5,
+  "ratingCount": 618,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.3,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/sanjeevini-veterinary-clinic-and-surgery-centre/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "btm-pets-clinic-560076",
+  "name": "BTM PETS CLINIC",
+  "type": "vet clinic",
+  "area": "BTM Layout",
+  "zone": "Jayanagar-Basavanagudi-Wilson Garden",
+  "address": "No 21,1st Floor,1st Main, Bannerghatta Rd, opp. Metro Convention center, near Jayadeva Hospital, SFHS Layout, BHBCS Layout, BTM Layout 2nd Stage, BTM Layout, Bengaluru, Karnataka 560076, India",
+  "pincode": "560076",
+  "lat": 12.9159163,
+  "lng": 77.6002557,
+  "citywide": false,
+  "primaryPhone": "+91 63636 56534",
+  "phones": [
+   "+91 63636 56534"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery",
+   "Vaccination",
+   "Dermatology"
+  ],
+  "hours": "Mon–Sun 9:00 AM - 9:00 PM",
+  "website": "https://papaslifeline.com/",
+  "rating": 4.2,
+  "ratingCount": 419,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.3,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/btm-pets-clinic/",
+   "https://papaslifeline.com/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "my-pet-s-choice-electronic-city-560099",
+  "name": "My Pet’s Choice Electronic city",
+  "type": "vet clinic",
+  "area": "Electronic City",
+  "zone": "Electronic City-Hosur Road",
+  "address": "30/65, Thirupalya main road, Near GM infinite, Neotown, phase 1, Electronic City, Hebbagodi, Karnataka 560099, India",
+  "pincode": "560099",
+  "lat": 12.8197426,
+  "lng": 77.662956,
+  "citywide": false,
+  "primaryPhone": "+91 96323 77236",
+  "phones": [
+   "+91 96323 77236"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "General consultation",
+   "Emergency care",
+   "Diagnostics"
+  ],
+  "hours": "Mon–Sat 10:00 AM - 8:00 PM; Sun 10:00 AM - 1:00 PM",
+  "website": "https://pawzeeble.com/businesses/my-pet-s-choice-clinic",
+  "rating": 4.8,
+  "ratingCount": 317,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.3,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/my-pet-s-choice-electronic-city/",
+   "https://pawzeeble.com/businesses/my-pet-s-choice-clinic"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "khushi-pet-clinic-and-grooming-centre-560098",
+  "name": "Khushi pet clinic and grooming centre",
+  "type": "vet clinic",
+  "area": "Rajarajeshwari Nagar",
+  "zone": "Kengeri-RR Nagar-Kanakapura Rd",
+  "address": "IV Stage 3 Block, 4th Stage, Rajarajeshwari Nagar, Bengaluru, Karnataka 560098, India",
+  "pincode": "560098",
+  "lat": 12.9133207,
+  "lng": 77.5240048,
+  "citywide": false,
+  "primaryPhone": "+91 95359 61590",
+  "phones": [
+   "+91 95359 61590"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Emergency care",
+   "Diagnostics",
+   "Grooming"
+  ],
+  "hours": "Mon–Sun 9:00 AM - 9:00 PM",
+  "website": "http://khushipetcare.com/",
+  "rating": 4.3,
+  "ratingCount": 273,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.3,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/khushi-pet-clinic-and-grooming-centre/",
+   "http://khushipetcare.com/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "savi-pet-hospital-and-pet-store-560100",
+  "name": "Savi pet hospital and pet store",
+  "type": "vet hospital",
+  "area": "Parappana Agrahara",
+  "zone": "Electronic City-Hosur Road",
+  "address": "First floor, Shop No 18, Sy No. 65, C.M. Complex, Layout, 3, Parappana Agrahara Main Rd, Sai Sree Layout, Parappana Agrahara, Bengaluru, Karnataka 560100, India",
+  "pincode": "560100",
+  "lat": 12.8784185,
+  "lng": 77.6550009,
+  "citywide": false,
+  "primaryPhone": "+91 84312 75925",
+  "phones": [
+   "+91 84312 75925"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery",
+   "Grooming"
+  ],
+  "hours": "Mon–Sun 9:30 AM - 9:30 PM",
+  "website": "https://savipethospital.wordpress.com/",
+  "rating": 4.7,
+  "ratingCount": 185,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.3,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/savi-pet-hospital-and-pet-store/",
+   "https://savipethospital.wordpress.com/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "pet-life-line-vet-veterinary-and-pet-store-560098",
+  "name": "Pet Life Line Vet Veterinary and Pet Store",
+  "type": "vet clinic",
+  "area": "Rajarajeshwari Nagar",
+  "zone": "Kengeri-RR Nagar-Kanakapura Rd",
+  "address": "4th, main, 3rd Cross Rd, BEML Layout, 10th Stage5th Stage, Rajarajeshwari Nagar, Bengaluru, Karnataka 560098, India",
+  "pincode": "560098",
+  "lat": 12.9038056,
+  "lng": 77.5145708,
+  "citywide": false,
+  "primaryPhone": null,
+  "phones": [],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Vaccination"
+  ],
+  "hours": "Mon–Sat 8:30 AM - 9:30 PM; Sun 8:30 AM - 9:00 PM",
+  "website": null,
+  "rating": 4.6,
+  "ratingCount": 291,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.2,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/pet-life-line-vet-veterinary-and-pet-store/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "sudha-pet-life-care-560050",
+  "name": "Sudha Pet life Care",
+  "type": "vet clinic",
+  "area": "Banashankari",
+  "zone": "Banashankari-Padmanabhanagar-Girinagar",
+  "address": "#345, 6th main corner building , Nagendra block,,Complex, 50 Feet Main Rd, below Shree Mahalakshmi Sweets, Hanumantha Nagar, Nagendra Block, Banashankari 1st Stage, Banashankari, Bengaluru, Karnataka 560050, India",
+  "pincode": "560050",
+  "lat": 12.9419661,
+  "lng": 77.5517008,
+  "citywide": false,
+  "primaryPhone": "+91 95351 74024",
+  "phones": [
+   "+91 95351 74024"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "General consultation"
+  ],
+  "hours": "Mon–Sat 9:00 AM - 9:00 PM; Sun 9:00 AM - 1:00 PM",
+  "website": null,
+  "rating": 4.4,
+  "ratingCount": 189,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.2,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/sudha-pet-life-care/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "v-care-pet-polyclinic-560034",
+  "name": "V-Care Pet PolyClinic",
+  "type": "vet clinic",
+  "area": "Koramangala",
+  "zone": "Koramangala-HSR Layout",
+  "address": "1st Main Cross, Jakkasandra, 1st Block, Koramangala, Bengaluru, Karnataka 560034, India",
+  "pincode": "560034",
+  "lat": 12.9265379,
+  "lng": 77.6374982,
+  "citywide": false,
+  "primaryPhone": "080 2552 5834",
+  "phones": [
+   "080 2552 5834"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery",
+   "General consultation",
+   "Diagnostics"
+  ],
+  "hours": "Mon–Sat 10:00 AM - 9:00 PM; Sun 10:00 AM - 2:00 PM",
+  "website": "http://www.vcarepetpolyclinic.com/",
+  "rating": 4.3,
+  "ratingCount": 1084,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.1,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/v-care-pet-polyclinic-koramangala-bangalore/",
+   "http://www.vcarepetpolyclinic.com/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "jeeva-pet-hospital-560062",
+  "name": "Jeeva Pet Hospital",
+  "type": "vet hospital",
+  "area": "Raghuvanahalli",
+  "zone": "Kengeri-RR Nagar-Kanakapura Rd",
+  "address": "10, 80 Feet Double Road, Kanakapura Main Rd, next to Royal Oak & KFC, Raghuvanahalli, Narayan Nagar, Bengaluru, Karnataka 560062, India",
+  "pincode": "560062",
+  "lat": 12.882429,
+  "lng": 77.5496246,
+  "citywide": false,
+  "primaryPhone": "080 3580 1887",
+  "phones": [
+   "080 3580 1887"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "General consultation",
+   "Grooming"
+  ],
+  "hours": "Mon–Sun 9:00 AM - 9:00 PM",
+  "website": "http://jeevapethospital.in/",
+  "rating": 4.3,
+  "ratingCount": 820,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.1,
+  "topInZone": true,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/jeeva-pet-hospital/",
+   "http://jeevapethospital.in/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": true
+ },
+ {
+  "id": "prajna-veterinary-clinic-560085",
+  "name": "Prajna Veterinary Clinic",
+  "type": "vet clinic",
+  "area": "Banashankari",
+  "zone": "Banashankari-Padmanabhanagar-Girinagar",
+  "address": "Shop No.506, water tank park, 4th Cross, 5th Main Rd, near kathriguppr, 2nd Block, Banashankari 3rd Stage, Banashankari, Bengaluru, Karnataka 560085, India",
+  "pincode": "560085",
+  "lat": 12.9292121,
+  "lng": 77.5486219,
+  "citywide": false,
+  "primaryPhone": "+91 94485 44822",
+  "phones": [
+   "+91 94485 44822"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Vaccination"
+  ],
+  "hours": "Mon–Fri 10:00 AM - 1:00 PM, 5:30 - 8:30 PM; Sat 9:30 AM - 1:00 PM, 5:30 - 8:30 PM; Sun 9:30 AM - 12:30 PM",
+  "website": null,
+  "rating": 4.5,
+  "ratingCount": 804,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.1,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/prajna-veterinary-clinic/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "prakruthi-vet-hospital-560085",
+  "name": "Prakruthi Vet Hospital",
+  "type": "vet hospital",
+  "area": "Banashankari",
+  "zone": "Banashankari-Padmanabhanagar-Girinagar",
+  "address": "241/B, 7th Cross Rd, opp. Kamakya Theatre, 6th block, 6th Block, Banashankari 3rd Stage, Banashankari, Bengaluru, Karnataka 560085, India",
+  "pincode": "560085",
+  "lat": 12.9242477,
+  "lng": 77.553701,
+  "citywide": false,
+  "primaryPhone": "+91 98440 57919",
+  "phones": [
+   "+91 98440 57919"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery"
+  ],
+  "hours": "Mon–Fri 10:00 AM - 2:00 PM, 5:00 - 8:00 PM; Sat 10:00 AM - 2:00 PM, 6:30 - 9:00 PM; Sun Closed",
+  "website": null,
+  "rating": 4.2,
+  "ratingCount": 674,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.1,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/prakruthi-vet-hospital/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "friendly-tails-pet-hospital-ftph-560109",
+  "name": "Friendly Tails Pet Hospital (FTPH)",
+  "type": "vet hospital",
+  "area": "Subramanyapura / Uttarahalli",
+  "zone": "Kengeri-RR Nagar-Kanakapura Rd",
+  "address": "Subramanyapura, Bengaluru 560109",
+  "pincode": "560109",
+  "lat": 12.88168,
+  "lng": 77.54355,
+  "citywide": false,
+  "primaryPhone": "+91 96114 60533",
+  "phones": [
+   "+91 96114 60533"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [],
+  "speciesTags": [],
+  "services": [
+   "Hospital (Google category)"
+  ],
+  "hours": "Mon–Sat 9:30 AM–9:30 PM; Sun 10 AM–5 PM",
+  "website": null,
+  "rating": 4.7,
+  "ratingCount": 125,
+  "ratingSource": "exa.ai Places page (Google Places data), opened via WebFetch",
+  "suitabilityScore": 6.1,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://exa.ai/library/places?ids=q5gfntd45sl%2Ccynnyxz0qpp"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "noble-pet-care-chamrajpet-560018",
+  "name": "Noble Pet Care (Chamrajpet)",
+  "type": "vet clinic",
+  "area": "Chamrajpet / Rajagopalnagar",
+  "zone": "Jayanagar-Basavanagudi-Wilson Garden",
+  "address": "27, 4th Main Road, 2nd Cross Rd, Rajagopalnagar, Chamrajpet",
+  "pincode": "560018",
+  "lat": 12.95791,
+  "lng": 77.56813,
+  "citywide": false,
+  "primaryPhone": "+91 79758 26569",
+  "phones": [
+   "+91 79758 26569"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [],
+  "speciesTags": [],
+  "services": [
+   "Veterinarian (Google category)"
+  ],
+  "hours": null,
+  "website": null,
+  "rating": 4.8,
+  "ratingCount": 77,
+  "ratingSource": "exa.ai Places page (Google Places data), opened via WebFetch",
+  "suitabilityScore": 6.1,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://exa.ai/library/places?ids=4k4h2khkqx3%2Cnm0q035cphj"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "saachy-vet-zone-560004",
+  "name": "Saachy Vet Zone",
+  "type": "vet clinic",
+  "area": "Basavanagudi",
+  "zone": "Jayanagar-Basavanagudi-Wilson Garden",
+  "address": "14 S, Kariappa Rd, near MN Krishna Rao Road, Park Road, Basavanagudi, Bengaluru, Karnataka 560004, India",
+  "pincode": "560004",
+  "lat": 12.9379674,
+  "lng": 77.5755537,
+  "citywide": false,
+  "primaryPhone": "+91 99723 15314",
+  "phones": [
+   "+91 99723 15314"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Dental care",
+   "Grooming"
+  ],
+  "hours": "Mon–Sun 8:30 AM - 9:00 PM",
+  "website": null,
+  "rating": 4.1,
+  "ratingCount": 17,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6.1,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/saachy-vet-zone/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "vetic-pet-clinic-banashankari-560085",
+  "name": "Vetic Pet Clinic Banashankari",
+  "type": "vet clinic",
+  "area": "Banashankari",
+  "zone": "Banashankari-Padmanabhanagar-Girinagar",
+  "address": "No 189, 100 Feet Ring Road, near Banashankari 3rd Stage, 1st Block, Banashankari 3rd Stage, Banashankari, Bengaluru, Karnataka 560085, India",
+  "pincode": "560085",
+  "lat": 12.9296615,
+  "lng": 77.5447223,
+  "citywide": false,
+  "primaryPhone": "+91 70427 50333",
+  "phones": [
+   "+91 70427 50333"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Grooming"
+  ],
+  "hours": "Mon–Sun 10:00 AM - 8:00 PM",
+  "website": "https://vetic.in/clinics/bengaluru/banashankari-bengaluru?utm_source=organic",
+  "rating": 4.5,
+  "ratingCount": 561,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/vetic-pet-clinic-banashankari/",
+   "https://vetic.in/clinics/bengaluru/banashankari-bengaluru?utm_source=organic"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "lakeside-veterinary-hospital-yaku-cat-clinic-560004",
+  "name": "Lakeside Veterinary Hospital / Yaku Cat Clinic",
+  "type": "vet hospital",
+  "area": "Basavanagudi",
+  "zone": "Jayanagar-Basavanagudi-Wilson Garden",
+  "address": "No. 14, Legacy, s, Kariappa Rd, near South Thindis, Basavanagudi, Bengaluru, Karnataka 560004, India",
+  "pincode": "560004",
+  "lat": 12.9379674,
+  "lng": 77.5755537,
+  "citywide": false,
+  "primaryPhone": "+91 98450 25719",
+  "phones": [
+   "+91 98450 25719"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "General consultation",
+   "Grooming"
+  ],
+  "hours": "Mon–Sat 10:00 AM - 1:00 PM, 5:30 - 8:00 PM; Sun 9:00 AM - 12:00 PM",
+  "website": null,
+  "rating": 4.4,
+  "ratingCount": 167,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/lakeside-veterinary-hospital-yaku-cat-clinic/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "dhrita-pet-clinic-560056",
+  "name": "Dhrita pet clinic",
+  "type": "vet clinic",
+  "area": "Nagadevana Halli",
+  "zone": "Kengeri-RR Nagar-Kanakapura Rd",
+  "address": "1st main road, Jnanabharati, Amma Asharama Main Rd, 2nd Block, Gnanabharathi Layout 2nd Block, Nagadevana Halli, Bengaluru, Karnataka 560056, India",
+  "pincode": "560056",
+  "lat": 12.9447194,
+  "lng": 77.4927353,
+  "citywide": false,
+  "primaryPhone": "+91 63646 65668",
+  "phones": [
+   "+91 63646 65668"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [],
+  "hours": "Mon–Sat 10:00 AM - 2:00 PM, 5:00 - 9:00 PM; Sun 10:00 AM - 2:00 PM",
+  "website": null,
+  "rating": 4.9,
+  "ratingCount": 133,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/dhrita-pet-clinic/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "rakshith-vet-pet-clinic-560078",
+  "name": "Rakshith Vet Pet Clinic",
+  "type": "vet clinic",
+  "area": "JP Nagar",
+  "zone": "JP Nagar-Uttarahalli-Kumaraswamy Layout",
+  "address": "3rd cross, east, Silver Oak St, near Brigade Palmsprings, Puttenahalli, JP Nagar 7th Phase, J. P. Nagar, Bengaluru, Karnataka 560078, India",
+  "pincode": "560078",
+  "lat": 12.894507,
+  "lng": 77.5880794,
+  "citywide": false,
+  "primaryPhone": "+91 98441 02986",
+  "phones": [
+   "+91 98441 02986"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "General consultation"
+  ],
+  "hours": "Mon–Sat 9:00 AM - 9:00 PM; Sun 9:00 AM - 1:00 PM",
+  "website": null,
+  "rating": 4,
+  "ratingCount": 112,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/rakshith-vet-pet-clinic/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "pet-friend-clinic-560100",
+  "name": "Pet Friend Clinic",
+  "type": "vet clinic",
+  "area": "Electronic City",
+  "zone": "Electronic City-Hosur Road",
+  "address": "RMPM+3VV Ananth Nagar, Phase 1, Kammasandra, Ananth Nagar, Phase 1, Phase II, Electronic City, Bengaluru, Hebbagodi, Karnataka 560100, India",
+  "pincode": "560100",
+  "lat": 12.8351875,
+  "lng": 77.6846875,
+  "citywide": false,
+  "primaryPhone": "+91 72048 58855",
+  "phones": [
+   "+91 72048 58855"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "General consultation",
+   "Vaccination",
+   "Emergency care"
+  ],
+  "hours": "Mon–Fri 6:45 - 9:30 PM; Sat 9:30 AM - 1:00 PM, 4:00 - 8:30 PM; Sun 9:30 AM - 1:00 PM",
+  "website": null,
+  "rating": 5,
+  "ratingCount": 49,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/pet-friend-clinic/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "dihanks-pets-clinic-and-wellness-center-560034",
+  "name": "Dihanks Pets Clinic & Wellness Center",
+  "type": "vet clinic",
+  "area": "Koramangala",
+  "zone": "Koramangala-HSR Layout",
+  "address": "243 ,6th main, 3rd Ave, Teacher's Colony, Jakkasandra, 1st Block Koramangala, Koramangala, Bengaluru, Karnataka 560034, India",
+  "pincode": "560034",
+  "lat": 12.9173091,
+  "lng": 77.6339351,
+  "citywide": false,
+  "primaryPhone": "+91 93648 76930",
+  "phones": [
+   "+91 93648 76930"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Grooming"
+  ],
+  "hours": "Mon–Sat 10:30 AM - 8:00 PM; Sun 10:00 AM - 4:00 PM",
+  "website": "https://dihanks-pet-clinic-wellness-center.myshopify.com/?utm_source=chatgpt.com",
+  "rating": 5,
+  "ratingCount": 25,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 6,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/dihanks-pets-clinic-and-wellness-center/",
+   "https://dihanks-pet-clinic-wellness-center.myshopify.com/?utm_source=chatgpt.com"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "my-pet-s-choice-clinic-560102",
+  "name": "My Pet’s Choice Clinic",
+  "type": "vet clinic",
+  "area": "HSR Layout",
+  "zone": "Koramangala-HSR Layout",
+  "address": "195/A, 22nd Cross Rd, 3rd Sector, Sector 3, HSR Layout, Bengaluru, Karnataka 560102, India",
+  "pincode": "560102",
+  "lat": 12.909126,
+  "lng": 77.6417016,
+  "citywide": false,
+  "primaryPhone": "+91 81237 33554",
+  "phones": [
+   "+91 81237 33554"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery",
+   "Dermatology"
+  ],
+  "hours": "Mon–Sat 10:00 AM - 8:00 PM; Sun 10:00 AM - 6:00 PM",
+  "website": null,
+  "rating": 4.5,
+  "ratingCount": 482,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 5.9,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/my-pet-s-choice-clinic/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "pawz-n-wiggles-pet-clinic-and-pet-shop-560056",
+  "name": "Pawz N Wiggles Pet Clinic and Pet Shop",
+  "type": "vet clinic",
+  "area": "Jnana Ganga Nagar",
+  "zone": "Kengeri-RR Nagar-Kanakapura Rd",
+  "address": "844, 3rd Main, Jnana Bharathi, circle, behind Shiva Kumara swamiji choultry, opp. Mariyppana Palya, 2nd Block, Jnana Ganga Nagar, Bengaluru, Karnataka 560056, India",
+  "pincode": "560056",
+  "lat": 12.947623,
+  "lng": 77.492101,
+  "citywide": false,
+  "primaryPhone": "+91 91489 83984",
+  "phones": [
+   "+91 91489 83984"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "General consultation"
+  ],
+  "hours": "Mon–Sun 8:30 AM - 1:00 PM, 4:00 - 9:00 PM",
+  "website": null,
+  "rating": 4.8,
+  "ratingCount": 165,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 5.9,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/pawz-n-wiggles-pet-clinic-and-pet-shop/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "new-pets-vet-clinic-560111",
+  "name": "New Pets Vet Clinic",
+  "type": "vet clinic",
+  "area": "Kumaraswamy Layout 1st Stage",
+  "zone": "JP Nagar-Uttarahalli-Kumaraswamy Layout",
+  "address": "14th, 14th Main Rd, Kumaraswamy Layout I Stage, Bengaluru 560111",
+  "pincode": "560111",
+  "lat": 12.90749,
+  "lng": 77.56382,
+  "citywide": false,
+  "primaryPhone": "+91 98451 07182",
+  "phones": [
+   "+91 98451 07182"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [],
+  "speciesTags": [],
+  "services": [
+   "Veterinarian (Google category)"
+  ],
+  "hours": "Mon–Sun 7:30–9:30 PM",
+  "website": null,
+  "rating": 4.3,
+  "ratingCount": 161,
+  "ratingSource": "exa.ai Places page (Google Places data), opened via WebFetch",
+  "suitabilityScore": 5.9,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://exa.ai/library/places?ids=50h7ngcyn28%2Czvww4z57r0d"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "pawsome-veterinary-care-560059",
+  "name": "Pawsome Veterinary Care",
+  "type": "vet clinic",
+  "area": "Kengeri Satellite Town",
+  "zone": "Kengeri-RR Nagar-Kanakapura Rd",
+  "address": "69/3, Railway Parallel Rd, Gnanabharathi, Stage II, Kengeri Satellite Town, Bengaluru, Karnataka 560059, India",
+  "pincode": "560059",
+  "lat": 12.923209,
+  "lng": 77.4925082,
+  "citywide": false,
+  "primaryPhone": "+91 91489 84874",
+  "phones": [
+   "+91 91489 84874"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Grooming"
+  ],
+  "hours": "Mon–Sat 9:30 AM - 1:30 PM, 5:00 - 9:00 PM; Sun 10:00 AM - 12:30 PM",
+  "website": null,
+  "rating": 4.7,
+  "ratingCount": 117,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 5.8,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/pawsome-veterinary-care/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "hallmark-veterinary-pet-clinic-by-pawsncollars-560102",
+  "name": "Hallmark Veterinary Pet Clinic By PawsnCollars",
+  "type": "vet clinic",
+  "area": "HSR Layout",
+  "zone": "Koramangala-HSR Layout",
+  "address": "PawsnCollars, 19th Main Rd, Sector 4, HSR Layout, Bengaluru, Karnataka 560102, India",
+  "pincode": "560102",
+  "lat": 12.9125523,
+  "lng": 77.6444193,
+  "citywide": false,
+  "primaryPhone": "+91 76194 81666",
+  "phones": [
+   "+91 76194 81666"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery",
+   "Vaccination"
+  ],
+  "hours": "Mon–Sun 10:00 AM - 8:00 PM",
+  "website": null,
+  "rating": 4.9,
+  "ratingCount": 28,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 5.8,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/hallmark-veterinary-pet-clinic-by-pawsncollars/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "karnataka-forest-department-helpline-1926",
+  "name": "Karnataka Forest Department helpline 1926",
+  "type": "wildlife",
+  "area": "Citywide",
+  "zone": "Citywide / govt helpline",
+  "address": "not found",
+  "pincode": null,
+  "lat": null,
+  "lng": null,
+  "citywide": true,
+  "primaryPhone": "1926",
+  "phones": [
+   "1926"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": true,
+  "emergency": true,
+  "emergencyNote": "yes (helpline)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Wildlife incl. snakes"
+  ],
+  "speciesTags": [
+   "snake",
+   "other"
+  ],
+  "services": [
+   "Routes calls to range forest officers who arrange local rescuers (per TOI snippet)"
+  ],
+  "hours": "24/7 claimed in search snippet (TOI) - not confirmed on page opened",
+  "website": "https://kfd1926helpline.in/",
+  "rating": null,
+  "ratingCount": null,
+  "ratingSource": null,
+  "suitabilityScore": 5.8,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://kfd1926helpline.in/",
+   "https://newsfirstprime.com/with-rains-snakes-invade-bengaluru-homes-heres-helpline-for-snake-related-emergencies/",
+   "https://kfd1926helpline.in/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "rr-pet-shop-and-clinic-560098",
+  "name": "RR Pet Shop & Clinic",
+  "type": "vet clinic",
+  "area": "Rajarajeshwari Nagar",
+  "zone": "Kengeri-RR Nagar-Kanakapura Rd",
+  "address": "Temple, near Raghavendra Swami Mutt Road, Remco Bhel Layout, BEML Layout 3rd Stage, Rajarajeshwari Nagar, Bengaluru, Karnataka 560098, India",
+  "pincode": "560098",
+  "lat": 12.9201866,
+  "lng": 77.5171707,
+  "citywide": false,
+  "primaryPhone": "+91 98459 38165",
+  "phones": [
+   "+91 98459 38165"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [],
+  "hours": "Mon–Tue 9:30 AM - 9:30 PM; Wed–Sun 9:00 AM - 9:30 PM",
+  "website": null,
+  "rating": 4.3,
+  "ratingCount": 518,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 5.7,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/rr-pet-shop-and-clinic/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "cessna-lifeline-veterinary-hospital-hosur-main-road-560068",
+  "name": "Cessna Lifeline Veterinary Hospital Hosur Main Road",
+  "type": "vet hospital",
+  "area": "Singasandra",
+  "zone": "Electronic City-Hosur Road",
+  "address": "Classic Arena Building, Ist Floor, pillar 139, VMF2+7FJ, Hosur Rd, AECS Layout - A Block, Singasandra, Bengaluru, Karnataka 560068, India",
+  "pincode": "560068",
+  "lat": 12.8732996,
+  "lng": 77.6511576,
+  "citywide": false,
+  "primaryPhone": "+91 76763 65365",
+  "phones": [
+   "+91 76763 65365"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat",
+   "Bird"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat",
+   "bird"
+  ],
+  "services": [],
+  "hours": "Mon–Sun 9:00 AM - 8:00 PM",
+  "website": "https://www.cessnalifeline.com/",
+  "rating": 4.5,
+  "ratingCount": 2927,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 5.6,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/cessna-lifeline-veterinary-hospital-hosur-main-road/",
+   "https://www.cessnalifeline.com/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "pawcure-pet-hospital-560100",
+  "name": "PAWCURE PET HOSPITAL",
+  "type": "vet hospital",
+  "area": "Electronic City",
+  "zone": "Electronic City-Hosur Road",
+  "address": "1235, basement, 9th Cross Rd, below Sangeetha Mobile, Ananth Nagar Phase 2, Phase 1, Kammasandra, Electronic City, Bengaluru, Hebbagodi, Karnataka 560100, India",
+  "pincode": "560100",
+  "lat": 12.8352371,
+  "lng": 77.6937719,
+  "citywide": false,
+  "primaryPhone": "+91 89048 03003",
+  "phones": [
+   "+91 89048 03003"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (listed)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Emergency care"
+  ],
+  "hours": "Mon–Sun 9:00 AM - 9:30 PM",
+  "website": "http://pawcure-khaki.vercel.app/",
+  "rating": 4.6,
+  "ratingCount": 153,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 5.6,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/pawcure-pet-hospital/",
+   "http://pawcure-khaki.vercel.app/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "vetic-pet-clinic-electronic-city-560100",
+  "name": "Vetic Pet Clinic Electronic City",
+  "type": "vet clinic",
+  "area": "Electronic City",
+  "zone": "Electronic City-Hosur Road",
+  "address": "Royal Redwood, GF, Bettadasanapura Main Rd, near Electronic City, Doddathoguru, Electronic City Phase I, Electronic City, Doddathoguru, Karnataka 560100, India",
+  "pincode": "560100",
+  "lat": 12.8462798,
+  "lng": 77.6476451,
+  "citywide": false,
+  "primaryPhone": "+91 97738 75300",
+  "phones": [
+   "+91 97738 75300"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "General consultation",
+   "Vaccination",
+   "Grooming"
+  ],
+  "hours": "Mon–Sun 10:00 AM - 8:00 PM",
+  "website": "https://vetic.in/clinics/bengaluru/electronic-city-bengaluru?utm_source=organic",
+  "rating": 4.6,
+  "ratingCount": 518,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 5.5,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/vetic-pet-clinic-electronic-city/",
+   "https://vetic.in/clinics/bengaluru/electronic-city-bengaluru?utm_source=organic"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "jeeva-amrutha-pet-hospital-560056",
+  "name": "Jeeva Amrutha Pet Hospital",
+  "type": "vet hospital",
+  "area": "Kengeri",
+  "zone": "Kengeri-RR Nagar-Kanakapura Rd",
+  "address": "Jeeva Amrutha Pet Hospital, 148, 3rd Main Rd, RR Layout, Kengeri, Nagadevana Halli, Bengaluru, Karnataka 560056, India",
+  "pincode": "560056",
+  "lat": 12.9390325,
+  "lng": 77.4932798,
+  "citywide": false,
+  "primaryPhone": "080 3592 6923",
+  "phones": [
+   "080 3592 6923"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Grooming"
+  ],
+  "hours": "Mon–Sun 10:00 AM - 9:00 PM",
+  "website": null,
+  "rating": 4.7,
+  "ratingCount": 53,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 5.5,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/jeeva-amrutha-pet-hospital/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "rvd-pet-clinic-560074",
+  "name": "RVD Pet Clinic",
+  "type": "vet clinic",
+  "area": "Kumbalgodu",
+  "zone": "Kengeri-RR Nagar-Kanakapura Rd",
+  "address": "Kumbalgodu, Bengaluru, Karnataka 560074, India",
+  "pincode": "560074",
+  "lat": 12.879601,
+  "lng": 77.4468784,
+  "citywide": false,
+  "primaryPhone": "+91 70193 51472",
+  "phones": [
+   "+91 70193 51472"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Vaccination",
+   "Home visit"
+  ],
+  "hours": "Mon–Fri 5:00 - 9:00 PM; Sat 9:00 AM - 1:00 PM, 5:00 - 9:00 PM; Sun 9:00 AM - 1:00 PM",
+  "website": "https://rvd-pet-clinic.vercel.app/",
+  "rating": 4.9,
+  "ratingCount": 139,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 5.4,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/rvd-pet-clinic/",
+   "https://rvd-pet-clinic.vercel.app/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "bbmp-gba-animal-helpline-1533-stray-rescue-snake-and-monkey-calls",
+  "name": "BBMP / GBA Animal helpline 1533 (stray rescue, snake & monkey calls)",
+  "type": "helpline",
+  "area": "Citywide (South Corporation covers South + Bommanahalli)",
+  "zone": "Citywide / govt helpline",
+  "address": "not found",
+  "pincode": null,
+  "lat": null,
+  "lng": null,
+  "citywide": true,
+  "primaryPhone": "1533",
+  "phones": [
+   "1533",
+   "+91 99027 94711"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (civic helpline)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Stray dogs",
+   "snakes",
+   "monkeys",
+   "cattle"
+  ],
+  "speciesTags": [
+   "dog",
+   "snake",
+   "cow",
+   "other"
+  ],
+  "services": [
+   "Stray pickup",
+   "ABC",
+   "snake rescue",
+   "dog-bite/sterilisation complaints"
+  ],
+  "hours": "not found (dogwithblog states Bangalore has no single 24x7 animal helpline)",
+  "website": "https://site.bbmp.gov.in/",
+  "rating": null,
+  "ratingCount": null,
+  "ratingSource": null,
+  "suitabilityScore": 5.4,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://site.bbmp.gov.in/",
+   "https://dogwithblog.in/bangalore-animal-helpline/",
+   "https://newsfirstprime.com/with-rains-snakes-invade-bengaluru-homes-heres-helpline-for-snake-related-emergencies/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "government-veterinary-hospital-jayanagar-3rd-block-560011",
+  "name": "Government Veterinary Hospital, Jayanagar (3rd Block)",
+  "type": "govt vet hospital",
+  "area": "Jayanagar 3rd Block",
+  "zone": "Jayanagar-Basavanagudi-Wilson Garden",
+  "address": "3rd Block, Jayanagar, Bengaluru 560011",
+  "pincode": "560011",
+  "lat": 12.9299,
+  "lng": 77.5822,
+  "citywide": false,
+  "primaryPhone": "+91 94483 07663",
+  "phones": [
+   "+91 94483 07663"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [],
+  "speciesTags": [],
+  "services": [
+   "not found (TOI Apr 2024 headline: BBMP planned to convert it into an ABC centre)"
+  ],
+  "hours": null,
+  "website": null,
+  "rating": null,
+  "ratingCount": null,
+  "ratingSource": null,
+  "suitabilityScore": 5.4,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://yellowpages.webindia123.com/d-t/karnataka/bangalore/jayanagar-govt-veterinary-hospital/62795/",
+   "https://timesofindia.indiatimes.com/city/bengaluru/bbmp-to-convert-jayanagar-vet-hosp-to-abc-centre/articleshow/109483565.cms"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "arrc-avian-and-reptile-rehabilitation-centre-urban-wildlife-helpline-560043",
+  "name": "ARRC - Avian & Reptile Rehabilitation Centre (urban wildlife helpline)",
+  "type": "wildlife",
+  "area": "Horamavu (East) - serves Bengaluru",
+  "zone": "Citywide reference (North/East based)",
+  "address": "No 8, 4th Main Road, Horamavu Main Road, Bengaluru 560043",
+  "pincode": "560043",
+  "lat": null,
+  "lng": null,
+  "citywide": true,
+  "primaryPhone": "+91 94496 42222",
+  "phones": [
+   "+91 94496 42222",
+   "+91 96202 86800"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (wildlife helpline; hours not found)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Birds",
+   "reptiles",
+   "urban wildlife (manjha-injured birds)"
+  ],
+  "speciesTags": [
+   "bird",
+   "snake",
+   "other"
+  ],
+  "services": [
+   "Bird/reptile rescue",
+   "manjha response",
+   "SnakeSmart programme"
+  ],
+  "hours": null,
+  "website": "https://wildarrc.org/",
+  "rating": null,
+  "ratingCount": null,
+  "ratingSource": null,
+  "suitabilityScore": 5.4,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://wildarrc.org/",
+   "https://wildarrc.org/",
+   "https://animalwrites.in/directory/org/arrc/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "sks-veterinary-hospital-560083",
+  "name": "SKS VETERINARY HOSPITAL",
+  "type": "vet hospital",
+  "area": "Pillaganahalli",
+  "zone": "JP Nagar-Uttarahalli-Kumaraswamy Layout",
+  "address": "Koli Farm Gate, 7, off Bannerghatta Road, opp. Country Club, Weavers Colony, Pillaganahalli, Bengaluru, Karnataka 560083, India",
+  "pincode": "560083",
+  "lat": 12.8422382,
+  "lng": 77.5864041,
+  "citywide": false,
+  "primaryPhone": "+91 86800 70003",
+  "phones": [
+   "+91 86800 70003"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Vaccination",
+   "Dental care"
+  ],
+  "hours": "Mon–Sun 9:00 AM - 9:00 PM",
+  "website": "https://www.skspethospital.com/",
+  "rating": 4.1,
+  "ratingCount": 216,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 5.3,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/sks-veterinary-hospital-bannerghatta-road/",
+   "https://www.skspethospital.com/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "manu-pet-clinic-560098",
+  "name": "Manu Pet Clinic",
+  "type": "vet clinic",
+  "area": "Rajarajeshwari Nagar",
+  "zone": "Kengeri-RR Nagar-Kanakapura Rd",
+  "address": "1489/2, 80 Feet Rd, BEML Layout, 5th Stage, Rajarajeshwari Nagar, Bengaluru, Karnataka 560098, India",
+  "pincode": "560098",
+  "lat": 12.9156073,
+  "lng": 77.5158657,
+  "citywide": false,
+  "primaryPhone": "+91 98456 47177",
+  "phones": [
+   "+91 98456 47177"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat",
+   "Other"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat",
+   "other"
+  ],
+  "services": [
+   "Diagnostics",
+   "Grooming"
+  ],
+  "hours": "Mon–Sat 10:00 AM - 9:00 PM; Sun 10:00 AM - 2:00 PM",
+  "website": null,
+  "rating": 3.8,
+  "ratingCount": 31,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 5.1,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/manu-pet-clinic/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": true
+ },
+ {
+  "id": "wrrc-bannerughatta-rehabilitation-centre-karnataka-forest-dept-wildlife-rescue-and-rehabilitation-centre",
+  "name": "WRRC Bannerughatta Rehabilitation Centre (Karnataka Forest Dept + Wildlife Rescue & Rehabilitation Centre)",
+  "type": "wildlife",
+  "area": "Bannerghatta (northern edge of Bannerghatta National Park)",
+  "zone": "Citywide / location not found",
+  "address": "not found (7-acre centre on northern edge of Bannerghatta National Park)",
+  "pincode": null,
+  "lat": null,
+  "lng": null,
+  "citywide": true,
+  "primaryPhone": "080-22947317",
+  "phones": [
+   "080-22947317",
+   "080-22947307",
+   "+91 99015 10394"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (wildlife; hours not found)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Urban wildlife: slender lorises",
+   "deer",
+   "kites",
+   "birds",
+   "reptiles"
+  ],
+  "speciesTags": [
+   "bird",
+   "snake",
+   "other"
+  ],
+  "services": [
+   "Rescue & rehab",
+   "surgery room",
+   "X-ray",
+   "ultrasound",
+   "bird rescue across Bangalore"
+  ],
+  "hours": null,
+  "website": "https://wrrcindia.org/brc/",
+  "rating": null,
+  "ratingCount": null,
+  "ratingSource": null,
+  "suitabilityScore": 5.1,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://wrrcindia.org/brc/",
+   "https://wrrcindia.org/brc/",
+   "https://dogwithblog.in/bangalore-animal-helpline/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "kst-petcare-center-560060",
+  "name": "KST Petcare Center",
+  "originalName": "KST Petcare Center – 1",
+  "type": "vet clinic",
+  "area": "Kengeri",
+  "zone": "Kengeri-RR Nagar-Kanakapura Rd",
+  "address": "NO. 2087, 1st Main Rd, near Ganesha Temple, Stage I, Kengeri Satellite Town, Bengaluru, Karnataka 560060, India",
+  "pincode": "560060",
+  "lat": 12.9115088,
+  "lng": 77.4805142,
+  "citywide": false,
+  "primaryPhone": "+91 91486 88490",
+  "phones": [
+   "+91 91486 88490"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Vaccination"
+  ],
+  "hours": "Mon–Sat 10:00 AM - 9:00 PM; Sun 10:00 AM - 2:00 PM",
+  "website": null,
+  "rating": 4.3,
+  "ratingCount": 374,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 5,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/kst-petcare-center-1/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "government-veterinary-hospital-560004",
+  "name": "Government Veterinary Hospital",
+  "originalName": "Government Veterinary Hospital – Gavipuram",
+  "type": "govt vet hospital",
+  "area": "Kempegowda Nagar",
+  "zone": "Jayanagar-Basavanagudi-Wilson Garden",
+  "address": "WHX6+7X4, 5th Main Rd, 4E Block, Lakshmipuram, Kempegowda Nagar, Bengaluru, Karnataka 560004, India",
+  "pincode": "560004",
+  "lat": 12.9481361,
+  "lng": 77.5624657,
+  "citywide": false,
+  "primaryPhone": null,
+  "phones": [],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Vaccination",
+   "Dermatology"
+  ],
+  "hours": "Mon–Fri 9:00 AM - 4:00 PM; Sat 9:30 AM - 5:00 PM; Sun Closed",
+  "website": null,
+  "rating": 4,
+  "ratingCount": 174,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 5,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/government-veterinary-hospital-gavipuram/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": true
+ },
+ {
+  "id": "risho-s-bow-bow-and-meow-560060",
+  "name": "Risho’s Bow Bow and Meow",
+  "originalName": "Risho’s Bow Bow and Meow – Pet Clinic & Grooming",
+  "type": "vet clinic",
+  "area": "Kengeri",
+  "zone": "Kengeri-RR Nagar-Kanakapura Rd",
+  "address": "36/6, Venkatapura Rd, opp. Anjali tiffins, Bluejay Ardley, Kengeri, Doddabele, Bengaluru, Karnataka 560060, India",
+  "pincode": "560060",
+  "lat": 12.885591,
+  "lng": 77.4716106,
+  "citywide": false,
+  "primaryPhone": "+91 99000 06817",
+  "phones": [
+   "+91 99000 06817"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Vaccination",
+   "Grooming"
+  ],
+  "hours": "Mon–Sun 10:00 AM - 9:00 PM",
+  "website": null,
+  "rating": 4.8,
+  "ratingCount": 20,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 5,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/risho-s-bow-bow-and-meow-pet-clinic-and-grooming/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "gba-south-corporation-animal-husbandry-officers-south-and-bommanahalli",
+  "name": "GBA South Corporation - Animal Husbandry officers (South & Bommanahalli)",
+  "type": "helpline",
+  "area": "South & Bommanahalli zones; office: BDA Complex, 12th Main, HSR Layout",
+  "zone": "Citywide / govt helpline",
+  "address": "Pobbatti Maternity Hospital, V.V. Puram / BDA Complex, 12th Main, HSR Layout (per CJ Memorial Trust guide)",
+  "pincode": null,
+  "lat": 12.9116,
+  "lng": 77.6389,
+  "citywide": false,
+  "primaryPhone": "+91 94806 85209",
+  "phones": [
+   "+91 94806 85209",
+   "+91 98445 17829"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Stray dogs / civic animal husbandry"
+  ],
+  "speciesTags": [
+   "dog"
+  ],
+  "services": [
+   "ABC programme oversight",
+   "animal husbandry complaints"
+  ],
+  "hours": null,
+  "website": "https://www.cjmemorialtrust.org/post/draft-quick-guide-to-the-restructuring-of-animal-husbandry-services-in-bengaluru",
+  "rating": null,
+  "ratingCount": null,
+  "ratingSource": null,
+  "suitabilityScore": 5,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://www.cjmemorialtrust.org/post/draft-quick-guide-to-the-restructuring-of-animal-husbandry-services-in-bengaluru"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "charlie-s-animal-rescue-centre-care-yelahanka-citywide-reference-560064",
+  "name": "Charlie's Animal Rescue Centre (CARE), Yelahanka - citywide reference",
+  "type": "NGO",
+  "area": "Yelahanka (North) - serves whole city",
+  "zone": "Citywide reference (North/East based)",
+  "address": "Survey No. 124, Mitteganahalli Cross, Kogilu Village, Yelahanka Hobli, Bengaluru North 560064",
+  "pincode": "560064",
+  "lat": 13.1075,
+  "lng": 77.618,
+  "citywide": false,
+  "primaryPhone": "+91 90359 99372",
+  "phones": [
+   "+91 90359 99372",
+   "+91 81230 38270",
+   "+91 96060 75559",
+   "+91 94839 11110"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (daytime only)",
+  "ambulanceMentioned": true,
+  "ambulanceNote": "Listed as animal ambulance by Animal Writes (not verified)",
+  "speciesHandled": [
+   "Dogs",
+   "cats",
+   "street animals"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Rescue",
+   "CARE Force tactical rescue (wells, trees, ledges)",
+   "veterinary care",
+   "ABC",
+   "adoption"
+  ],
+  "hours": "Working 9:30 AM–5:30 PM; rescue calls 9:30 AM–5:00 PM; visiting 11 AM–4 PM",
+  "website": "https://www.charlies-care.com/",
+  "rating": 4.4,
+  "ratingCount": 2662,
+  "ratingSource": "TrustedVets.in rescue-orgs index (mirrors Google)",
+  "suitabilityScore": 4.9,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://www.charlies-care.com/",
+   "https://www.charlies-care.com/contact-us",
+   "https://www.charlies-care.com/about-us",
+   "https://animalwrites.in/directory/org/care-charlies-animal-rescue-centre/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "mylos-rescue-560068",
+  "name": "Mylos Rescue",
+  "type": "NGO",
+  "area": "Begur / Mylasandra, Begur Koppa Road",
+  "zone": "BTM-Bannerghatta Rd-Bommanahalli-Begur",
+  "address": "Plot No 74/44, Near Sacred Heart Academy, Mylasandra Gate, Begur Koppa Road, Bengaluru 560068",
+  "pincode": "560068",
+  "lat": 12.9044883,
+  "lng": 77.6340358,
+  "citywide": false,
+  "primaryPhone": "+91 96325 33644",
+  "phones": [
+   "+91 96325 33644",
+   "+91 96325 06504"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dogs (street dogs)"
+  ],
+  "speciesTags": [
+   "dog"
+  ],
+  "services": [
+   "Free sterilisation registration",
+   "vaccination drives",
+   "rescue & rehoming (since 2008)"
+  ],
+  "hours": "Google listing: Open 24 hours (not an emergency-service claim; rescue-line hours not found)",
+  "website": "https://mylosrescue.com/",
+  "rating": 3.7,
+  "ratingCount": 340,
+  "ratingSource": "TrustedVets.in rescue-org page (mirrors Google)",
+  "suitabilityScore": 4.8,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://mylosrescue.com/",
+   "https://mylosrescue.com/contact/",
+   "https://trustedvets.in/rescue-orgs/mylos-rescue/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "govt-veterinary-clinic-560068",
+  "name": "Govt. Veterinary Clinic",
+  "type": "govt vet hospital",
+  "area": "S.G. Palya",
+  "zone": "Koramangala-HSR Layout",
+  "address": "near ayyappatemple, Old Madiwala, 1st Stage, S.G. Palya, Bengaluru, Karnataka 560068, India",
+  "pincode": "560068",
+  "lat": 12.9248165,
+  "lng": 77.6175033,
+  "citywide": false,
+  "primaryPhone": null,
+  "phones": [],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Vaccination"
+  ],
+  "hours": "Mon–Sat 9:00 AM - 1:00 PM, 2:00 - 5:00 PM; Sun 10:00 AM - 1:00 PM",
+  "website": null,
+  "rating": 3.7,
+  "ratingCount": 387,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 4.7,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/govt-veterinary-clinic/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "veterinary-dispensary-bannerughatta-560083",
+  "name": "Veterinary Dispensary, Bannerughatta",
+  "type": "govt vet hospital",
+  "area": "Bannerughatta",
+  "zone": "BTM-Bannerghatta Rd-Bommanahalli-Begur",
+  "address": "RH7M+328, Bannerughatta, Karnataka 560083, India",
+  "pincode": "560083",
+  "lat": 12.8126571,
+  "lng": 77.5825719,
+  "citywide": false,
+  "primaryPhone": null,
+  "phones": [],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Surgery",
+   "Home visit"
+  ],
+  "hours": "Mon–Thu 9:00 AM - 1:00 PM, 2:00 - 4:00 PM; Fri 9:00 AM - 1:00 PM, 2:00 - 5:00 PM; Sat 9:00 AM - 1:00 PM, 3:00 - 4:00 PM; Sun Closed",
+  "website": null,
+  "rating": 4.4,
+  "ratingCount": 38,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 4.6,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/veterinary-dispensary-bannerughatta/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "manu-pet-clinic-560060",
+  "name": "Manu Pet Clinic",
+  "type": "vet clinic",
+  "area": "Kengeri Satellite Town",
+  "zone": "Kengeri-RR Nagar-Kanakapura Rd",
+  "address": "Kommaghatta Main Rd, opp. to Diamond apartments, Stage II, Kengeri Satellite Town, Bengaluru, Karnataka 560060, India",
+  "pincode": "560060",
+  "lat": 12.922057,
+  "lng": 77.4742966,
+  "citywide": false,
+  "primaryPhone": "+91 98456 47177",
+  "phones": [
+   "+91 98456 47177"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "General consultation",
+   "Grooming"
+  ],
+  "hours": "Mon–Sat 10:00 AM - 9:00 PM; Sun 10:00 AM - 1:00 PM",
+  "website": null,
+  "rating": 4.1,
+  "ratingCount": 599,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 4.5,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/manu-pet-clinic-rajarajeshwari-nagar/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": true
+ },
+ {
+  "id": "karuna-animal-shelter-hebbal-citywide-reference-560024",
+  "name": "Karuna Animal Shelter (Hebbal) - citywide reference",
+  "type": "NGO",
+  "area": "Hebbal (North) - serves whole city",
+  "zone": "Citywide reference (North/East based)",
+  "address": "Veterinary College Campus, Near BBMP Help Center, Hebbal, Bengaluru 560024",
+  "pincode": "560024",
+  "lat": 13.0276,
+  "lng": 77.5837,
+  "citywide": false,
+  "primaryPhone": "080-23411181",
+  "phones": [
+   "080-23411181",
+   "080-23511329",
+   "+91 82771 00200"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (24-hr helpline per site)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Multiple species (shelter holds ~400 animals)"
+  ],
+  "speciesTags": [
+   "other"
+  ],
+  "services": [
+   "Shelter",
+   "rescue",
+   "adoption (Pet Adoptathon)"
+  ],
+  "hours": "Site lists \"Karuna 24 hrs helpline\" for night emergencies (080-23411181)",
+  "website": "https://karunaanimalwelfare.org/",
+  "rating": 3.7,
+  "ratingCount": 1632,
+  "ratingSource": "TrustedVets.in rescue-orgs index (mirrors Google)",
+  "suitabilityScore": 4.4,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://karunaanimalwelfare.org/",
+   "https://karunaanimalwelfare.org/contact-us/",
+   "https://trustedvets.in/rescue-orgs/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "veterinary-dispensary-kengeri-560060",
+  "name": "Veterinary Dispensary Kengeri",
+  "type": "govt vet hospital",
+  "area": "Kengeri",
+  "zone": "Kengeri-RR Nagar-Kanakapura Rd",
+  "address": "121, Dr Rajkumar Rd, Fort Kengeri, Kengeri Satellite Town, Bengaluru, Karnataka 560060, India",
+  "pincode": "560060",
+  "lat": 12.9096603,
+  "lng": 77.4822988,
+  "citywide": false,
+  "primaryPhone": null,
+  "phones": [],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [],
+  "speciesTags": [],
+  "services": [],
+  "hours": null,
+  "website": null,
+  "rating": 3.7,
+  "ratingCount": 3,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 4.2,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/veterinary-dispensary-kengeri/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "cupa-trauma-and-rescue-centre-hebbal-citywide-reference-560024",
+  "name": "CUPA Trauma & Rescue Centre (Hebbal) - citywide reference",
+  "type": "NGO",
+  "area": "Hebbal (North) - serves whole city",
+  "zone": "Citywide reference (North/East based)",
+  "address": "KVAFSU, Veterinary College Campus, Bellary Road, Hebbal, Bengaluru 560024",
+  "pincode": "560024",
+  "lat": 13.0281553,
+  "lng": 77.584066,
+  "citywide": false,
+  "primaryPhone": "+91 98454 25678",
+  "phones": [
+   "+91 98454 25678",
+   "080-22947300",
+   "080-22947301"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": true,
+  "emergencyNote": "yes (daytime only)",
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dogs",
+   "cats",
+   "other strays",
+   "large animals line separate"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat",
+   "cow",
+   "other"
+  ],
+  "services": [
+   "Trauma & rescue",
+   "injured stray treatment",
+   "ABC",
+   "adoption",
+   "Small Animal Specialty Hospital (RT Nagar) 9 AM–11 PM for pets"
+  ],
+  "hours": "10:00 AM–5:00 PM, Mon–Sun (official contact page); rescue line 9–5 per dogwithblog",
+  "website": "https://cupabangalore.org/",
+  "rating": 3.9,
+  "ratingCount": 899,
+  "ratingSource": "TrustedVets.in rescue-org page (mirrors Google)",
+  "suitabilityScore": 4.1,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://cupabangalore.org/",
+   "https://cupabangalore.org/contact-cupa/",
+   "https://trustedvets.in/rescue-orgs/cupa-trauma-centre/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "government-veterinary-hospital-560091",
+  "name": "Government Veterinary Hospital",
+  "type": "govt vet hospital",
+  "area": "Kengeri",
+  "zone": "Kengeri-RR Nagar-Kanakapura Rd",
+  "address": "484, Police Station Rd, Ner By, Fort Kengeri, Kengeri, Bengaluru, Karnataka 560091, India",
+  "pincode": "560091",
+  "lat": 12.9198133,
+  "lng": 77.4768612,
+  "citywide": false,
+  "primaryPhone": null,
+  "phones": [],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dog",
+   "Cat"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "General consultation",
+   "Vaccination"
+  ],
+  "hours": "Mon–Sat 10:00 AM - 5:00 PM; Sun Closed",
+  "website": null,
+  "rating": 3.9,
+  "ratingCount": 27,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 4,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/government-veterinary-hospital-kengeri-bangalore/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": true
+ },
+ {
+  "id": "district-spca-bengaluru-south",
+  "name": "District SPCA, Bengaluru South",
+  "type": "NGO",
+  "area": "Bengaluru South district",
+  "zone": "Citywide / govt helpline",
+  "address": "not found",
+  "pincode": null,
+  "lat": null,
+  "lng": null,
+  "citywide": true,
+  "primaryPhone": "080-23787136",
+  "phones": [
+   "080-23787136"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Animal welfare / cruelty prevention"
+  ],
+  "speciesTags": [],
+  "services": [
+   "Statutory SPCA under PCA Act (chaired by District Magistrate)",
+   "email dddahvshirv@gmail.com"
+  ],
+  "hours": null,
+  "website": null,
+  "rating": null,
+  "ratingCount": null,
+  "ratingSource": null,
+  "suitabilityScore": 4,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://animalwrites.in/directory/org/district-spca-bengaluru-south/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ },
+ {
+  "id": "krupa-loving-animal-560060",
+  "name": "Krupa Loving Animal",
+  "type": "NGO",
+  "area": "Kengeri",
+  "zone": "Kengeri-RR Nagar-Kanakapura Rd",
+  "address": "16, 7th Main Rd, Subash Nagar, Kengeri Satellite Town, Bengaluru, Karnataka 560060, India",
+  "pincode": "560060",
+  "lat": 12.928496,
+  "lng": 77.4834022,
+  "citywide": false,
+  "primaryPhone": "+91 98805 63690",
+  "phones": [
+   "+91 98805 63690"
+  ],
+  "open24x7": false,
+  "open24x7Claimed": false,
+  "emergency": false,
+  "ambulanceMentioned": false,
+  "speciesHandled": [
+   "Dogs",
+   "cats"
+  ],
+  "speciesTags": [
+   "dog",
+   "cat"
+  ],
+  "services": [
+   "Animal hospital and shelter",
+   "rescues injured dogs/cats (dogwithblog; krupaanimalsbangalore.wordpress.com)"
+  ],
+  "hours": "Mon 11:15 AM - 5:00 PM; Tue 11:15 AM - 6:00 PM; Wed 11:15 AM - 5:00 PM; Thu–Sat 11:15 AM - 4:00 PM; Sun Closed",
+  "website": "https://krupaanimalsbangalore.wordpress.com/",
+  "rating": 4,
+  "ratingCount": 965,
+  "ratingSource": "TrustedVets.in clinic page (mirrors Google Reviews; verified Sept 2026 per site)",
+  "suitabilityScore": 3.9,
+  "topInZone": false,
+  "overallTop10": false,
+  "dateChecked": "2026-12-09",
+  "sourceUrls": [
+   "https://trustedvets.in/clinic/krupa-loving-animal/",
+   "https://krupaanimalsbangalore.wordpress.com/",
+   "https://krupaanimalsbangalore.wordpress.com/",
+   "https://dogwithblog.in/bangalore-animal-helpline/"
+  ],
+  "status": "Listed (not onboarded)",
+  "label": "Unverified listing - data from public sources, last checked 2026-12-09",
+  "sameNameAsAnother": false
+ }
+]

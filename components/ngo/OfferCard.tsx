@@ -1,5 +1,6 @@
 "use client";
 
+import ReportedAt, { NewBadge } from "@/components/ReportedAt";
 import { useState } from "react";
 import { acceptOffer, passOffer, rejectOffer } from "@/lib/offers";
 import { kmBetween } from "@/lib/store";
@@ -51,10 +52,11 @@ export default function OfferCard({ c, org, orgs }: { c: Case; org: Org; orgs: O
       </div>
 
       <p className="mt-2 text-sm text-stone-800">{c.summary}</p>
+      <p className="mt-1 flex items-center gap-2"><ReportedAt at={c.createdAt} /><NewBadge at={c.createdAt} /></p>
       <p className="mt-1 text-sm text-stone-600">
         {c.landmark}
         {offer.distanceKm !== undefined ? ` · ${offer.distanceKm} km from you` : ""}
-        {rivals > 0 ? ` · also offered to ${rivals} other NGO${rivals === 1 ? "" : "s"}, first to accept wins` : ""}
+        {rivals > 0 ? ` · also offered to ${rivals} other organization${rivals === 1 ? "" : "s"}, first to accept wins` : ""}
         {offer.passedFrom ? " · passed to you by a partner" : ""}
       </p>
 
@@ -87,12 +89,12 @@ export default function OfferCard({ c, org, orgs }: { c: Case; org: Org; orgs: O
 
         <div className="flex items-center gap-1.5">
           <select
-            aria-label="Partner NGO"
+            aria-label="Partner organization"
             value={partner}
             onChange={(e) => setPartner(e.target.value)}
             className="max-w-56 rounded-lg border border-stone-300 bg-white px-2 py-2 text-sm"
           >
-            <option value="">Partner NGO…</option>
+            <option value="">Partner organization…</option>
             {partners.map(({ o, km }) => (
               <option key={o.id} value={o.id}>
                 {o.name}

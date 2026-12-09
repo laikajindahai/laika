@@ -1,5 +1,7 @@
 "use client";
 
+import { telHref } from "@/lib/contacts";
+import ReportedAt, { NewBadge } from "@/components/ReportedAt";
 import Link from "next/link";
 import { useNgo } from "@/lib/useNgo";
 import { getScript } from "@/lib/firstAid";
@@ -53,6 +55,8 @@ export default function NgoCaseDetail({ id }: { id: string }) {
         <UrgencyChip urgency={c.urgency} big />
         <VerificationBadge label={effectiveLabel(c)} />
         <StatusChip status={c.status} />
+        <NewBadge at={c.createdAt} />
+        <ReportedAt at={c.createdAt} className="ml-auto text-sm font-semibold text-stone-600" />
       </header>
 
       <div className="mt-4 flex flex-col gap-4">
@@ -63,7 +67,7 @@ export default function NgoCaseDetail({ id }: { id: string }) {
         {c.acceptedByOrgId !== org.id && myOffer && myOffer.state !== "pending" && (
           <p className="rounded-lg bg-stone-100 p-3 text-sm text-stone-700">
             Your offer: <b>{myOffer.state}</b>
-            {myOffer.reason ? ` (${myOffer.reason})` : ""}. This case is now with another NGO or the platform.
+            {myOffer.reason ? ` (${myOffer.reason})` : ""}. This case is now with another organization or the platform.
           </p>
         )}
       </div>
@@ -95,6 +99,21 @@ export default function NgoCaseDetail({ id }: { id: string }) {
               </div>
               <p className="text-sm text-stone-800">{report?.description || "No description."}</p>
             </div>
+            {/* The citizen's contact is shown only to the organization that accepted the case. */}
+            {c.acceptedByOrgId === org.id && (report?.reporterContact || report?.reporterName) && (
+              <p className="mt-3 text-sm">
+                Citizen: <b>{report?.reporterName ?? "Name not shared"}</b>
+                {report?.reporterContact && (
+                  <>
+                    {" "}
+                    ·{" "}
+                    <a href={telHref(report.reporterContact)} className="font-semibold underline">
+                      📞 {report.reporterContact}
+                    </a>
+                  </>
+                )}
+              </p>
+            )}
           </section>
 
           <section className={box}>

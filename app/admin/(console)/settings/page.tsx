@@ -24,7 +24,7 @@ export default function AdminSettingsPage() {
     const critical = Number(form.critical);
     const parallel = Math.round(Number(form.parallel));
     if (sorted.length === 0 || !(timeout > 0) || !(critical > 0) || !(parallel >= 1)) {
-      setMsg("Enter at least one radius, positive timeouts, and at least 1 NGO for CRITICAL cases.");
+      setMsg("Enter at least one radius, positive timeouts, and at least 1 organization for CRITICAL cases.");
       return;
     }
     saveSettings({ radiusSteps: sorted, timeoutMin: timeout, criticalTimeoutMin: critical, criticalParallel: parallel });
@@ -36,7 +36,7 @@ export default function AdminSettingsPage() {
     <main className="mx-auto w-full max-w-xl flex-1 px-6 py-8">
       <h1 className="text-2xl font-extrabold">Matching settings</h1>
       <p className="mb-6 text-sm text-stone-500">
-        A verified case is offered to the nearest NGOs inside the first radius. If nobody accepts, the search widens one
+        A verified case is offered to the nearest organizations inside the first radius. If nobody accepts, the search widens one
         step at a time. After the last radius the case lands in Unaccepted.
       </p>
 
@@ -45,14 +45,14 @@ export default function AdminSettingsPage() {
           <input className={INPUT} value={form.steps} onChange={(e) => set("steps", e.target.value)} />
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="NGO answer window (minutes)" hint="One NGO at a time. Default 5.">
+          <Field label="Organization answer window (minutes)" hint="One organization at a time. Default 5.">
             <input className={INPUT} inputMode="decimal" value={form.timeout} onChange={(e) => set("timeout", e.target.value)} />
           </Field>
           <Field label="CRITICAL answer window (minutes)" hint="Default 2.">
             <input className={INPUT} inputMode="decimal" value={form.critical} onChange={(e) => set("critical", e.target.value)} />
           </Field>
         </div>
-        <Field label="CRITICAL cases offered to this many NGOs at once" hint="The first to accept wins. Default 3.">
+        <Field label="CRITICAL cases offered to this many organizations at once" hint="The first to accept wins. Default 3.">
           <input className={INPUT} inputMode="numeric" value={form.parallel} onChange={(e) => set("parallel", e.target.value)} />
         </Field>
         <div className="flex flex-wrap items-center gap-3">

@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import MapBoundary from "@/components/maps/MapBoundary";
 import { URGENCY_COLOR } from "@/lib/maps";
 import { rescuerPosition } from "@/lib/tracking";
 import { SPECIES_LABEL } from "@/lib/triage";
@@ -26,7 +27,9 @@ export default function ActiveRescues({ cases, now }: { cases: Case[]; now: numb
       <h2 className="mb-3 text-lg font-extrabold">Rescues in progress</h2>
       {pins.length > 0 && (
         <div className="mb-4">
-          <LeafletPinsMap cases={pins} />
+          <MapBoundary>
+            <LeafletPinsMap cases={pins} />
+          </MapBoundary>
           <div className="mt-2 flex flex-wrap gap-3 text-xs text-stone-600">
             {URGENCIES.map((u) => (
               <span key={u} className="flex items-center gap-1.5">

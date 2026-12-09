@@ -5,7 +5,7 @@ import Link from "next/link";
 import { hashSecret, phoneTaken, randomSalt } from "@/lib/accounts";
 import { fieldErrors, volunteerSchema } from "@/lib/schemas";
 import { addVolunteer, getSnapshotData, useStore } from "@/lib/store";
-import type { VolunteerRec } from "@/lib/types";
+import { ORG_KIND_LABEL, type VolunteerRec } from "@/lib/types";
 import {
   ANIMAL_OPTIONS,
   DAY_OPTIONS,
@@ -69,7 +69,8 @@ export default function VolunteerRegisterPage() {
       from: d.from,
       to: d.to,
       languages: d.languages,
-      onShift: true, // new volunteers can be assigned straight away
+      onShift: false,
+      approval: "pending", // the organization approves the request first
       reliability: 0.7, // private: only nudges matching
       salt,
       pinHash: await hashSecret(d.pin, salt), // never the plain PIN
@@ -86,7 +87,7 @@ export default function VolunteerRegisterPage() {
         <p className="text-5xl">✅</p>
         <h1 className="text-3xl font-extrabold">You&apos;re registered</h1>
         <p className="text-lg text-stone-700">
-          Thank you, {name}. You are on shift. Log in with your phone and PIN to see tasks from your NGO.
+          Thank you, {name}. Your request to join is waiting for the organization to approve it. You can log in with your phone and PIN meanwhile.
         </p>
         <Link href="/volunteer/login" className="rounded-2xl bg-stone-950 py-4 text-lg font-extrabold text-white">
           Log in
@@ -103,15 +104,15 @@ export default function VolunteerRegisterPage() {
         ← Back
       </Link>
       <h1 className="mt-2 text-2xl font-extrabold">Become a volunteer</h1>
-      <p className="mb-5 text-sm text-stone-600">Help rescue animals near you. Your NGO assigns you tasks, one at a time.</p>
+      <p className="mb-5 text-sm text-stone-600">Help rescue animals near you. The organization you join assigns you tasks, one at a time, once it approves you.</p>
 
       <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
-        <Field label="NGO you volunteer with" error={errors.orgId}>
+        <Field label="Join an organization" error={errors.orgId}>
           <select className={INPUT} value={orgId} onChange={(e) => setOrgId(e.target.value)}>
-            <option value="">Choose an NGO</option>
+            <option value="">Choose an organization</option>
             {verified.map((o) => (
               <option key={o.id} value={o.id}>
-                {o.name} ({o.serviceArea.split(",")[0]})
+                {o.name} ({ORG_KIND_LABEL[o.type]})
               </option>
             ))}
           </select>

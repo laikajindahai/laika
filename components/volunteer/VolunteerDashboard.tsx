@@ -8,6 +8,7 @@ import { getScript } from "@/lib/firstAid";
 import { SPECIES_EMOJI } from "@/lib/triage";
 import { useRescuerPosition } from "@/lib/tracking";
 import { formatAgo, useNow } from "@/lib/useNow";
+import ReportedAt, { NewBadge } from "@/components/ReportedAt";
 import { useVolunteer } from "@/lib/useVolunteer";
 import { VEHICLE_OF } from "@/lib/volunteers";
 import { isActiveRescue, type Case } from "@/lib/types";
@@ -37,6 +38,20 @@ export default function VolunteerDashboard() {
   if (!data) return <p className="p-8 text-stone-500">Loading…</p>;
   if (!me) return <p className="p-8 text-stone-600">Could not find your volunteer account. Please log in again.</p>;
 
+  if (me.approval === "pending") {
+    return (
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-3 px-6 py-8">
+        <section className="rounded-xl border-2 border-amber-300 bg-white p-6 text-center">
+          <p className="text-3xl">⏳</p>
+          <h1 className="mt-1 text-xl font-extrabold">Waiting for approval</h1>
+          <p className="text-sm text-stone-600">
+            {org ? org.name : "The organization"} has not approved your request yet. You will see tasks here once it does.
+          </p>
+        </section>
+      </main>
+    );
+  }
+
   const mine = data.cases.filter((c) => c.rescuer?.id === me.id);
   const task = mine.find((c) => isActiveRescue(c.status));
   const history = mine
@@ -56,7 +71,7 @@ export default function VolunteerDashboard() {
         <div>
           <h1 className="text-2xl font-extrabold">{me.name}</h1>
           <p className="text-sm text-stone-600">
-            {org ? org.name : "No NGO"} · {VEHICLE_LABEL[VEHICLE_OF[me.vehicle]]} · {me.area}
+            {org ? org.name : "No organization"} · {VEHICLE_LABEL[VEHICLE_OF[me.vehicle]]} · {me.area}
           </p>
         </div>
         <label className="flex items-center gap-2 text-sm font-bold">
@@ -71,7 +86,7 @@ export default function VolunteerDashboard() {
           <h2 className="mt-1 text-lg font-extrabold">No task right now</h2>
           <p className="text-sm text-stone-600">
             {me.onShift
-              ? "You are on shift. Your NGO will assign you when a case comes in near you."
+              ? "You are on shift. Your organization will assign you when a case comes in near you."
               : "You are off shift. Switch on shift to be given tasks."}
           </p>
         </section>
@@ -89,6 +104,7 @@ export default function VolunteerDashboard() {
             </span>
           </div>
 
+          <p className="mt-2"><ReportedAt at={task.createdAt} className="text-sm text-stone-600" /> <NewBadge at={task.createdAt} /></p>
           <p className="mt-3">{task.summary}</p>
           <p className="mt-1 text-sm text-stone-700">📍 {task.landmark}</p>
           {task.lat !== undefined && task.lng !== undefined && (
@@ -142,7 +158,7 @@ export default function VolunteerDashboard() {
                   href={telHref(report.reporterContact)}
                   className="mt-3 block rounded-xl bg-emerald-700 py-3 text-center text-lg font-extrabold text-white"
                 >
-                  📞 Call the citizen · {report.reporterContact}
+                  📞 Call {report.reporterName ? report.reporterName : "the citizen"} · {report.reporterContact}
                 </a>
               ) : (
                 <p className="mt-3 rounded-lg bg-stone-100 p-3 text-sm text-stone-700">

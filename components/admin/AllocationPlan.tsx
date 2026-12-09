@@ -22,7 +22,7 @@ export default function AllocationPlan({ plan, orgNames }: { plan: Plan | null; 
           <div>
             <h2 className="text-lg font-extrabold">AI allocation plan</h2>
             <p className="text-sm text-stone-500">
-              For cases an NGO has accepted. Highest score first, one case per volunteer, volunteers of that NGO only.
+              For cases an organization has accepted. Highest score first, one case per volunteer, volunteers of that organization only.
             </p>
           </div>
           <button
@@ -65,7 +65,7 @@ export default function AllocationPlan({ plan, orgNames }: { plan: Plan | null; 
                     {a.caseLabel}
                   </Link>
                   <span className="text-sm font-bold">
-                    → {a.rescuer.name} ({orgNames[a.orgId] ?? "NGO"}) · ETA {a.etaMinutes} min
+                    → {a.rescuer.name} ({orgNames[a.orgId] ?? "Organization"}) · ETA {a.etaMinutes} min
                   </span>
                 </div>
                 <p className="ml-8 mt-1 text-sm text-stone-600">{a.reason}</p>
