@@ -1,5 +1,6 @@
 "use client";
 
+import Logo from "./Logo";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
@@ -29,9 +30,9 @@ export default function Sidebar({ brand, tag, home, items, footer }: { brand: st
   return (
     <>
       <aside className="sticky top-0 hidden h-dvh w-56 shrink-0 flex-col border-r border-line bg-surface md:flex">
-        <Link href={home} className="flex min-h-14 items-center gap-2 border-b border-line px-4 text-sm font-medium">
-          {brand}
-          <span className="text-muted">{tag}</span>
+        <Link href={home} aria-label={`${brand} ${tag} home`} className="flex min-h-16 flex-col justify-center gap-1 border-b border-line px-4 py-3">
+          <Logo tagline={false} />
+          <span className="text-xs font-medium uppercase tracking-wide text-muted">{tag}</span>
         </Link>
         <nav aria-label={`${tag} navigation`} className="flex flex-1 flex-col gap-0.5 p-2">
           {items.map((i) => {

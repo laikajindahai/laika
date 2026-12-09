@@ -1,3 +1,4 @@
+import Logo from "@/components/ui/Logo";
 import Link from "next/link";
 import { Camera, MessageCircle, PhoneCall, Siren } from "lucide-react";
 import MyReports from "@/components/citizen/MyReports";
@@ -15,9 +16,7 @@ export default function Home() {
     <WelcomeGate>
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-5 pb-safe">
         <header className="flex min-h-14 items-center justify-between gap-3">
-          <span className="text-sm font-medium">
-            laika <span className="font-normal text-muted">· no paw left behind</span>
-          </span>
+          <Logo />
           <div className="flex items-center gap-3">
             <BellMenu audience="citizen" />
             <SwitchLink />

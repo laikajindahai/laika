@@ -1,3 +1,4 @@
+import Logo from "@/components/ui/Logo";
 import DemoCredentials from "@/components/DemoCredentials";
 import Card from "@/components/ui/Card";
 import { demoKeyHint } from "@/lib/roleAuth";
@@ -10,7 +11,8 @@ export default function AdminLoginPage() {
   return (
     <main className="flex flex-1 items-center justify-center p-4">
       <Card className="w-full max-w-sm p-6">
-        <h1 className="mb-1 text-xl">laika Admin</h1>
+        <Logo className="mb-4" />
+        <h1 className="mb-1 text-xl">Admin</h1>
         <p className="mb-5 text-sm text-muted">Platform operators only.</p>
         <AdminLoginForm />
         {key && <DemoCredentials lines={[{ label: "Key", value: key }]} />}
