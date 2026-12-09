@@ -293,6 +293,8 @@ export interface Case {
   outcome?: "rescued" | "handed_to_vet";
   createdAt: string;
   updatedAt: string;
+  trackingToken?: string; // the citizen's secret link token (admin and the citizen's own view only)
+  version?: number; // optimistic-concurrency counter (server)
 }
 
 // One kind of organization account. Hospitals, veterinarians (a clinic or an individual vet) and NGOs share
@@ -327,8 +329,6 @@ export interface Org {
   onDuty?: boolean; // missing means on duty; off-duty organizations get no offers
   rating?: { count: number; mean: number }; // review count and mean (1-5), used by the ranking
   test?: boolean; // a labelled test organization
-  salt: string;
-  passwordHash: string;
   verified: boolean; // false until an admin approves ("Pending verification")
   createdAt: string;
 }
@@ -352,8 +352,6 @@ export interface VolunteerRec {
   onShift: boolean;
   approval?: "pending" | "approved"; // missing means approved; new sign-ups wait for the organization
   reliability: number; // 0-1, PRIVATE: used for matching only, never shown (PRD 8.2)
-  salt: string;
-  pinHash: string;
   createdAt: string;
 }
 

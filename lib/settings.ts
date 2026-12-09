@@ -1,4 +1,3 @@
-import { createListStore } from "./localList";
 import type { Urgency } from "./types";
 
 // How offers are released for each urgency. first and second are counts (0 = everyone left); the
@@ -10,7 +9,7 @@ export interface Tier {
   thereafter: "all" | "one";
 }
 
-// Matching settings, set by the platform admin (kept in this browser, like the rest of the demo).
+// Matching settings, set by the platform admin (one row in the Supabase `settings` table).
 export interface Settings {
   radiusSteps: number[]; // search radius in km, widened one step at a time
   timeoutMin: number; // how long one NGO has to answer an offer
@@ -34,22 +33,9 @@ export const DEFAULT_SETTINGS: Settings = {
   useAi: true,
 };
 
-const store = createListStore<Settings>("platformSettings");
-
-export function getSettings(): Settings {
-  const saved = store.read()[0];
-  return saved ? { ...DEFAULT_SETTINGS, ...saved, tiers: { ...DEFAULT_SETTINGS.tiers, ...saved.tiers } } : DEFAULT_SETTINGS;
-}
-
-export function saveSettings(s: Settings): void {
-  store.write([s]);
-}
-
-export function resetSettings(): void {
-  store.write([]);
-}
-
-export function useSettings(): Settings {
-  const list = store.useList();
-  return list[0] ? { ...DEFAULT_SETTINGS, ...list[0], tiers: { ...DEFAULT_SETTINGS.tiers, ...list[0].tiers } } : DEFAULT_SETTINGS;
+// Saved settings laid over the defaults, so a missing key never breaks dispatch.
+export function mergeSettings(saved: Partial<Settings> | null | undefined): Settings {
+  return saved && Object.keys(saved).length > 0
+    ? { ...DEFAULT_SETTINGS, ...saved, tiers: { ...DEFAULT_SETTINGS.tiers, ...saved.tiers } }
+    : DEFAULT_SETTINGS;
 }
