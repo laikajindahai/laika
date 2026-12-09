@@ -18,7 +18,7 @@ export default class MapBoundary extends Component<{ children: ReactNode; classN
     if (this.state.failed) {
       return (
         <div
-          className={`flex items-center justify-center rounded-xl border border-stone-200 bg-stone-100 text-sm text-stone-600 ${this.props.className ?? "h-56 w-full"}`}
+          className={`flex items-center justify-center rounded-md border border-line bg-raised text-sm text-muted ${this.props.className ?? "h-56 w-full"}`}
         >
           Map unavailable
         </div>

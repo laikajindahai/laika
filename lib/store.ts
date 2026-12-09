@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { etaMinutes, VEHICLE_LABEL } from "./dispatch";
 import { buildSeed } from "./mockData";
 import { aiNeedsConfirm } from "./ai/merge";
@@ -998,5 +998,6 @@ export function useStore(): StoreData | null {
 
 export function useCases(): Case[] | null {
   const data = useStore();
-  return data ? rankCases(data.cases) : null;
+  // Memoized on the stored data, so the 2-second poll does not hand every consumer a new array.
+  return useMemo(() => (data ? rankCases(data.cases) : null), [data]);
 }

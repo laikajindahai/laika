@@ -2,10 +2,10 @@ import { WelcomeChoices } from "@/components/citizen/Welcome";
 
 export default function WelcomePage() {
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 p-5">
-      <header className="text-center">
-        <h1 className="text-4xl font-extrabold">🐾 PawAlert</h1>
-        <p className="mt-2 text-lg text-stone-700">Help for animals in distress, fast.</p>
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-8 px-5 py-10 pb-safe">
+      <header>
+        <p className="text-sm font-medium">PawAlert</p>
+        <h1 className="mt-6 text-2xl font-medium">Who are you today?</h1>
       </header>
       <WelcomeChoices />
     </main>

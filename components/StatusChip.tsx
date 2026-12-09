@@ -1,23 +1,20 @@
 import { STATUS_LABEL, type CaseStatus } from "@/lib/types";
+import Badge, { type Tone } from "@/components/ui/Badge";
 
-const TONE: Partial<Record<CaseStatus, string>> = {
-  offered: "bg-amber-100 text-amber-950",
-  unaccepted: "bg-red-100 text-red-900",
-  under_review: "bg-orange-100 text-orange-950",
-  flagged_fake: "bg-stone-300 text-stone-800",
-  accepted: "bg-sky-100 text-sky-950",
-  volunteer_assigned: "bg-sky-100 text-sky-950",
-  on_the_way: "bg-emerald-100 text-emerald-950",
-  arrived: "bg-emerald-100 text-emerald-950",
-  rescued: "bg-emerald-200 text-emerald-950",
-  closed: "bg-stone-200 text-stone-700",
+const TONE: Partial<Record<CaseStatus, Tone>> = {
+  offered: "high",
+  unaccepted: "critical",
+  under_review: "high",
+  flagged_fake: "low",
+  accepted: "watch",
+  volunteer_assigned: "watch",
+  on_the_way: "success",
+  arrived: "success",
+  rescued: "success",
+  closed: "low",
 };
 
-// The lifecycle status of a case as a small chip. Internal wording: citizens never see this.
+// The lifecycle status of a case. Internal wording: citizens never see this.
 export default function StatusChip({ status }: { status: CaseStatus }) {
-  return (
-    <span className={`rounded px-2 py-0.5 text-xs font-bold ${TONE[status] ?? "bg-stone-100 text-stone-800"}`}>
-      {STATUS_LABEL[status]}
-    </span>
-  );
+  return <Badge tone={TONE[status] ?? "neutral"}>{STATUS_LABEL[status]}</Badge>;
 }

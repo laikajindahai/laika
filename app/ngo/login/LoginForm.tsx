@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { checkNgoLogin } from "@/lib/accounts";
 import { ngoSession } from "@/lib/session";
 import { getSnapshotData } from "@/lib/store";
-import { INPUT } from "@/components/Field";
+import Button from "@/components/ui/Button";
+import { Field, Input } from "@/components/ui/Field";
 
 export default function LoginForm() {
   const router = useRouter();
@@ -16,47 +17,47 @@ export default function LoginForm() {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (busy) return;
     setBusy(true);
     setError("");
-    // The account lives in this browser, so the password is checked here. The server only issues the
-    // session cookie. Demo grade, not real authentication.
-    const org = await checkNgoLogin(getSnapshotData(), email, secret);
-    let ok = false;
-    if (org) {
-      ok = (
-        await fetch("/api/ngo/login", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ account: { id: org.id, name: org.name } }),
-        })
-      ).ok;
-      if (ok) ngoSession.set({ orgId: org.id, name: org.name });
-    }
-    if (ok) {
-      router.replace("/ngo");
-      router.refresh();
-    } else {
+    try {
+      // The account lives in this browser, so the password is checked here. The server only issues the
+      // session cookie. Demo grade, not real authentication.
+      const org = await checkNgoLogin(getSnapshotData(), email, secret);
+      let ok = false;
+      if (org) {
+        ok = (
+          await fetch("/api/ngo/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ account: { id: org.id, name: org.name } }),
+          })
+        ).ok;
+        if (ok) ngoSession.set({ orgId: org.id, name: org.name });
+      }
+      if (ok) {
+        router.replace("/ngo");
+        router.refresh();
+        return; // stay busy while the redirect happens
+      }
       setError("Email or password is not right.");
-      setBusy(false);
+    } catch {
+      setError("Could not log in. Try again.");
     }
+    setBusy(false);
   }
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-3">
-      <label htmlFor="email" className="text-sm font-semibold">
-        Registered email
-      </label>
-      <input id="email" type="email" autoFocus value={email} onChange={(e) => setEmail(e.target.value)} className={INPUT} />
-
-      <label htmlFor="secret" className="text-sm font-semibold">
-        Password
-      </label>
-      <input id="secret" type="password" value={secret} onChange={(e) => setSecret(e.target.value)} className={INPUT} />
-
-      {error && <p className="text-sm font-semibold text-red-700">{error}</p>}
-      <button disabled={busy || !secret || !email} className="rounded-lg bg-stone-950 py-2.5 font-bold text-white disabled:opacity-40">
-        Enter
-      </button>
+    <form onSubmit={submit} className="flex flex-col gap-4">
+      <Field label="Registered email" error={error || undefined}>
+        {(id, d) => <Input id={id} aria-describedby={d} aria-invalid={error ? true : undefined} type="email" autoComplete="email" autoFocus value={email} onChange={(e) => setEmail(e.target.value)} />}
+      </Field>
+      <Field label="Password">
+        {(id) => <Input id={id} type="password" autoComplete="current-password" value={secret} onChange={(e) => setSecret(e.target.value)} />}
+      </Field>
+      <Button type="submit" variant="primary" loading={busy} disabled={!secret || !email} block>
+        Log in
+      </Button>
     </form>
   );
 }

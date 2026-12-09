@@ -1,10 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { Send } from "lucide-react";
 import { sendMessage } from "@/lib/chat";
 import { useMessages } from "@/lib/messages";
 import { formatAgo, useNow } from "@/lib/useNow";
 import DemoBadge from "@/components/DemoBadge";
+import Button from "@/components/ui/Button";
+import Icon from "@/components/ui/Icon";
+import { Input } from "@/components/ui/Field";
 
 // A short message thread on a case. The citizen sees it on the tracker, the volunteer on their task.
 export default function MessageThread({
@@ -30,10 +34,6 @@ export default function MessageThread({
     setText("");
   }
 
-  const field = compact
-    ? "rounded-lg border border-stone-300 bg-white p-2.5 text-sm"
-    : "rounded-xl border-2 border-stone-500 bg-white p-3";
-
   return (
     <div>
       <div className="mb-2 flex items-center justify-between gap-2">
@@ -44,32 +44,32 @@ export default function MessageThread({
           {messages.map((m) => (
             <li
               key={m.id}
-              className={`max-w-[90%] rounded-xl p-3 text-sm ${
-                m.from === me ? "ml-auto bg-emerald-50" : "bg-stone-100"
-              }`}
+              className={`max-w-[90%] rounded-md border p-3 text-sm ${m.from === me ? "ml-auto border-line-strong bg-raised" : "border-line bg-surface"}`}
             >
-              <span className="font-bold">{m.from === me ? "You" : m.name}:</span> {m.text}
-              <span className="block text-xs text-stone-500">{formatAgo(m.createdAt, now)}</span>
+              <span className="font-medium">{m.from === me ? "You" : m.name}:</span> {m.text}
+              <span className="tnum block text-xs text-muted">{formatAgo(m.createdAt, now)}</span>
             </li>
           ))}
         </ul>
       )}
-      <div className="flex gap-2">
-        <input
+      <form
+        className="flex gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          send();
+        }}
+      >
+        <Input
           value={text}
           onChange={(e) => setText(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && send()}
           placeholder={placeholder}
-          className={`min-w-0 flex-1 ${field}`}
+          aria-label="Message"
+          className={`min-w-0 flex-1 ${compact ? "min-h-10" : ""}`}
         />
-        <button
-          onClick={send}
-          disabled={!text.trim()}
-          className="rounded-xl bg-stone-950 px-5 font-bold text-white disabled:opacity-40"
-        >
+        <Button type="submit" variant="primary" disabled={!text.trim()} icon={<Icon as={Send} />} aria-label="Send message">
           Send
-        </button>
-      </div>
+        </Button>
+      </form>
     </div>
   );
 }

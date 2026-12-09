@@ -1,9 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { memo, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import DemoBadge from "@/components/DemoBadge";
 import MapBoundary from "@/components/maps/MapBoundary";
+import Badge from "@/components/ui/Badge";
+import Button, { LinkButton } from "@/components/ui/Button";
+import EmptyState from "@/components/ui/EmptyState";
+import { Input, Select } from "@/components/ui/Field";
+import { cn } from "@/components/ui/cn";
 import {
   importListings,
   LISTING_TYPE_LABEL,
@@ -12,12 +17,13 @@ import {
   setListingHidden,
   useListings,
   type ImportResult,
+  type Listing,
   type ListingType,
 } from "@/lib/hospitals";
 
 const ListingsMap = dynamic(() => import("@/components/maps/ListingsMap"), {
   ssr: false,
-  loading: () => <div className="h-56 w-full animate-pulse rounded-xl bg-stone-200" />,
+  loading: () => <div className="h-56 w-full rounded-md bg-raised" />,
 });
 
 const PAGE = 30;
@@ -25,7 +31,7 @@ const PAGE = 30;
 function CopyNumber({ text }: { text: string }) {
   const [done, setDone] = useState(false);
   return (
-    <button
+    <Button
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(text);
@@ -35,12 +41,57 @@ function CopyNumber({ text }: { text: string }) {
           // clipboard blocked: the number is still on screen
         }
       }}
-      className="rounded-md border border-stone-400 px-3 py-2 text-sm font-bold hover:bg-stone-100"
     >
       {done ? "Copied" : "Copy number"}
-    </button>
+    </Button>
   );
 }
+
+function Check({ checked, onChange, children }: { checked: boolean; onChange: (v: boolean) => void; children: React.ReactNode }) {
+  return (
+    <label className="flex min-h-11 items-center gap-2 text-sm">
+      <input type="checkbox" className="h-4 w-4 accent-[#EDEDED]" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      {children}
+    </label>
+  );
+}
+
+const ListingCard = memo(function ListingCard({ l }: { l: Listing }) {
+  return (
+    <article className={cn("flex flex-col gap-2 rounded-md border border-line bg-surface p-4", l.hidden && "opacity-60")}>
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h3 className="text-sm font-medium leading-tight">{l.name}</h3>
+          <p className="text-sm text-muted">
+            {l.citywide ? "Citywide" : (l.area ?? "Area not listed")}
+            {l.pincode ? ` · ${l.pincode}` : ""}
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-col items-end gap-1">
+          <Badge dot={false}>{LISTING_TYPE_LABEL[l.type]}</Badge>
+          <Badge tone="watch">Unverified listing</Badge>
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center gap-2 text-sm">
+        {l.primaryPhone ? <span className="tnum">{l.phones.join(" · ")}</span> : <span className="text-muted">Phone not listed</span>}
+        {l.open24x7 && <Badge tone="success">Open 24x7 (confirmed)</Badge>}
+        {l.open24x7Claimed && <Badge dot={false}>24x7 claimed (unverified)</Badge>}
+        {l.sameNameAsAnother && <Badge dot={false}>Same name as another listing</Badge>}
+      </div>
+      <div className="mt-auto flex flex-wrap gap-2">
+        {l.primaryPhone && (
+          <>
+            <LinkButton href={listingTel(l.primaryPhone)} variant="primary">
+              Call
+            </LinkButton>
+            <CopyNumber text={l.primaryPhone} />
+          </>
+        )}
+        <Button onClick={() => setListingHidden(l.id, !l.hidden)}>{l.hidden ? "Show listing" : "Hide listing"}</Button>
+      </div>
+    </article>
+  );
+});
 
 // Directory listings imported from public sources. Unverified, not onboarded, never offered cases.
 export default function ListingsAdmin() {
@@ -50,11 +101,21 @@ export default function ListingsAdmin() {
   const [only24, setOnly24] = useState(false);
   const [hasPhone, setHasPhone] = useState(false);
   const [showHidden, setShowHidden] = useState(false);
+  const [text, setText] = useState("");
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(PAGE);
   const [result, setResult] = useState<ImportResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+
+  // The search runs 150 ms after the last keystroke.
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setQuery(text);
+      setLimit(PAGE);
+    }, 150);
+    return () => clearTimeout(t);
+  }, [text]);
 
   const zones = useMemo(() => [...new Set(listings.map((l) => l.zone).filter((z): z is string => Boolean(z)))].sort(), [listings]);
   const shown = useMemo(() => {
@@ -71,6 +132,7 @@ export default function ListingsAdmin() {
   const mapped = useMemo(() => shown.filter((l) => !l.hidden), [shown]);
 
   async function runImport() {
+    if (busy) return;
     setBusy(true);
     setErr("");
     try {
@@ -81,131 +143,102 @@ export default function ListingsAdmin() {
     setBusy(false);
   }
 
-  const sel = "rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm";
-
   return (
-    <section>
-      <div className="mb-1 flex flex-wrap items-center justify-between gap-3">
+    <section className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <h1 className="text-2xl font-extrabold">Contacts directory</h1>
+          <h1 className="text-xl">Contacts</h1>
           <DemoBadge note="Admin only" />
         </div>
-        <button
-          onClick={runImport}
-          disabled={busy}
-          className="rounded-lg border border-stone-400 bg-white px-4 py-2 text-sm font-bold hover:bg-stone-100 disabled:opacity-50"
-        >
-          {busy ? "Importing…" : "Import hospitals"}
-        </button>
+        <Button onClick={runImport} loading={busy}>
+          {busy ? "Importing" : "Import hospitals"}
+        </Button>
       </div>
-      <p className="mb-3 text-sm text-stone-600">
-        Listings come from public sources, are unverified, and these places are not onboarded partners.
-      </p>
+      <p className="text-sm text-muted">Listings come from public sources, are unverified, and these places are not onboarded partners.</p>
       {result && (
-        <p role="status" className="mb-3 rounded-lg bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-900">
+        <p role="status" className="tnum rounded-md border border-line bg-surface px-3 py-2 text-sm">
           Imported {result.imported}, updated {result.updated}, skipped {result.skipped} (already up to date).
         </p>
       )}
-      {err && <p className="mb-3 text-sm font-bold text-red-700">{err}</p>}
+      {err && (
+        <p role="alert" className="text-sm">
+          <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-critical align-middle" />
+          {err}
+        </p>
+      )}
 
       {listings.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-stone-300 p-8 text-center text-stone-500">
-          No listings yet. Press Import hospitals to load them.
-        </p>
+        <EmptyState
+          title="No listings yet. Import hospitals to load them."
+          action={
+            <Button variant="primary" onClick={runImport} loading={busy}>
+              Import hospitals
+            </Button>
+          }
+        />
       ) : (
         <>
-          <div className="mb-3 flex flex-wrap items-center gap-2">
-            <select aria-label="Listing type" value={type} onChange={(e) => (setType(e.target.value as ListingType | "all"), setLimit(PAGE))} className={sel}>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <Select
+              aria-label="Listing type"
+              className="sm:w-auto"
+              value={type}
+              onChange={(e) => (setType(e.target.value as ListingType | "all"), setLimit(PAGE))}
+            >
               <option value="all">All types</option>
               {LISTING_TYPES.map((t) => (
                 <option key={t} value={t}>
                   {LISTING_TYPE_LABEL[t]}
                 </option>
               ))}
-            </select>
-            <select aria-label="Zone" value={zone} onChange={(e) => (setZone(e.target.value), setLimit(PAGE))} className={sel}>
+            </Select>
+            <Select aria-label="Zone" className="sm:w-auto" value={zone} onChange={(e) => (setZone(e.target.value), setLimit(PAGE))}>
               <option value="all">All zones</option>
               {zones.map((z) => (
                 <option key={z} value={z}>
                   {z}
                 </option>
               ))}
-            </select>
-            <input
-              value={query}
-              onChange={(e) => (setQuery(e.target.value), setLimit(PAGE))}
+            </Select>
+            <Input
+              type="search"
+              aria-label="Search listings"
+              value={text}
+              onChange={(e) => setText(e.target.value)}
               placeholder="Search name, area or pincode"
-              className="min-w-56 flex-1 rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm"
+              className="min-w-56 flex-1"
             />
-            <label className="flex items-center gap-1.5 text-sm">
-              <input type="checkbox" checked={only24} onChange={(e) => setOnly24(e.target.checked)} /> Open 24x7 (confirmed)
-            </label>
-            <label className="flex items-center gap-1.5 text-sm">
-              <input type="checkbox" checked={hasPhone} onChange={(e) => setHasPhone(e.target.checked)} /> Has phone
-            </label>
-            <label className="flex items-center gap-1.5 text-sm">
-              <input type="checkbox" checked={showHidden} onChange={(e) => setShowHidden(e.target.checked)} /> Show hidden
-            </label>
+            <Check checked={only24} onChange={(v) => (setOnly24(v), setLimit(PAGE))}>
+              Open 24x7 (confirmed)
+            </Check>
+            <Check checked={hasPhone} onChange={(v) => (setHasPhone(v), setLimit(PAGE))}>
+              Has phone
+            </Check>
+            <Check checked={showHidden} onChange={(v) => (setShowHidden(v), setLimit(PAGE))}>
+              Show hidden
+            </Check>
           </div>
 
-          <div className="mb-4">
-            <MapBoundary>
+          <div>
+            <MapBoundary className="h-56 w-full">
               <ListingsMap listings={mapped} />
             </MapBoundary>
-            <p className="mt-1 text-xs text-stone-500">
-              {mapped.filter((l) => !l.citywide).length} pins. Citywide listings have no pin.
-            </p>
+            <p className="tnum mt-1 text-xs text-muted">{mapped.filter((l) => !l.citywide).length} pins. Citywide listings have no pin.</p>
           </div>
 
-          <p className="mb-2 text-sm text-stone-600">
+          <p className="tnum text-sm text-muted">
             Showing {Math.min(limit, shown.length)} of {shown.length}
           </p>
           <div className="grid gap-3 md:grid-cols-2">
             {shown.slice(0, limit).map((l) => (
-              <article key={l.id} className={`flex flex-col gap-2 rounded-xl border border-stone-200 bg-white p-4 ${l.hidden ? "opacity-60" : ""}`}>
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <h3 className="font-extrabold leading-tight">{l.name}</h3>
-                    <p className="text-sm text-stone-600">
-                      {l.citywide ? "Citywide" : l.area ?? "Area not listed"}
-                      {l.pincode ? ` · ${l.pincode}` : ""}
-                    </p>
-                  </div>
-                  <div className="flex shrink-0 flex-col items-end gap-1">
-                    <span className="rounded-full bg-stone-900 px-2.5 py-1 text-xs font-bold text-white">{LISTING_TYPE_LABEL[l.type]}</span>
-                    <span className="rounded-full bg-amber-200 px-2 py-0.5 text-[11px] font-bold text-amber-950">Unverified listing</span>
-                  </div>
-                </div>
-                <p className="text-sm">
-                  {l.primaryPhone ? <span className="font-mono">{l.phones.join(" · ")}</span> : <span className="text-stone-500">Phone not listed</span>}
-                  {l.open24x7 && <span className="ml-2 rounded bg-emerald-100 px-1.5 py-0.5 text-xs font-bold text-emerald-900">Open 24x7 (confirmed)</span>}
-                  {l.open24x7Claimed && <span className="ml-2 rounded bg-stone-100 px-1.5 py-0.5 text-xs text-stone-700">24x7 claimed (unverified)</span>}
-                  {l.sameNameAsAnother && <span className="ml-2 rounded bg-stone-100 px-1.5 py-0.5 text-xs text-stone-700">Same name as another listing</span>}
-                </p>
-                <div className="mt-auto flex flex-wrap gap-2">
-                  {l.primaryPhone && (
-                    <>
-                      <a href={listingTel(l.primaryPhone)} className="rounded-md bg-stone-950 px-4 py-2 text-sm font-bold text-white">
-                        Call
-                      </a>
-                      <CopyNumber text={l.primaryPhone} />
-                    </>
-                  )}
-                  <button
-                    onClick={() => setListingHidden(l.id, !l.hidden)}
-                    className="rounded-md border border-stone-400 px-3 py-2 text-sm font-bold hover:bg-stone-100"
-                  >
-                    {l.hidden ? "Show listing" : "Hide listing"}
-                  </button>
-                </div>
-              </article>
+              <ListingCard key={l.id} l={l} />
             ))}
           </div>
-          {shown.length === 0 && <p className="py-8 text-center text-stone-500">No listings match.</p>}
+          {shown.length === 0 && <EmptyState title="No listings match." />}
           {shown.length > limit && (
-            <button onClick={() => setLimit(limit + PAGE)} className="mx-auto mt-4 block rounded-lg border border-stone-400 px-5 py-2 text-sm font-bold hover:bg-stone-100">
+            <Button className="mx-auto" onClick={() => setLimit(limit + PAGE)}>
               Show more
-            </button>
+            </Button>
           )}
         </>
       )}

@@ -47,7 +47,7 @@ export default function ListingsMap({ listings }: { listings: Listing[] }) {
         radius: 5,
         color: "#ffffff",
         weight: 1,
-        fillColor: "#78716c",
+        fillColor: "#8c8c8c",
         fillOpacity: 0.9,
       })
         .bindTooltip(l.name)
@@ -72,6 +72,6 @@ export default function ListingsMap({ listings }: { listings: Listing[] }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mounted, key]);
 
-  if (!mounted) return <div className="h-56 w-full animate-pulse rounded-xl bg-stone-200" />;
-  return <div ref={box} className="z-0 h-56 w-full rounded-xl border border-stone-200" />;
+  if (!mounted) return <div className="h-56 w-full rounded-md bg-raised" />;
+  return <div ref={box} className="z-0 h-56 w-full rounded-md border border-line" />;
 }

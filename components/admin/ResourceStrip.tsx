@@ -1,6 +1,7 @@
 import type { Plan } from "@/lib/allocator";
 
-// The platform-wide resource view: how stretched the whole network is right now.
+// The platform-wide resource view: how stretched the whole network is right now. Secondary, so the
+// Overview keeps it behind a collapsed section.
 export default function ResourceStrip({
   activeCases,
   plan,
@@ -14,20 +15,20 @@ export default function ResourceStrip({
 }) {
   const items = [
     { label: "Active cases", value: String(activeCases) },
-    { label: "Offered, no organization yet", value: String(waitingForNgo), warn: waitingForNgo > 0 },
-    { label: "Unaccepted", value: String(unaccepted), warn: unaccepted > 0 },
+    { label: "Offered, no organization yet", value: String(waitingForNgo) },
+    { label: "Unaccepted", value: String(unaccepted) },
     { label: "Volunteers free / busy", value: plan ? `${plan.free.length} / ${plan.busy.length}` : "–" },
-    { label: "Kennels free (all organizations)", value: plan ? String(plan.kennelsFree) : "–" },
-    { label: "Waiting for a volunteer", value: plan ? String(plan.waiting.length) : "–", warn: (plan?.waiting.length ?? 0) > 0 },
+    { label: "Kennels free", value: plan ? String(plan.kennelsFree) : "–" },
+    { label: "Waiting for a volunteer", value: plan ? String(plan.waiting.length) : "–" },
   ];
   return (
-    <div className="grid grid-cols-2 divide-stone-200 rounded-xl border border-stone-200 bg-white sm:grid-cols-3 lg:grid-cols-6 lg:divide-x">
+    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-3 lg:grid-cols-6">
       {items.map((i) => (
-        <div key={i.label} className="px-4 py-3">
-          <p className={`text-xl font-extrabold ${i.warn ? "text-amber-700" : ""}`}>{i.value}</p>
-          <p className="text-xs text-stone-500">{i.label}</p>
+        <div key={i.label} className="bg-surface px-3 py-2.5">
+          <dd className="tnum text-base text-fg">{i.value}</dd>
+          <dt className="text-xs text-muted">{i.label}</dt>
         </div>
       ))}
-    </div>
+    </dl>
   );
 }

@@ -1,10 +1,12 @@
 "use client";
 
 import { Suspense, useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { detectSpecies, questionsFor, triage, SPECIES_EMOJI } from "@/lib/triage";
-import { addReport, getSnapshotData, mergeReport, type NewReport } from "@/lib/store";
+import { Camera, Image as ImageIcon } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { detectSpecies, questionsFor, triage } from "@/lib/triage";
+import { addReport, getSnapshotData, mergeReport, useStore, type NewReport } from "@/lib/store";
+import { getScript } from "@/lib/firstAid";
+import { citizenLabel } from "@/lib/types";
 import { findDuplicate, fingerprintFile } from "@/lib/duplicates";
 import { addMyReport } from "@/lib/myReports";
 import { aiEnabled, fetchAiAssess, fetchAiQuestions } from "@/lib/ai/client";
@@ -14,15 +16,50 @@ import { useVoiceField } from "@/lib/useSpeech";
 import ChatIntake, { type ChatData } from "@/components/citizen/ChatIntake";
 import { MicButton, VoicePanel } from "@/components/citizen/Voice";
 import LocationBlock from "@/components/citizen/LocationBlock";
+import BackButton from "@/components/ui/BackButton";
+import Button, { LinkButton } from "@/components/ui/Button";
+import Card, { SectionTitle } from "@/components/ui/Card";
+import Chip from "@/components/ui/Chip";
+import { Dot } from "@/components/ui/Badge";
+import { Field, Input, Textarea } from "@/components/ui/Field";
+import Icon from "@/components/ui/Icon";
+import Skeleton from "@/components/ui/Skeleton";
+import Stepper from "@/components/ui/Stepper";
 
-type Step = "form" | "looking" | "questions" | "analyzing" | "duplicate";
+type Step = "form" | "looking" | "questions" | "analyzing" | "duplicate" | "done";
 type Mode = "form" | "chat";
 
 // Which follow-up question ids the chat's "moving or in danger" answer can fill.
 const MOVE_IDS = new Set(["mobile", "stand", "fly"]);
 const DANGER_IDS = new Set(["danger", "road"]);
 
-const BTN = "w-full rounded-2xl p-5 text-xl font-extrabold";
+// Presented as: Photo, Details, Location (the form screens), Questions, Review (sending, then done).
+const STEPS = ["Photo", "Details", "Location", "Questions", "Review"];
+const DRAFT_KEY = "pawalert.report.draft.v1";
+const ANSWER = "w-full min-h-14 justify-start px-5 text-base";
+
+// Shows the chosen photo. The object URL is made and released in the effect, never kept in state.
+function PhotoPreview({ file }: { file: File }) {
+  const ref = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    const url = URL.createObjectURL(file);
+    if (ref.current) ref.current.src = url;
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img ref={ref} alt="The photo you chose" width={400} height={300} decoding="async" className="h-56 w-full rounded-md border border-line object-cover" />
+  );
+}
+
+// Fixed bar at the bottom of the screen with the one primary action.
+function StickyBar({ children }: { children: React.ReactNode }) {
+  return <div className="sticky bottom-0 z-10 flex gap-3 border-t border-line bg-bg px-5 pt-3 pb-safe">{children}</div>;
+}
+
+function Panel({ children }: { children: React.ReactNode }) {
+  return <div className="flex flex-col gap-4 p-5">{children}</div>;
+}
 
 // Small JPEG thumbnail so lists can show the photo without filling localStorage.
 async function makeThumb(file: File): Promise<string | undefined> {
@@ -67,9 +104,14 @@ function parseLatLng(text: string): { lat: number; lng: number } | null {
 }
 
 function ReportFlow() {
-  const router = useRouter();
   const sos = useSearchParams().get("sos") === "1";
   const [step, setStep] = useState<Step>("form");
+  const [formStep, setFormStep] = useState<1 | 2 | 3>(1);
+  const [error, setError] = useState("");
+  const [dragging, setDragging] = useState(false);
+  const submitting = useRef(false);
+  const draftReady = useRef(false);
+  const store = useStore();
   const [file, setFile] = useState<File | null>(null);
   const [description, setDescription] = useState("");
   const [landmark, setLandmark] = useState("");
@@ -96,15 +138,34 @@ function ReportFlow() {
   const questions = questionsFor(species);
   const demoPoint = parseLatLng(demoLoc);
 
-  // 2-second "AI analyzing" screen, then on to the tracker (or the duplicate message).
+  // Restore the saved draft (description and landmark) once, then save every change. Never blocks submit.
+  useEffect(() => {
+    try {
+      const d = JSON.parse(window.localStorage.getItem(DRAFT_KEY) ?? "null");
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (d && typeof d.description === "string") setDescription(d.description);
+      if (d && typeof d.landmark === "string") setLandmark(d.landmark);
+    } catch {
+      // storage blocked or bad data: start empty
+    }
+    draftReady.current = true;
+  }, []);
+  useEffect(() => {
+    if (!draftReady.current || submitting.current) return;
+    try {
+      if (!description && !landmark) window.localStorage.removeItem(DRAFT_KEY);
+      else window.localStorage.setItem(DRAFT_KEY, JSON.stringify({ description, landmark }));
+    } catch {
+      // ignore
+    }
+  }, [description, landmark]);
+
+  // A short "sending" screen, then the success screen (or the duplicate message).
   useEffect(() => {
     if (step !== "analyzing" || !outcome) return;
-    const t = setTimeout(() => {
-      if (outcome.merged) setStep("duplicate");
-      else router.push(`/track/${outcome.caseId}`);
-    }, 2000);
+    const t = setTimeout(() => setStep(outcome.merged ? "duplicate" : "done"), 2000);
     return () => clearTimeout(t);
-  }, [step, outcome, router]);
+  }, [step, outcome]);
 
   interface Submission {
     description: string;
@@ -119,7 +180,25 @@ function ReportFlow() {
 
   // One pipeline for both the form and the chat: duplicate check, then triage, then save.
   async function submit(p: Submission) {
+    if (submitting.current) return; // no double submit
+    submitting.current = true;
+    setError("");
     setStep("analyzing");
+    try {
+      await runSubmit(p);
+      try {
+        window.localStorage.removeItem(DRAFT_KEY);
+      } catch {
+        // ignore
+      }
+    } catch {
+      submitting.current = false;
+      setStep("form");
+      setError("Something went wrong. Your details are still here. Please try again.");
+    }
+  }
+
+  async function runSubmit(p: Submission) {
     const location = { lat: p.point?.lat, lng: p.point?.lng, landmark: p.landmark.trim() };
     const [photoThumb, fingerprint] = p.file
       ? await Promise.all([makeThumb(p.file), fingerprintFile(p.file)])
@@ -252,37 +331,81 @@ function ReportFlow() {
 
   if (step === "analyzing") {
     return (
-      <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
-        <div className="h-16 w-16 animate-spin rounded-full border-8 border-stone-300 border-t-stone-950" />
-        <p className="text-2xl font-extrabold">AI analyzing…</p>
-        <p className="text-stone-700">Checking animal, injury and location</p>
-      </div>
+      <Panel>
+        <Stepper steps={STEPS} current={5} />
+        <div role="status" className="flex flex-1 flex-col items-start gap-2 py-8">
+          <p className="animate-pulse-soft text-xl font-medium">Sending your report</p>
+          <p className="text-sm text-muted">Checking the animal and the location.</p>
+        </div>
+      </Panel>
     );
   }
 
   if (step === "duplicate" && outcome) {
     return (
-      <div className="flex flex-col gap-4 p-5">
-        <p className="rounded-2xl border-2 border-emerald-700 bg-emerald-50 p-5 text-2xl font-extrabold text-emerald-950">
-          This animal is already being handled.
-        </p>
-        <p className="text-lg">Your photo and note were added to the existing report.</p>
-        <Link href={`/track/${outcome.caseId}`} className={`${BTN} block bg-stone-950 text-center text-white`}>
-          Track it
-        </Link>
-      </div>
+      <Panel>
+        <Stepper steps={STEPS} current={5} />
+        <Card>
+          <h2 className="text-xl font-medium">This animal is already being handled.</h2>
+          <p className="mt-1 text-sm text-muted">Your photo and note were added to the existing report.</p>
+        </Card>
+        <LinkButton href={`/track/${outcome.caseId}`} variant="primary" block className="min-h-14 text-base">
+          Track this report
+        </LinkButton>
+      </Panel>
+    );
+  }
+
+  if (step === "done" && outcome) {
+    const c = store?.cases.find((x) => x.id === outcome.caseId);
+    const script = c ? getScript(c.firstAidScriptId) : null;
+    return (
+      <>
+        <Panel>
+          <Stepper steps={STEPS} current={5} />
+          <section>
+            <h2 className="text-2xl font-medium">Report received</h2>
+            <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+              <dt className="text-muted">Case ID</dt>
+              <dd className="tnum">{outcome.caseId}</dd>
+              <dt className="text-muted">Status</dt>
+              <dd className="flex items-center gap-2">
+                <Dot tone="watch" />
+                {c ? citizenLabel(c.status) : "Received"}
+              </dd>
+            </dl>
+          </section>
+          {script && (
+            <Card raised>
+              <SectionTitle>While you wait</SectionTitle>
+              <h3 className="mt-1 text-base font-medium">{script.title}</h3>
+              <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm">
+                {script.steps.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ol>
+              <p className="mt-3 text-sm font-medium">{script.avoid}</p>
+            </Card>
+          )}
+        </Panel>
+        <StickyBar>
+          <LinkButton href={`/track/${outcome.caseId}`} variant="primary" block className="min-h-12 text-base">
+            Track this report
+          </LinkButton>
+        </StickyBar>
+      </>
     );
   }
 
   if (step === "looking") {
     return (
-      <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
-        <div className="h-16 w-16 animate-spin rounded-full border-8 border-stone-300 border-t-stone-950" />
-        <p className="text-2xl font-extrabold">Looking at the photo...</p>
-        <button onClick={skipLooking} className="text-sm font-bold text-stone-700 underline">
-          Skip, ask me the usual questions
-        </button>
-      </div>
+      <Panel>
+        <Stepper steps={STEPS} current={4} />
+        <div role="status" className="flex flex-col items-start gap-4 py-8">
+          <p className="animate-pulse-soft text-xl font-medium">Looking at the photo...</p>
+          <Button onClick={skipLooking}>Skip, ask me the usual questions</Button>
+        </div>
+      </Panel>
     );
   }
 
@@ -290,74 +413,86 @@ function ReportFlow() {
     const q = aiQs[qIndex];
     const opts = q.type === "yes_no" ? ["Yes", "No", "Not sure"] : (q.options ?? []);
     return (
-      <div className="flex flex-col gap-4 p-5">
-        <p className="text-sm font-bold text-stone-600">
+      <Panel>
+        <Stepper steps={STEPS} current={4} />
+        <p className="text-sm text-muted tnum">
           Question {qIndex + 1} of {aiQs.length}
         </p>
-        <h2 className="text-3xl font-extrabold">{q.text}</h2>
+        <h2 className="text-2xl font-medium">{q.text}</h2>
         {q.type === "text" ? (
-          <>
-            <input
-              value={textAnswer}
-              onChange={(e) => setTextAnswer(e.target.value)}
-              aria-label="Your answer"
-              className="rounded-2xl border-2 border-stone-500 bg-white p-4 text-lg"
-            />
-            <button onClick={() => answerAi(textAnswer.trim() || "No answer")} className={`${BTN} bg-stone-950 text-white`}>
+          <form
+            className="flex flex-col gap-3"
+            onSubmit={(e) => {
+              e.preventDefault();
+              answerAi(textAnswer.trim() || "No answer");
+            }}
+          >
+            <Input value={textAnswer} onChange={(e) => setTextAnswer(e.target.value)} aria-label="Your answer" />
+            <Button type="submit" variant="primary" block className="min-h-12">
               Next
-            </button>
-          </>
+            </Button>
+          </form>
         ) : (
-          opts.map((o) => (
-            <button key={o} onClick={() => answerAi(o)} className={`${BTN} border-2 border-stone-950 bg-white`}>
-              {o}
-            </button>
-          ))
+          <div className="flex flex-col gap-2">
+            {opts.map((o) => (
+              <Chip key={o} onClick={() => answerAi(o)} className={ANSWER}>
+                {o}
+              </Chip>
+            ))}
+          </div>
         )}
-      </div>
+      </Panel>
     );
   }
 
   if (step === "questions") {
     const q = questions[qIndex];
     return (
-      <div className="flex flex-col gap-4 p-5">
-        <p className="text-sm font-bold text-stone-600">
-          {SPECIES_EMOJI[species]} Question {qIndex + 1} of {questions.length}
+      <Panel>
+        <Stepper steps={STEPS} current={4} />
+        <p className="text-sm text-muted tnum">
+          Question {qIndex + 1} of {questions.length}
         </p>
-        <h2 className="text-3xl font-extrabold">{q.text}</h2>
-        {q.options.map((o) => (
-          <button
-            key={o.value}
-            onClick={() => answer(q.id, o.value)}
-            className={`${BTN} border-2 border-stone-950 bg-white`}
-          >
-            {o.label}
-          </button>
-        ))}
-      </div>
+        <h2 className="text-2xl font-medium">{q.text}</h2>
+        <div className="flex flex-col gap-2">
+          {q.options.map((o) => (
+            <Chip key={o.value} onClick={() => answer(q.id, o.value)} className={ANSWER}>
+              {o.label}
+            </Chip>
+          ))}
+        </div>
+      </Panel>
     );
   }
 
   const canContinue = Boolean(file) || description.trim().length > 0;
 
+  const sosNote = sos && (
+    <p className="flex items-center gap-2 rounded-md border border-line-strong bg-surface p-3 text-sm">
+      <Dot tone="critical" />
+      SOS: this goes to the top of the queue.
+    </p>
+  );
+
+  const errorNote = error && (
+    <p role="alert" className="rounded-md border border-critical p-3 text-sm">
+      {error}
+    </p>
+  );
+
   const toggle = (
-    <div className="flex gap-2 px-5 pt-3">
+    <div className="flex gap-2" role="group" aria-label="How to report">
       {(["form", "chat"] as const).map((m) => (
-        <button
+        <Chip
           key={m}
-          type="button"
-          aria-pressed={mode === m}
+          selected={mode === m}
           onClick={() => {
             voice.stop();
             setMode(m);
           }}
-          className={`flex-1 rounded-2xl border-2 border-stone-950 py-3 text-lg font-extrabold ${
-            mode === m ? "bg-stone-950 text-white" : "bg-white"
-          }`}
         >
           {m === "form" ? "Form" : "Chat"}
-        </button>
+        </Chip>
       ))}
     </div>
   );
@@ -365,85 +500,122 @@ function ReportFlow() {
   if (mode === "chat") {
     return (
       <div className="flex flex-1 flex-col">
-        {toggle}
-        {sos && (
-          <p className="mx-5 mt-3 rounded-xl bg-red-700 p-3 font-bold text-white">SOS: this goes to the top of the queue.</p>
-        )}
+        <div className="flex flex-col gap-3 px-5 pt-3">
+          {toggle}
+          {sosNote}
+          {errorNote}
+        </div>
         <ChatIntake lang={lang} onLang={setLang} onSubmit={onChatSubmit} />
       </div>
     );
   }
 
+  function pickFile(f: File | undefined | null) {
+    if (f && f.type.startsWith("image/")) setFile(f);
+  }
+
   return (
     <>
-    {toggle}
-    <div className="flex flex-col gap-4 p-5">
-      {sos && (
-        <p className="rounded-xl bg-red-700 p-3 font-bold text-white">SOS: this goes to the top of the queue.</p>
-      )}
+      <div className="flex flex-1 flex-col gap-5 p-5">
+        {formStep === 1 && toggle}
+        <Stepper steps={STEPS} current={formStep} />
+        {sosNote}
+        {errorNote}
 
-      <label className="flex cursor-pointer flex-col items-center gap-1 rounded-2xl border-4 border-dashed border-stone-500 bg-white p-6 text-center">
-        <span className="text-4xl">📷</span>
-        <span className="text-xl font-extrabold">{file ? file.name : "Add a photo"}</span>
-        <input
-          type="file"
-          accept="image/*"
-          capture="environment"
-          className="hidden"
-          onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-        />
-      </label>
+        {formStep === 1 && (
+          <section className="flex flex-col gap-3">
+            <h2 className="text-xl font-medium">Add a photo</h2>
+            {file && <PhotoPreview file={file} />}
+            <label
+              onDragOver={(e) => {
+                e.preventDefault();
+                setDragging(true);
+              }}
+              onDragLeave={() => setDragging(false)}
+              onDrop={(e) => {
+                e.preventDefault();
+                setDragging(false);
+                pickFile(e.dataTransfer.files?.[0]);
+              }}
+              className={`flex min-h-40 cursor-pointer flex-col items-center justify-center gap-2 rounded-md border border-dashed p-6 text-center transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-fg ${
+                dragging ? "border-fg bg-raised" : "border-line-strong bg-surface hover:border-muted"
+              }`}
+            >
+              <span className="text-muted">
+                <Icon as={ImageIcon} size={20} />
+              </span>
+              <span className="text-base">{file ? "Choose a different photo" : "Drop a photo here or choose one"}</span>
+              {file && <span className="max-w-full truncate text-xs text-muted">{file.name}</span>}
+              <input type="file" accept="image/*" className="sr-only" onChange={(e) => pickFile(e.target.files?.[0])} />
+            </label>
+            <label className="inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-md border border-line-strong bg-raised px-4 text-base transition-colors duration-150 hover:border-muted has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-fg">
+              <Icon as={Camera} />
+              Take a photo
+              <input type="file" accept="image/*" capture="environment" className="sr-only" onChange={(e) => pickFile(e.target.files?.[0])} />
+            </label>
+            <p className="text-xs text-muted">No account needed.</p>
+          </section>
+        )}
 
-      <div className="flex items-start gap-2">
-        <textarea
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          rows={3}
-          placeholder="What do you see?"
-          className="min-w-0 flex-1 rounded-2xl border-2 border-stone-500 bg-white p-4 text-lg"
-        />
-        <MicButton v={voice} />
+        {formStep === 2 && (
+          <section className="flex flex-col gap-4">
+            <h2 className="text-xl font-medium">What do you see?</h2>
+            <Field label="Description" hint="Demo tip: mention dog, cow, kitten, bird or snake.">
+              {(id, d) => <Textarea id={id} aria-describedby={d} value={description} onChange={(e) => setDescription(e.target.value)} rows={4} />}
+            </Field>
+            <div className="flex items-center gap-3">
+              <MicButton v={voice} />
+              <p className="text-sm text-muted">Or speak. Voice is optional.</p>
+            </div>
+            <VoicePanel v={voice} lang={lang} onLang={setLang} />
+            <Field label="Your name (optional)">
+              {(id) => <Input id={id} value={reporterName} onChange={(e) => setReporterName(e.target.value)} autoComplete="off" />}
+            </Field>
+            <Field label="Your phone (optional)" hint="Shared with the rescuer only after they accept.">
+              {(id, d) => <Input id={id} aria-describedby={d} value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" inputMode="tel" />}
+            </Field>
+          </section>
+        )}
+
+        {formStep === 3 && (
+          <section className="flex flex-col gap-4">
+            <h2 className="text-xl font-medium">Where is it?</h2>
+            <LocationBlock
+              geo={geo}
+              setGeo={setGeo}
+              landmark={landmark}
+              setLandmark={setLandmark}
+              demoLoc={demoLoc}
+              setDemoLoc={setDemoLoc}
+              demoPoint={demoPoint}
+            />
+            {!canContinue && <p className="text-sm text-muted">Add a photo or a few words to continue.</p>}
+          </section>
+        )}
       </div>
-      <VoicePanel v={voice} lang={lang} onLang={setLang} />
 
-      <LocationBlock
-        geo={geo}
-        setGeo={setGeo}
-        landmark={landmark}
-        setLandmark={setLandmark}
-        demoLoc={demoLoc}
-        setDemoLoc={setDemoLoc}
-        demoPoint={demoPoint}
-      />
-
-      <input
-        value={reporterName}
-        onChange={(e) => setReporterName(e.target.value)}
-        autoComplete="off"
-        placeholder="Your name (optional)"
-        className="rounded-2xl border-2 border-stone-500 bg-white p-4 text-lg"
-      />
-      <input
-        value={phone}
-        onChange={(e) => setPhone(e.target.value)}
-        type="tel"
-        inputMode="tel"
-        placeholder="Your phone (optional)"
-        className="rounded-2xl border-2 border-stone-500 bg-white p-4 text-lg"
-      />
-      <p className="-mt-2 text-sm text-stone-600">Your name and phone are shared with the rescuer only after they accept.</p>
-
-      <button
-        disabled={!canContinue}
-        onClick={() => void startQuestions({ description, file })}
-        className={`${BTN} bg-stone-950 text-white disabled:opacity-40`}
-      >
-        Continue
-      </button>
-      <p className="text-center text-xs text-stone-600">
-        No account needed. Demo tip: mention dog, cow, kitten, bird or snake.
-      </p>
-    </div>
+      <StickyBar>
+        {formStep > 1 && (
+          <Button onClick={() => setFormStep((formStep - 1) as 1 | 2)} className="min-h-12">
+            Back
+          </Button>
+        )}
+        {formStep < 3 ? (
+          <Button variant="primary" block className="min-h-12 flex-1 text-base" onClick={() => setFormStep((formStep + 1) as 2 | 3)}>
+            {formStep === 1 && !file ? "Continue without a photo" : "Next"}
+          </Button>
+        ) : (
+          <Button
+            variant="primary"
+            block
+            className="min-h-12 flex-1 text-base"
+            disabled={!canContinue}
+            onClick={() => void startQuestions({ description, file })}
+          >
+            Continue
+          </Button>
+        )}
+      </StickyBar>
     </>
   );
 }
@@ -451,10 +623,23 @@ function ReportFlow() {
 export default function ReportPage() {
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col">
-      <h1 className="px-5 pt-5 text-2xl font-extrabold">Report an animal</h1>
-      <Suspense>
+      <div className="px-5">
+        <BackButton fallback="/" label="Home" />
+        <h1 className="text-2xl font-medium">Report an animal</h1>
+      </div>
+      <Suspense fallback={<ReportSkeleton />}>
         <ReportFlow />
       </Suspense>
     </main>
+  );
+}
+
+function ReportSkeleton() {
+  return (
+    <div role="status" aria-label="Loading" className="flex flex-col gap-4 p-5">
+      <Skeleton className="h-8 w-full" />
+      <Skeleton className="h-40 w-full" />
+      <Skeleton className="h-12 w-full" />
+    </div>
   );
 }

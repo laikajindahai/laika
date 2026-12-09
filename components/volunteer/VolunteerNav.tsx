@@ -1,41 +1,48 @@
 "use client";
 
+import { Bell, ClipboardList, LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { volunteerSession } from "@/lib/session";
 import { useVolunteer } from "@/lib/useVolunteer";
 import BellMenu from "@/components/notifications/BellMenu";
-import NavBar from "@/components/NavBar";
+import AppShell from "@/components/ui/AppShell";
+import Button from "@/components/ui/Button";
+import Icon from "@/components/ui/Icon";
+import type { NavItem } from "@/components/ui/Sidebar";
 
-// Navigation for volunteers. It only links inside the volunteer area.
-export default function VolunteerNav() {
+const ITEMS: NavItem[] = [
+  { href: "/volunteer", label: "My task", icon: ClipboardList, exact: true },
+  { href: "/volunteer/notifications", label: "Notifications", icon: Bell },
+];
+
+// Shell for volunteers. It only links inside the volunteer area.
+export default function VolunteerShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const { me } = useVolunteer();
-
   async function logout() {
     await fetch("/api/volunteer/logout", { method: "POST" });
     volunteerSession.set(null);
     router.replace("/volunteer/login");
     router.refresh();
   }
-
   return (
-    <NavBar
+    <AppShell
       brand="PawAlert"
       tag="Volunteer"
       home="/volunteer"
-      links={[
-        { href: "/volunteer", label: "My task", exact: true },
-        { href: "/volunteer/notifications", label: "Notifications" },
-      ]}
+      items={ITEMS}
+      title={me && <span className="truncate">{me.name}</span>}
+      actions={
+        <>
+          <BellMenu audience="volunteer" />
+          <Button variant="ghost" onClick={logout} icon={<Icon as={LogOut} />}>
+            <span className="hidden sm:inline">Log out</span>
+            <span className="sr-only sm:hidden">Log out</span>
+          </Button>
+        </>
+      }
     >
-      <BellMenu audience="volunteer" />
-      {me && <span className="text-sm font-semibold text-stone-700">{me.name}</span>}
-      <button
-        onClick={logout}
-        className="rounded-md border border-stone-400 px-3 py-1.5 text-sm font-semibold hover:bg-stone-100"
-      >
-        Log out
-      </button>
-    </NavBar>
+      {children}
+    </AppShell>
   );
 }

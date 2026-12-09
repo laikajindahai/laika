@@ -1,54 +1,55 @@
-// Small form helpers shared by the registration pages.
+import { controlClass } from "@/components/ui/Field";
+import { useId } from "react";
+import Chip from "@/components/ui/Chip";
 
-export const INPUT = "w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-base";
+// Small form helpers shared by the registration pages. Thin wrappers over components/ui.
+export const INPUT = controlClass();
 
-export function Field({
-  label,
-  error,
-  children,
-  hint,
-}: {
-  label: string;
-  error?: string;
-  hint?: string;
-  children: React.ReactNode;
-}) {
+// A <label> for a single input, select or textarea. With `group` (chip rows and other button sets) it is a
+// labelled group instead, because a <label> around buttons would rename the first button.
+export function Field({ label, error, children, hint, group }: { label: string; error?: string; hint?: string; children: React.ReactNode; group?: boolean }) {
+  const id = useId();
+  const note = (
+    <>
+      {hint && !error && <span className="text-xs text-muted">{hint}</span>}
+      {error && (
+        <span role="alert" className="text-xs">
+          <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-critical align-middle" />
+          {error}
+        </span>
+      )}
+    </>
+  );
+  if (group) {
+    return (
+      <div role="group" aria-labelledby={id} className="flex flex-col gap-1.5">
+        <span id={id} className="text-sm font-medium">
+          {label}
+        </span>
+        {children}
+        {note}
+      </div>
+    );
+  }
   return (
-    <div className="flex flex-col gap-1">
-      <span className="text-sm font-semibold">{label}</span>
+    <label className="flex flex-col gap-1.5">
+      <span className="text-sm font-medium">{label}</span>
       {children}
-      {hint && !error && <span className="text-xs text-stone-500">{hint}</span>}
-      {error && <span className="text-xs font-bold text-red-700">{error}</span>}
-    </div>
+      {note}
+    </label>
   );
 }
 
 // Multi-select as toggle chips.
-export function Chips({
-  options,
-  value,
-  onChange,
-}: {
-  options: readonly string[];
-  value: string[];
-  onChange: (next: string[]) => void;
-}) {
+export function Chips({ options, value, onChange }: { options: readonly string[]; value: string[]; onChange: (next: string[]) => void }) {
   return (
     <div className="flex flex-wrap gap-2">
       {options.map((o) => {
         const on = value.includes(o);
         return (
-          <button
-            type="button"
-            key={o}
-            aria-pressed={on}
-            onClick={() => onChange(on ? value.filter((x) => x !== o) : [...value, o])}
-            className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold ${
-              on ? "border-stone-950 bg-stone-950 text-white" : "border-stone-300 bg-white text-stone-800"
-            }`}
-          >
+          <Chip key={o} selected={on} onClick={() => onChange(on ? value.filter((x) => x !== o) : [...value, o])}>
             {o}
-          </button>
+          </Chip>
         );
       })}
     </div>
@@ -57,8 +58,8 @@ export function Chips({
 
 export function DemoNote() {
   return (
-    <p className="rounded-lg bg-amber-50 p-3 text-xs text-amber-900">
-      <span className="mr-2 rounded-full bg-amber-400 px-2 py-0.5 font-bold uppercase text-amber-950">Demo</span>
+    <p className="rounded-md border border-dashed border-line-strong p-3 text-xs text-muted">
+      <span className="mr-2 rounded-full border border-line-strong px-2 py-0.5 text-fg">Demo</span>
       Your details stay in this browser and are not sent anywhere. This is not real authentication.
     </p>
   );

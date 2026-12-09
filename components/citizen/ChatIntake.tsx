@@ -2,7 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useVoiceField } from "@/lib/useSpeech";
+import { Camera, Send } from "lucide-react";
 import DemoBadge from "@/components/DemoBadge";
+import Button from "@/components/ui/Button";
+import Chip from "@/components/ui/Chip";
+import Icon from "@/components/ui/Icon";
+import { Input } from "@/components/ui/Field";
 import { MicButton, VoicePanel } from "./Voice";
 
 export type Movement = "moving" | "not_moving" | "danger" | "unsure";
@@ -32,7 +37,7 @@ const STEPS: Step[] = [
   {
     key: "where",
     question: "Where is it? Share your location or type a landmark.",
-    chips: ["📍 Use my location", "Near a main road", "On the highway"],
+    chips: ["Use my location", "Near a main road", "On the highway"],
   },
   {
     key: "movement",
@@ -41,7 +46,7 @@ const STEPS: Step[] = [
   },
 ];
 
-const LOCATION_CHIP = "📍 Use my location";
+const LOCATION_CHIP = "Use my location";
 
 function toMovement(text: string): Movement {
   const t = text.toLowerCase();
@@ -132,18 +137,17 @@ export default function ChatIntake({
 
   return (
     <div className="flex flex-1 flex-col gap-3 p-5">
-      <div className="flex items-center justify-between rounded-2xl bg-stone-950 px-4 py-3 text-white">
-        <span className="font-extrabold">🐾 Rescue assistant</span>
-        <DemoBadge note="" />
+      <div className="flex items-center justify-between rounded-md border border-line bg-surface px-4 py-3">
+        <span className="text-sm font-medium">Rescue assistant</span>
+        <DemoBadge note="Scripted, no account" />
       </div>
-      <p className="-mt-1 text-xs text-stone-600">Scripted demo assistant. No AI call, no account.</p>
 
       <div className="flex flex-col gap-2" aria-live="polite">
         {msgs.map((m, i) => (
           <div
             key={i}
-            className={`max-w-[88%] rounded-2xl px-4 py-3 text-lg ${
-              m.from === "bot" ? "self-start border-2 border-stone-300 bg-white" : "self-end bg-stone-950 text-white"
+            className={`max-w-[88%] rounded-md border px-4 py-3 text-base ${
+              m.from === "bot" ? "self-start border-line bg-surface" : "self-end border-line-strong bg-raised"
             }`}
           >
             {m.text}
@@ -156,14 +160,9 @@ export default function ChatIntake({
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap gap-2">
             {STEPS[step].chips.map((c) => (
-              <button
-                key={c}
-                type="button"
-                onClick={() => chip(c)}
-                className="rounded-full border-2 border-stone-950 bg-white px-4 py-3 text-base font-extrabold"
-              >
+              <Chip key={c} onClick={() => chip(c)}>
                 {c}
-              </button>
+              </Chip>
             ))}
           </div>
 
@@ -174,20 +173,11 @@ export default function ChatIntake({
             }}
             className="flex items-center gap-2"
           >
-            <input
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="Type your answer"
-              className="min-w-0 flex-1 rounded-2xl border-2 border-stone-500 bg-white p-4 text-lg"
-            />
+            <Input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Type your answer" aria-label="Your answer" className="min-w-0 flex-1" />
             <MicButton v={voice} label="Answer by voice" />
-            <button
-              type="submit"
-              disabled={!input.trim()}
-              className="rounded-2xl bg-stone-950 px-5 py-4 text-lg font-extrabold text-white disabled:opacity-40"
-            >
+            <Button type="submit" variant="primary" disabled={!input.trim()} icon={<Icon as={Send} />} aria-label="Send answer">
               Send
-            </button>
+            </Button>
           </form>
           <VoicePanel v={voice} lang={lang} onLang={onLang} />
         </div>
@@ -195,33 +185,24 @@ export default function ChatIntake({
 
       {done && (
         <div className="flex flex-col gap-3">
-          <dl className="rounded-2xl border-2 border-stone-400 bg-white p-4 text-base">
-            <dt className="font-bold">Animal</dt>
-            <dd className="mb-1">{answers.animal}</dd>
-            <dt className="font-bold">What happened</dt>
-            <dd className="mb-1">{answers.happened}</dd>
-            <dt className="font-bold">Where</dt>
-            <dd className="mb-1">{answers.where}</dd>
-            <dt className="font-bold">Moving or in danger</dt>
+          <dl className="rounded-md border border-line bg-surface p-4 text-sm">
+            <dt className="text-muted">Animal</dt>
+            <dd className="mb-2">{answers.animal}</dd>
+            <dt className="text-muted">What happened</dt>
+            <dd className="mb-2">{answers.happened}</dd>
+            <dt className="text-muted">Where</dt>
+            <dd className="mb-2">{answers.where}</dd>
+            <dt className="text-muted">Moving or in danger</dt>
             <dd>{answers.movement}</dd>
           </dl>
-          <label className="flex cursor-pointer items-center justify-center gap-2 rounded-2xl border-4 border-dashed border-stone-500 bg-white p-4 text-center text-lg font-extrabold">
-            📷 {file ? file.name : "Add a photo (optional)"}
-            <input
-              type="file"
-              accept="image/*"
-              capture="environment"
-              className="hidden"
-              onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-            />
+          <label className="flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed border-line-strong bg-surface p-4 text-center text-sm transition-colors duration-150 hover:border-muted has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-fg">
+            <Icon as={Camera} />
+            {file ? file.name : "Add a photo (optional)"}
+            <input type="file" accept="image/*" capture="environment" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
           </label>
-          <button
-            type="button"
-            onClick={submit}
-            className="w-full rounded-2xl bg-red-700 p-5 text-xl font-extrabold text-white"
-          >
+          <Button type="button" variant="primary" onClick={submit} block className="min-h-14 text-base">
             Submit report
-          </button>
+          </Button>
         </div>
       )}
     </div>

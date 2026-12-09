@@ -1,37 +1,44 @@
 "use client";
 
+import Link from "next/link";
+import { avgResponseMin } from "@/components/admin/queues";
 import { ngoStats } from "@/lib/ngoStats";
 import { useStore } from "@/lib/store";
 import { STATUS_LABEL, type CaseStatus, type Urgency } from "@/lib/types";
+import EmptyState from "@/components/ui/EmptyState";
+import Skeleton from "@/components/ui/Skeleton";
+import { SectionTitle } from "@/components/ui/Card";
+import { Table, TableWrap, Td, Th, Tr } from "@/components/ui/Table";
 
 const URGENCIES: Urgency[] = ["CRITICAL", "HIGH", "WATCH", "LOW"];
 
-const mean = (xs: number[]) => (xs.length ? Math.round((xs.reduce((a, b) => a + b, 0) / xs.length) * 10) / 10 : null);
-
-// Platform analytics, worked out from the cases and offers in this browser.
+// Platform analytics, worked out from the cases and offers in this browser. Plain numbers, no charts.
 export default function AdminAnalyticsPage() {
   const data = useStore();
-  if (!data) return <p className="p-8 text-stone-500">Loading…</p>;
+  if (!data) {
+    return (
+      <div role="status" aria-label="Loading" className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-6 md:px-6">
+        <Skeleton className="h-7 w-32" />
+        <Skeleton className="h-40 w-full" />
+        <Skeleton className="h-48 w-full" />
+      </div>
+    );
+  }
 
   const byStatus = new Map<CaseStatus, number>();
   for (const c of data.cases) byStatus.set(c.status, (byStatus.get(c.status) ?? 0) + 1);
 
-  // Minutes from the first offer to the accepted offer.
-  const toAccept = data.cases.flatMap((c) => {
-    const first = c.offers.map((o) => Date.parse(o.offeredAt)).sort((a, b) => a - b)[0];
-    const acc = c.offers.find((o) => o.state === "accepted" && o.decidedAt);
-    return first && acc ? [(Date.parse(acc.decidedAt!) - first) / 60_000] : [];
-  });
   const decided = data.cases.filter((c) => c.status !== "flagged_fake");
   const accepted = decided.filter((c) => c.acceptedByOrgId).length;
   const offersSent = data.cases.reduce((n, c) => n + c.offers.length, 0);
   const rescued = data.cases.filter((c) => c.status === "rescued" || c.status === "closed").length;
+  const avg = avgResponseMin(data.cases);
 
-  const cards = [
+  const cards: [string, string | number][] = [
     ["Cases", data.cases.length],
     ["Offers sent", offersSent],
     ["Accepted by an organization", `${accepted} (${decided.length ? Math.round((accepted / decided.length) * 100) : 0}%)`],
-    ["Average time to accept", mean(toAccept) === null ? "–" : `${mean(toAccept)} min`],
+    ["Average time to accept", avg === null ? "–" : `${avg} min`],
     ["Unaccepted now", byStatus.get("unaccepted") ?? 0],
     ["Rescued or closed", rescued],
     ["Flagged as fake", byStatus.get("flagged_fake") ?? 0],
@@ -39,37 +46,44 @@ export default function AdminAnalyticsPage() {
   ];
 
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-8">
-      <h1 className="mb-6 text-2xl font-extrabold">Analytics</h1>
-
-      <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {cards.map(([label, value]) => (
-          <div key={String(label)} className="rounded-xl border border-stone-200 bg-white px-4 py-3">
-            <p className="text-xl font-extrabold">{value}</p>
-            <p className="text-xs text-stone-500">{label}</p>
-          </div>
-        ))}
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 md:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-xl">Analytics</h1>
+        <Link href="/admin" className="inline-flex min-h-11 items-center text-sm text-muted hover:text-fg">
+          Back to overview
+        </Link>
       </div>
 
-      <div className="mb-8 grid gap-6 md:grid-cols-2">
+      {data.cases.length === 0 && <EmptyState title="No cases yet. These numbers fill in as reports come in." />}
+
+      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {cards.map(([label, value]) => (
+          <div key={label} className="rounded-md border border-line bg-surface px-4 py-3">
+            <dd className="tnum text-xl">{value}</dd>
+            <dt className="text-xs text-muted">{label}</dt>
+          </div>
+        ))}
+      </dl>
+
+      <div className="grid gap-6 md:grid-cols-2">
         <section>
-          <h2 className="mb-2 text-lg font-extrabold">Cases by status</h2>
-          <ul className="divide-y divide-stone-200 overflow-hidden rounded-xl border border-stone-200 bg-white text-sm">
+          <SectionTitle className="mb-2">Cases by status</SectionTitle>
+          <ul className="divide-y divide-line overflow-hidden rounded-md border border-line bg-surface text-sm">
             {(Object.keys(STATUS_LABEL) as CaseStatus[]).map((s) => (
               <li key={s} className="flex justify-between px-4 py-2">
                 <span>{STATUS_LABEL[s]}</span>
-                <b>{byStatus.get(s) ?? 0}</b>
+                <span className="tnum">{byStatus.get(s) ?? 0}</span>
               </li>
             ))}
           </ul>
         </section>
         <section>
-          <h2 className="mb-2 text-lg font-extrabold">Cases by urgency</h2>
-          <ul className="divide-y divide-stone-200 overflow-hidden rounded-xl border border-stone-200 bg-white text-sm">
+          <SectionTitle className="mb-2">Cases by urgency</SectionTitle>
+          <ul className="divide-y divide-line overflow-hidden rounded-md border border-line bg-surface text-sm">
             {URGENCIES.map((u) => (
               <li key={u} className="flex justify-between px-4 py-2">
                 <span>{u}</span>
-                <b>{data.cases.filter((c) => c.urgency === u).length}</b>
+                <span className="tnum">{data.cases.filter((c) => c.urgency === u).length}</span>
               </li>
             ))}
           </ul>
@@ -77,42 +91,46 @@ export default function AdminAnalyticsPage() {
       </div>
 
       <section>
-        <h2 className="mb-2 text-lg font-extrabold">Organization response</h2>
-        <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white">
-          <table className="w-full text-sm">
-            <thead className="bg-stone-50 text-left text-xs uppercase text-stone-500">
-              <tr>
-                <th className="px-4 py-2">Organization</th>
-                <th className="px-3 py-2">Offers</th>
-                <th className="px-3 py-2">Accepted</th>
-                <th className="px-3 py-2">Rejected</th>
-                <th className="px-3 py-2">No answer</th>
-                <th className="px-3 py-2">Avg reply</th>
-                <th className="px-3 py-2">Rescued</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-stone-100">
-              {data.orgs.map((o) => {
-                const s = ngoStats(data, o.id);
-                return (
-                  <tr key={o.id}>
-                    <td className="px-4 py-2 font-semibold">
-                      {o.name}
-                      {!o.verified && <span className="ml-2 text-xs text-amber-700">(pending)</span>}
-                    </td>
-                    <td className="px-3 py-2">{s.received}</td>
-                    <td className="px-3 py-2">{s.accepted}</td>
-                    <td className="px-3 py-2">{s.rejected}</td>
-                    <td className="px-3 py-2">{s.expired}</td>
-                    <td className="px-3 py-2">{s.avgResponseMin === null ? "–" : `${s.avgResponseMin} min`}</td>
-                    <td className="px-3 py-2">{s.rescued}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+        <SectionTitle className="mb-2">Organization response</SectionTitle>
+        {data.orgs.length === 0 ? (
+          <EmptyState title="No organizations yet." />
+        ) : (
+          <TableWrap>
+            <Table>
+              <thead>
+                <tr>
+                  <Th>Organization</Th>
+                  <Th>Offers</Th>
+                  <Th>Accepted</Th>
+                  <Th>Rejected</Th>
+                  <Th>No answer</Th>
+                  <Th>Avg reply</Th>
+                  <Th>Rescued</Th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.orgs.map((o) => {
+                  const s = ngoStats(data, o.id);
+                  return (
+                    <Tr key={o.id}>
+                      <Td>
+                        {o.name}
+                        {!o.verified && <span className="ml-2 text-xs text-muted">(pending)</span>}
+                      </Td>
+                      <Td>{s.received}</Td>
+                      <Td>{s.accepted}</Td>
+                      <Td>{s.rejected}</Td>
+                      <Td>{s.expired}</Td>
+                      <Td>{s.avgResponseMin === null ? "–" : `${s.avgResponseMin} min`}</Td>
+                      <Td>{s.rescued}</Td>
+                    </Tr>
+                  );
+                })}
+              </tbody>
+            </Table>
+          </TableWrap>
+        )}
       </section>
-    </main>
+    </div>
   );
 }

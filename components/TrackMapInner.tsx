@@ -11,19 +11,19 @@ import type { Case } from "@/lib/types";
 // divIcons avoid Leaflet's default marker images, which do not resolve under bundlers.
 const pinIcon = L.divIcon({
   className: "",
-  html: '<div style="font-size:30px;line-height:1;transform:translate(-50%,-100%)">📍</div>',
+  html: '<div style="width:16px;height:16px;border-radius:9999px;background:#c2514e;border:2px solid #ededed;transform:translate(-50%,-50%)"></div>',
   iconSize: [0, 0],
 });
 const rescuerIcon = L.divIcon({
   className: "",
-  html: '<div style="font-size:28px;line-height:1;transform:translate(-50%,-50%);filter:drop-shadow(0 1px 2px #0006)">🛵</div>',
+  html: '<div style="width:14px;height:14px;border-radius:9999px;background:#5e9c76;border:2px solid #ededed;transform:translate(-50%,-50%)"></div>',
   iconSize: [0, 0],
 });
 
 const TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
-const PLACEHOLDER = <div className="h-72 w-full animate-pulse rounded-xl bg-stone-200" />;
+const PLACEHOLDER = <div className="h-72 w-full rounded-md bg-raised" />;
 
 // The Leaflet map is created in an effect and removed in that effect's cleanup. Next.js keeps a page
 // you navigated away from alive but hidden and re-runs its effects when you come back, so a map that
@@ -76,7 +76,7 @@ export default function TrackMapInner({ c }: { c: Case }) {
           [startLat, startLng],
           [caseLat, caseLng],
         ],
-        { color: "#78716c", weight: 3, dashArray: "6 8" },
+        { color: "#8c8c8c", weight: 3, dashArray: "6 8" },
       ).addTo(group);
     }
     const cancel = whenMapSafe(map, (m) => {
@@ -112,7 +112,7 @@ export default function TrackMapInner({ c }: { c: Case }) {
         [nowLat, nowLng],
         [caseLat, caseLng],
       ],
-      { color: "#047857", weight: 4 },
+      { color: "#5e9c76", weight: 4 },
     ).addTo(group);
     L.marker([nowLat, nowLng], { icon: rescuerIcon }).addTo(group);
     return () => {
@@ -130,13 +130,13 @@ export default function TrackMapInner({ c }: { c: Case }) {
   return (
     <div>
       {pos && c.rescuer && (
-        <p className="mb-2 text-sm font-bold">
+        <p className="mb-2 text-sm tnum">
           {pos.progress >= 1
             ? `${c.rescuer.name} has reached the spot`
             : `${c.rescuer.name} is on the way · ETA ${pos.etaMinutes} min`}
         </p>
       )}
-      <div ref={box} className="z-0 h-72 w-full rounded-xl border border-stone-300" />
+      <div ref={box} className="z-0 h-72 w-full rounded-md border border-line" />
     </div>
   );
 }

@@ -76,6 +76,6 @@ export default function LeafletPinsMap({ cases }: { cases: Case[] }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mounted, key]);
 
-  if (!mounted) return <div className="h-56 w-full animate-pulse rounded-xl bg-stone-200" />;
-  return <div ref={box} className="z-0 h-56 w-full rounded-xl border border-stone-200" />;
+  if (!mounted) return <div className="h-56 w-full rounded-md bg-raised" />;
+  return <div ref={box} className="z-0 h-56 w-full rounded-md border border-line" />;
 }

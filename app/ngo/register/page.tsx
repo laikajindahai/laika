@@ -7,6 +7,9 @@ import { addOrg, getSnapshotData } from "@/lib/store";
 import { ORG_KIND_LABEL, ORG_KINDS, type Org } from "@/lib/types";
 import { fieldErrors, orgSchema } from "@/lib/schemas";
 import { Chips, DemoNote, Field, INPUT } from "@/components/Field";
+import BackButton from "@/components/ui/BackButton";
+import Button, { LinkButton } from "@/components/ui/Button";
+import Chip from "@/components/ui/Chip";
 
 const SPECIES_OPTIONS = ["dog", "cat", "cow", "bird", "snake", "other"] as const;
 const CITY_CENTRE = { lat: 12.9716, lng: 77.5946 };
@@ -82,26 +85,27 @@ export default function OrgRegisterPage() {
 
   if (done) {
     return (
-      <main className="mx-auto flex w-full max-w-lg flex-1 flex-col justify-center gap-4 p-6">
-        <h1 className="text-2xl font-extrabold">{done} is registered</h1>
-        <p className="rounded-lg bg-amber-100 p-3 font-semibold text-amber-950">
-          <span className="mr-2 rounded-full bg-amber-400 px-2 py-0.5 text-xs font-bold uppercase">Demo</span>
+      <main className="pt-safe pb-safe mx-auto flex min-h-dvh w-full max-w-lg flex-1 flex-col justify-center gap-4 px-4 py-8">
+        <h1 className="text-2xl">{done} is registered</h1>
+        <p className="rounded-md border border-line-strong bg-surface p-3 text-sm">
+          <span className="mr-2 rounded-full border border-line-strong px-2 py-0.5 text-xs text-muted">Demo</span>
           Pending verification. Cases are not routed to you until you are verified.
         </p>
-        <p className="text-sm text-stone-600">
+        <p className="text-sm text-muted">
           The platform admin approves new organizations. Until then you can log in and set up your profile and volunteers.
         </p>
-        <Link href="/ngo/login" className="rounded-xl bg-stone-950 py-3 text-center font-bold text-white">
+        <LinkButton href="/ngo/login" variant="primary" block>
           Log in
-        </Link>
+        </LinkButton>
       </main>
     );
   }
 
   return (
-    <main className="mx-auto w-full max-w-lg flex-1 p-6">
-      <h1 className="text-2xl font-extrabold">Register your organization</h1>
-      <p className="mb-5 text-sm text-stone-600">
+    <main className="pt-safe pb-safe mx-auto w-full max-w-lg flex-1 px-4 py-6">
+      <BackButton fallback="/ngo/login" />
+      <h1 className="mt-2 text-2xl">Register your organization</h1>
+      <p className="mb-5 mt-1 text-sm text-muted">
         Registered organizations join the verified directory and receive routed cases.
       </p>
 
@@ -142,7 +146,7 @@ export default function OrgRegisterPage() {
         <Field label="Location (optional)" error={errors.location} hint="lat,lng, for example 12.9352, 77.6245. Blank means central Bengaluru. Used to decide which cases are near you.">
           <input className={INPUT} value={f.location} onChange={set("location")} />
         </Field>
-        <Field label="Species handled" error={errors.species}>
+        <Field group label="Species handled" error={errors.species}>
           <Chips options={SPECIES_OPTIONS} value={species} onChange={setSpecies} />
         </Field>
         <Field label={f.type === "ngo" ? "Foster capacity" : "Kennels"} error={errors.kennels}>
@@ -151,17 +155,9 @@ export default function OrgRegisterPage() {
         <Field label="Open 24x7?" error={errors.open24x7}>
           <div className="flex gap-2">
             {[true, false].map((v) => (
-              <button
-                type="button"
-                key={String(v)}
-                aria-pressed={open24x7 === v}
-                onClick={() => setOpen24x7(v)}
-                className={`flex-1 rounded-lg border py-2.5 font-semibold ${
-                  open24x7 === v ? "border-stone-950 bg-stone-950 text-white" : "border-stone-300 bg-white"
-                }`}
-              >
+              <Chip key={String(v)} selected={open24x7 === v} onClick={() => setOpen24x7(v)} className="flex-1 justify-center">
                 {v ? "Yes" : "No"}
-              </button>
+              </Chip>
             ))}
           </div>
         </Field>
@@ -169,17 +165,9 @@ export default function OrgRegisterPage() {
           <Field label="Emergency services?">
             <div className="flex gap-2">
               {[true, false].map((v) => (
-                <button
-                  type="button"
-                  key={String(v)}
-                  aria-pressed={emergency === v}
-                  onClick={() => setEmergency(v)}
-                  className={`flex-1 rounded-lg border py-2.5 font-semibold ${
-                    emergency === v ? "border-stone-950 bg-stone-950 text-white" : "border-stone-300 bg-white"
-                  }`}
-                >
+                <Chip key={String(v)} selected={emergency === v} onClick={() => setEmergency(v)} className="flex-1 justify-center">
                   {v ? "Yes" : "No"}
-                </button>
+                </Chip>
               ))}
             </div>
           </Field>
@@ -194,10 +182,10 @@ export default function OrgRegisterPage() {
         </div>
 
         <DemoNote />
-        <button disabled={busy} className="rounded-xl bg-stone-950 py-3 text-lg font-bold text-white disabled:opacity-50">
-          {busy ? "Registering…" : "Register"}
-        </button>
-        <Link href="/ngo/login" className="text-center text-sm text-stone-600 underline">
+        <Button type="submit" variant="primary" loading={busy} block>
+          Register
+        </Button>
+        <Link href="/ngo/login" className="flex min-h-11 items-center justify-center text-sm text-muted underline hover:text-fg">
           Already registered? Log in
         </Link>
       </form>

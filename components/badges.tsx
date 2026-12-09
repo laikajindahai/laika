@@ -1,20 +1,13 @@
 import type { VerificationLabel } from "@/lib/types";
+import Badge, { type Tone } from "@/components/ui/Badge";
 
-const STYLE: Record<VerificationLabel, string> = {
-  Verified: "bg-emerald-100 text-emerald-900",
-  "Needs review": "bg-amber-100 text-amber-900",
-  Suspicious: "bg-red-100 text-red-900",
-};
+const TONE: Record<VerificationLabel, Tone> = { Verified: "success", "Needs review": "high", Suspicious: "critical" };
 
 // One badge per case. Org-only: the citizen never sees verification.
 export function VerificationBadge({ label }: { label: VerificationLabel }) {
-  return <span className={`rounded px-1.5 py-0.5 text-[11px] font-bold ${STYLE[label]}`}>{label}</span>;
+  return <Badge tone={TONE[label]}>{label}</Badge>;
 }
 
 export function HumanConfirmTag() {
-  return (
-    <span className="rounded bg-amber-300 px-1.5 py-0.5 text-[11px] font-extrabold text-amber-950">
-      Human confirm
-    </span>
-  );
+  return <Badge tone="high">Human confirm</Badge>;
 }

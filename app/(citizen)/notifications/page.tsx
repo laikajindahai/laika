@@ -1,10 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { markAllRead, useNotifications } from "@/lib/notifications";
 import { useMyCaseIds } from "@/lib/useMyCaseIds";
 import { useNow } from "@/lib/useNow";
 import NotificationItem from "@/components/notifications/NotificationItem";
+import BackButton from "@/components/ui/BackButton";
+import Button from "@/components/ui/Button";
+import EmptyState from "@/components/ui/EmptyState";
 
 export default function CitizenNotificationsPage() {
   const caseIds = useMyCaseIds();
@@ -13,25 +15,19 @@ export default function CitizenNotificationsPage() {
   const unread = items.filter((n) => !n.read).length;
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 p-5">
-      <Link href="/" className="text-sm font-bold text-stone-700 underline">
-        ← Home
-      </Link>
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 px-5 pb-safe">
+      <BackButton fallback="/" label="Home" />
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-extrabold">Notifications</h1>
-        <button
-          onClick={() => markAllRead("citizen", caseIds)}
-          disabled={unread === 0}
-          className="rounded-xl border-2 border-stone-950 px-3 py-2 text-sm font-bold disabled:opacity-40"
-        >
+        <h1 className="text-xl font-medium">Notifications</h1>
+        <Button onClick={() => markAllRead("citizen", caseIds)} disabled={unread === 0}>
           Mark all read
-        </button>
+        </Button>
       </div>
 
       {items.length === 0 ? (
-        <p className="text-stone-600">Updates about your reports appear here.</p>
+        <EmptyState title="Updates about your reports appear here." />
       ) : (
-        <div className="overflow-hidden rounded-2xl border-2 border-stone-300">
+        <div className="overflow-hidden rounded-md border border-line">
           {items.map((n) => (
             <NotificationItem key={n.id} n={n} now={now} />
           ))}

@@ -1,14 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { Check, ImageOff, X } from "lucide-react";
+import { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { buildPlan } from "@/lib/allocator";
 import { manualRoute, widenRadius } from "@/lib/offers";
 import { confirmTriage, dismissDuplicate, mergeCaseInto, undoMerge, useStore } from "@/lib/store";
 import { formatWait, useNow } from "@/lib/useNow";
 import { getScript } from "@/lib/firstAid";
 import { VEHICLE_LABEL } from "@/lib/dispatch";
-import { SPECIES_EMOJI } from "@/lib/triage";
+import { SPECIES_LABEL } from "@/lib/triage";
+import { volunteerView } from "@/lib/volunteers";
 import { effectiveLabel } from "@/lib/verify";
 import { HumanConfirmTag, VerificationBadge } from "@/components/badges";
 import LiveMap from "@/components/LiveMap";
@@ -17,30 +20,93 @@ import Timeline from "@/components/Timeline";
 import UrgencyChip from "@/components/UrgencyChip";
 import AiAssessmentCard from "@/components/AiAssessmentCard";
 import ReportedAt, { NewBadge } from "@/components/ReportedAt";
+import BackButton from "@/components/ui/BackButton";
+import Button from "@/components/ui/Button";
+import Card, { SectionTitle } from "@/components/ui/Card";
+import EmptyState from "@/components/ui/EmptyState";
+import { Select } from "@/components/ui/Field";
+import Icon from "@/components/ui/Icon";
+import Skeleton from "@/components/ui/Skeleton";
+import Tabs, { type TabDef } from "@/components/ui/Tabs";
+import AllocationPlan from "./AllocationPlan";
+import Collapsible from "./Collapsible";
 import ReferByPhone from "./ReferByPhone";
 import VerifyButtons from "./VerifyButtons";
 
 const time = (iso?: string) => (iso ? new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "–");
 
+const TABS: TabDef[] = [
+  { id: "ai", label: "AI assessment" },
+  { id: "ranking", label: "Ranking" },
+  { id: "hospitals", label: "Nearby hospitals" },
+  { id: "notes", label: "Notes" },
+];
+
+export function CaseDetailSkeleton({ panel }: { panel?: boolean }) {
+  return (
+    <div role="status" aria-label="Loading" className={panel ? "flex flex-col gap-4 p-4" : "mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-6 md:px-6"}>
+      <Skeleton className="h-8 w-2/3" />
+      <Skeleton className="h-5 w-1/3" />
+      <Skeleton className="h-32 w-full" />
+      <Skeleton className="h-48 w-full" />
+    </div>
+  );
+}
+
+// "Why this order": the allocation plan narrowed to this one case. Computed only while its tab is open.
+function RankingTab({ caseId }: { caseId: string }) {
+  const data = useStore();
+  const planNow = useNow(5000);
+  const plan = useMemo(() => {
+    if (!data || planNow === null) return null;
+    return buildPlan({
+      cases: data.cases,
+      rescuers: data.volunteers.map(volunteerView),
+      kennelsFree: data.orgs.filter((o) => o.verified).reduce((n, o) => n + (o.kennels.total - o.kennels.used), 0),
+      now: planNow,
+      orgNames: Object.fromEntries(data.orgs.map((o) => [o.id, o.name])),
+    });
+  }, [data, planNow]);
+  const orgNames = useMemo(() => Object.fromEntries((data?.orgs ?? []).map((o) => [o.id, o.name])), [data?.orgs]);
+  if (!plan) return <Skeleton className="h-40 w-full" />;
+  return <AllocationPlan plan={plan} orgNames={orgNames} caseId={caseId} />;
+}
+
 // The full case, for the platform admin: verification signals, duplicates, every NGO's offer and the
-// whole timeline. This is the only place the "Why this label" signals are shown.
-export default function AdminCaseDetail({ id }: { id: string }) {
+// whole timeline. Shared by the right-side panel (variant "panel") and the full page. The
+// "Why this label" signals are only shown here.
+export default function AdminCaseDetail({
+  id,
+  variant = "page",
+  onOpenCase,
+}: {
+  id: string;
+  variant?: "page" | "panel";
+  onOpenCase?: (id: string) => void;
+}) {
   const data = useStore();
   const now = useNow(1000);
   const router = useRouter();
   const [route, setRoute] = useState("");
   const [err, setErr] = useState("");
-  if (!data) return <p className="p-6 text-stone-600">Loading…</p>;
+  const panel = variant === "panel";
+  const open = (target: string) => (onOpenCase ? onOpenCase(target) : router.push(`/admin/case/${target}`));
+
+  if (!data) return <CaseDetailSkeleton panel={panel} />;
 
   const c = data.cases.find((x) => x.id === id);
   if (!c) {
     return (
-      <p className="p-6">
-        Case not found.{" "}
-        <Link href="/admin" className="underline">
-          Back to overview
-        </Link>
-      </p>
+      <div className={panel ? "p-4" : "mx-auto w-full max-w-6xl px-4 py-6 md:px-6"}>
+        <EmptyState
+          title="Case not found. It may have been cleared or merged."
+          action={
+            <Link href="/admin/cases" className="text-sm underline">
+              Back to cases
+            </Link>
+          }
+        />
+      </div>
     );
   }
 
@@ -53,264 +119,298 @@ export default function AdminCaseDetail({ id }: { id: string }) {
   const script = getScript(c.firstAidScriptId);
   const merged = c.reportIds.length > 1;
   const canRoute = c.status === "unaccepted" || c.status === "offered" || c.status === "verified";
-  const box = "rounded-lg border border-stone-300 bg-white p-4";
-  const h2 = "mb-2 text-xs font-extrabold uppercase tracking-wide text-stone-600";
+
+  const left = (
+    <div className="flex min-w-0 flex-col gap-4">
+      <Card>
+        <SectionTitle className="mb-2">Summary (facts only)</SectionTitle>
+        <p className="text-sm">{c.summary}</p>
+        {c.parameters.length > 0 && (
+          <ul className="mt-3 flex flex-wrap gap-1.5">
+            {c.parameters.map((p) => (
+              <li key={p} className="rounded-full border border-line-strong px-2 py-0.5 text-xs">
+                {p}
+              </li>
+            ))}
+          </ul>
+        )}
+        <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-muted">
+          <span className="tnum">Confidence {Math.round(c.confidence * 100)}%</span>
+          {c.needsHumanConfirm && (
+            <Button variant="primary" onClick={() => confirmTriage(c.id)}>
+              Confirm triage
+            </Button>
+          )}
+        </div>
+      </Card>
+
+      <Card>
+        <SectionTitle className="mb-2">Organization and volunteer</SectionTitle>
+        {acceptedBy ? (
+          <p className="text-sm">
+            Accepted by <span className="font-medium">{acceptedBy.name}</span> · <span className="tnum">{acceptedBy.phone}</span>
+          </p>
+        ) : (
+          <p className="text-sm text-muted">No organization has accepted this case.</p>
+        )}
+        {c.rescuer && (
+          <p className="tnum mt-1 text-sm">
+            Volunteer <span className="font-medium">{c.rescuer.name}</span> · {VEHICLE_LABEL[c.rescuer.vehicle]} · {c.rescuer.phone}
+            {c.volunteerResponse === "pending" ? " · has not accepted yet" : ""}
+            {c.etaMinutes ? ` · ETA ${c.etaMinutes} min` : ""}
+          </p>
+        )}
+        {canRoute && (
+          <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+            <Button
+              onClick={() => {
+                const r = widenRadius(c.id);
+                setErr(r.ok ? "" : r.error);
+              }}
+            >
+              Widen radius
+            </Button>
+            <Select aria-label="Route to organization" value={route} onChange={(e) => setRoute(e.target.value)} className="sm:w-auto sm:min-w-52">
+              <option value="">Route to an organization</option>
+              {data.orgs
+                .filter((o) => o.verified)
+                .map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {o.name}
+                  </option>
+                ))}
+            </Select>
+            <Button
+              variant="primary"
+              disabled={!route}
+              onClick={() => {
+                const r = manualRoute(c.id, route);
+                setErr(r.ok ? "" : r.error);
+              }}
+            >
+              Route
+            </Button>
+          </div>
+        )}
+        {err && (
+          <p role="alert" className="mt-2 text-xs">
+            <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-critical align-middle" />
+            {err}
+          </p>
+        )}
+      </Card>
+
+      {c.verification && (
+        <Card>
+          <SectionTitle className="mb-2">Verification</SectionTitle>
+          <p className="tnum mb-3 text-sm">
+            <span className="font-medium">{effectiveLabel(c)}</span> · score {c.verification.score}/100
+            {c.verification.decision &&
+              ` · ${c.verification.decision.decision === "genuine" ? "marked genuine" : "flagged as fake"} by ${c.verification.decision.by}`}
+          </p>
+          <VerifyButtons c={c} />
+          <Collapsible title="Why this label" className="mt-3">
+            <ul className="space-y-2 text-sm">
+              {c.verification.signals.map((sg) => (
+                <li key={sg.id} className="flex gap-2">
+                  <span className="mt-0.5 shrink-0 text-muted">
+                    <Icon as={sg.passed ? Check : X} />
+                    <span className="sr-only">{sg.passed ? "Passed" : "Failed"}</span>
+                  </span>
+                  <span>
+                    {sg.label} <span className="tnum text-muted">({sg.points}/{sg.max})</span>
+                    <span className="block text-muted">{sg.reason}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Collapsible>
+        </Card>
+      )}
+
+      <Card>
+        <SectionTitle className="mb-3">Timeline</SectionTitle>
+        {(animal?.timeline.length ?? 0) === 0 ? (
+          <p className="text-sm text-muted">No events yet.</p>
+        ) : (
+          <Timeline events={animal?.timeline ?? []} showInternal showBy />
+        )}
+      </Card>
+
+      <Collapsible title={`Offers (${c.offers.length})`} meta={c.offerRadiusKm ? `radius ${c.offerRadiusKm} km` : undefined}>
+        {c.offers.length === 0 ? (
+          <p className="text-sm text-muted">No offers have been sent.</p>
+        ) : (
+          <ul className="divide-y divide-line text-sm">
+            {c.offers.map((o) => (
+              <li key={o.id} className="py-2 first:pt-0 last:pb-0">
+                <p className="flex flex-wrap items-center gap-2">
+                  {orgName(o.orgId)}
+                  <span className="rounded-full border border-line-strong px-2 py-0.5 text-xs text-muted">{o.state}</span>
+                </p>
+                <p className="tnum text-xs text-muted">
+                  {o.distanceKm !== undefined ? `${o.distanceKm} km · ` : ""}offered {time(o.offeredAt)}
+                  {o.decidedAt ? ` · answered ${time(o.decidedAt)}` : ""}
+                  {o.reason ? ` · ${o.reason}` : ""}
+                  {o.manual ? " · routed by an admin" : ""}
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Collapsible>
+
+      <Collapsible title="First aid sent to the reporter">
+        <p className="text-sm font-medium">{script.title}</p>
+        <ul className="mt-1 list-disc pl-5 text-sm text-muted">
+          {script.steps.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
+      </Collapsible>
+    </div>
+  );
+
+  const right = (
+    <Suspense fallback={<Skeleton className="h-48 w-full" />}>
+      <Tabs tabs={TABS}>
+        {(active) =>
+          active === "ai" ? (
+            <AiAssessmentCard c={c} />
+          ) : active === "ranking" ? (
+            <RankingTab caseId={c.id} />
+          ) : active === "hospitals" ? (
+            <ReferByPhone c={c} />
+          ) : (
+            <div className="flex flex-col gap-4">
+              <Card>
+                <SectionTitle className="mb-3">{merged ? `Reports (${reports.length})` : "Report"}</SectionTitle>
+                {reports.length === 0 ? (
+                  <p className="text-sm text-muted">No report is attached to this case.</p>
+                ) : (
+                  <div className="flex flex-col gap-4">
+                    {reports.map((r, i) => (
+                      <div key={r.id} className="flex gap-3">
+                        <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-md border border-line bg-raised text-muted">
+                          {r.photoThumb ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={r.photoThumb} alt="Reported animal" loading="lazy" className="h-full w-full object-cover" />
+                          ) : (
+                            <Icon as={ImageOff} />
+                          )}
+                        </div>
+                        <dl className="min-w-0 text-sm">
+                          {i > 0 && <dt className="text-xs text-muted">Additional report</dt>}
+                          <dt className="text-xs text-muted">Reporter note</dt>
+                          <dd className="mb-2">{r.description || "None"}</dd>
+                          <dt className="text-xs text-muted">Channel · time · phone</dt>
+                          <dd className="tnum mb-2 break-words">
+                            {r.channel} · {time(r.createdAt)} · {r.reporterContact ?? "not shared"}
+                            {r.photoName ? ` · ${r.photoName}` : " · no photo"}
+                          </dd>
+                          <dt className="text-xs text-muted">Follow-up answers</dt>
+                          <dd>
+                            {Object.keys(r.answers).length
+                              ? Object.entries(r.answers).map(([k, v]) => `${k}: ${v}`).join(", ")
+                              : "None"}
+                          </dd>
+                        </dl>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </Card>
+              <Card>
+                <SectionTitle className="mb-2">Location</SectionTitle>
+                <p className="text-sm">{c.landmark}</p>
+                {c.lat !== undefined && c.lng !== undefined ? (
+                  <p className="tnum text-xs text-muted">
+                    {c.lat.toFixed(5)}, {c.lng.toFixed(5)}
+                  </p>
+                ) : (
+                  <p className="text-xs text-muted">No GPS shared. Landmark only.</p>
+                )}
+                {c.lat !== undefined && (
+                  <Collapsible title="Map" className="mt-3">
+                    <LiveMap c={c} />
+                  </Collapsible>
+                )}
+              </Card>
+            </div>
+          )
+        }
+      </Tabs>
+    </Suspense>
+  );
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-6 py-6">
-      <Link href="/admin" className="text-sm font-semibold text-stone-700 hover:underline">
-        ← Back to overview
-      </Link>
+    <div className={panel ? "flex flex-col gap-4 p-4" : "mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-6 md:px-6"}>
+      {!panel && <BackButton fallback="/admin/cases" label="Back to cases" />}
 
-      <header className="mt-2 flex flex-wrap items-center gap-3">
-        <span className="text-3xl">{SPECIES_EMOJI[c.species]}</span>
-        <h1 className="text-2xl font-extrabold">{c.label}</h1>
-        <UrgencyChip urgency={c.urgency} big />
-        <VerificationBadge label={effectiveLabel(c)} />
-        {c.needsHumanConfirm && <HumanConfirmTag />}
-        <StatusChip status={c.status} />
-        {merged && (
-          <span className="flex items-center gap-2 rounded bg-stone-200 px-2 py-1 text-xs font-bold">
-            Merged: {c.reportIds.length} reports
-            <button
-              onClick={() => undoMerge(c.id)}
-              className="rounded border border-stone-500 bg-white px-2 py-0.5 hover:bg-stone-100"
-            >
-              Undo merge
-            </button>
-          </span>
-        )}
-        <NewBadge at={c.createdAt} />
-        <span className="ml-auto text-right"><span className="block font-mono text-lg font-bold">{formatWait(c.createdAt, now)} old</span><ReportedAt at={c.createdAt} className="text-sm text-stone-600" /></span>
+      <header className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <h1 className="text-xl">
+            {SPECIES_LABEL[c.species]}
+            <span className="text-muted"> · {c.label}</span>
+          </h1>
+          <NewBadge at={c.createdAt} />
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <UrgencyChip urgency={c.urgency} />
+          <StatusChip status={c.status} />
+          <VerificationBadge label={effectiveLabel(c)} />
+          {c.needsHumanConfirm && <HumanConfirmTag />}
+          {merged && (
+            <span className="flex items-center gap-2 text-xs text-muted">
+              <span className="tnum">Merged: {c.reportIds.length} reports</span>
+              <Button className="min-h-11 px-3 text-xs" onClick={() => undoMerge(c.id)}>
+                Undo merge
+              </Button>
+            </span>
+          )}
+        </div>
+        <p className="tnum text-sm text-muted">
+          {formatWait(c.createdAt, now)} old · <ReportedAt at={c.createdAt} className="tnum" />
+        </p>
       </header>
 
       {c.possibleDuplicateOf && (
-        <div className="mt-4 flex flex-wrap items-center gap-3 rounded-lg border border-amber-400 bg-amber-50 p-4">
-          <p className="min-w-0 flex-1 text-sm">
-            <b>Possible duplicate of #{c.possibleDuplicateOf.caseId}.</b> It is {c.possibleDuplicateOf.distanceM.toFixed(1)} m
-            away and the photo could not be compared, so it was not merged automatically. A person decides.
+        <div className="flex flex-col gap-3 rounded-md border border-line-strong bg-raised p-4">
+          <p className="text-sm">
+            <span className="font-medium">Possible duplicate of #{c.possibleDuplicateOf.caseId}.</span>{" "}
+            <span className="tnum text-muted">
+              It is {c.possibleDuplicateOf.distanceM.toFixed(1)} m away
+            </span>
+            <span className="text-muted"> and the photo could not be compared, so it was not merged automatically. A person decides.</span>
           </p>
-          <Link href={`/admin/case/${c.possibleDuplicateOf.caseId}`} className="text-sm font-bold underline">
-            Open that case
-          </Link>
-          <button
-            onClick={() => {
-              const target = c.possibleDuplicateOf!.caseId;
-              mergeCaseInto(c.id, target);
-              router.push(`/admin/case/${target}`);
-            }}
-            className="rounded-md bg-stone-950 px-4 py-2 text-sm font-bold text-white"
-          >
-            Confirm merge
-          </button>
-          <button
-            onClick={() => dismissDuplicate(c.id)}
-            className="rounded-md border border-stone-500 bg-white px-4 py-2 text-sm font-bold"
-          >
-            Not a duplicate
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button onClick={() => open(c.possibleDuplicateOf!.caseId)}>Open that case</Button>
+            <Button
+              variant="primary"
+              onClick={() => {
+                const target = c.possibleDuplicateOf!.caseId;
+                mergeCaseInto(c.id, target);
+                open(target);
+              }}
+            >
+              Confirm merge
+            </Button>
+            <Button onClick={() => dismissDuplicate(c.id)}>Not a duplicate</Button>
+          </div>
         </div>
       )}
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
-        <div className="flex flex-col gap-4">
-          <AiAssessmentCard c={c} />
-
-          <section className={box}>
-            <h2 className={h2}>Summary (facts only)</h2>
-            <p>{c.summary}</p>
-            <div className="mt-2 flex flex-wrap gap-1">
-              {c.parameters.map((p) => (
-                <span key={p} className="rounded bg-red-50 px-1.5 py-0.5 text-xs text-red-900 ring-1 ring-red-200">
-                  {p}
-                </span>
-              ))}
-            </div>
-            <p className="mt-3 flex flex-wrap items-center gap-3 text-sm text-stone-700">
-              Confidence {Math.round(c.confidence * 100)}%
-              {c.needsHumanConfirm && (
-                <button
-                  onClick={() => confirmTriage(c.id)}
-                  className="rounded-md bg-stone-950 px-3 py-1 text-xs font-bold text-white"
-                >
-                  Confirm triage
-                </button>
-              )}
-            </p>
-          </section>
-
-          {c.verification && (
-            <section className={box}>
-              <h2 className={h2}>Why this label</h2>
-              <p className="mb-3 text-sm">
-                <b>{effectiveLabel(c)}</b> · score {c.verification.score}/100
-                {c.verification.decision &&
-                  ` · ${c.verification.decision.decision === "genuine" ? "marked genuine" : "flagged as fake"} by ${c.verification.decision.by}`}
-              </p>
-              <ul className="mb-3 space-y-1.5 text-sm">
-                {c.verification.signals.map((sg) => (
-                  <li key={sg.id} className="flex gap-2">
-                    <span className={sg.passed ? "font-bold text-emerald-700" : "font-bold text-red-700"}>
-                      {sg.passed ? "✓" : "✗"}
-                    </span>
-                    <span>
-                      <b>{sg.label}</b> ({sg.points}/{sg.max}) · <span className="text-stone-600">{sg.reason}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <VerifyButtons c={c} large />
-            </section>
-          )}
-
-          <section className={box}>
-            <h2 className={h2}>{merged ? `Reports (${reports.length})` : "Photo and report"}</h2>
-            <div className="flex flex-col gap-4">
-              {reports.map((r, i) => (
-                <div key={r.id} className="flex gap-4">
-                  <div className="h-28 w-28 shrink-0 overflow-hidden rounded-md bg-stone-200">
-                    {r.photoThumb ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={r.photoThumb} alt="Reported animal" className="h-full w-full object-cover" />
-                    ) : (
-                      <span className="flex h-full items-center justify-center text-5xl">{SPECIES_EMOJI[c.species]}</span>
-                    )}
-                  </div>
-                  <dl className="min-w-0 text-sm">
-                    {i > 0 && <dt className="font-bold text-stone-600">Additional report</dt>}
-                    <dt className="font-bold">Reporter note</dt>
-                    <dd className="mb-2 text-stone-800">{r.description || "None"}</dd>
-                    <dt className="font-bold">Channel · time · phone</dt>
-                    <dd className="mb-2">
-                      {r.channel} · {time(r.createdAt)} · {r.reporterContact ?? "not shared"}
-                      {r.photoName ? ` · ${r.photoName}` : " · no photo"}
-                    </dd>
-                    <dt className="font-bold">Follow-up answers</dt>
-                    <dd>
-                      {Object.keys(r.answers).length
-                        ? Object.entries(r.answers).map(([k, v]) => `${k}: ${v}`).join(", ")
-                        : "None"}
-                    </dd>
-                  </dl>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className={box}>
-            <h2 className={h2}>Location</h2>
-            <p className="font-semibold">{c.landmark}</p>
-            {c.lat !== undefined && c.lng !== undefined ? (
-              <p className="mb-3 text-sm text-stone-700">
-                {c.lat.toFixed(5)}, {c.lng.toFixed(5)}
-              </p>
-            ) : (
-              <p className="text-sm text-stone-600">No GPS shared. Landmark only.</p>
-            )}
-            {c.lat !== undefined && <LiveMap c={c} />}
-          </section>
+      {panel ? (
+        <>
+          {left}
+          {right}
+        </>
+      ) : (
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          {left}
+          <div className="min-w-0">{right}</div>
         </div>
-
-        <div className="flex flex-col gap-4">
-          <section className={box}>
-            <h2 className={h2}>Organization and volunteer</h2>
-            {acceptedBy ? (
-              <p className="text-sm">
-                Accepted by <b>{acceptedBy.name}</b> · {acceptedBy.phone}
-              </p>
-            ) : (
-              <p className="text-sm text-stone-600">No organization has accepted this case.</p>
-            )}
-            {c.rescuer && (
-              <p className="mt-1 text-sm">
-                Volunteer <b>{c.rescuer.name}</b> · {VEHICLE_LABEL[c.rescuer.vehicle]} · {c.rescuer.phone}
-                {c.volunteerResponse === "pending" ? " · has not accepted yet" : ""}
-                {c.etaMinutes ? ` · ETA ${c.etaMinutes} min` : ""}
-              </p>
-            )}
-          </section>
-
-          <section className={box}>
-            <h2 className={h2}>Offers{c.offerRadiusKm ? ` · radius ${c.offerRadiusKm} km` : ""}</h2>
-            {c.offers.length === 0 ? (
-              <p className="text-sm text-stone-600">No offers have been sent.</p>
-            ) : (
-              <ul className="mb-3 divide-y divide-stone-100 text-sm">
-                {c.offers.map((o) => (
-                  <li key={o.id} className="py-1.5">
-                    <p className="font-semibold">
-                      {orgName(o.orgId)}
-                      <span className="ml-2 rounded bg-stone-100 px-1.5 py-0.5 text-xs">{o.state}</span>
-                    </p>
-                    <p className="text-xs text-stone-600">
-                      {o.distanceKm !== undefined ? `${o.distanceKm} km · ` : ""}offered {time(o.offeredAt)}
-                      {o.decidedAt ? ` · answered ${time(o.decidedAt)}` : ""}
-                      {o.reason ? ` · ${o.reason}` : ""}
-                      {o.manual ? " · routed by an admin" : ""}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            )}
-            {canRoute && (
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  onClick={() => {
-                    const r = widenRadius(c.id);
-                    setErr(r.ok ? "" : r.error);
-                  }}
-                  className="rounded-md border border-stone-500 bg-white px-3 py-1.5 text-xs font-bold hover:bg-stone-100"
-                >
-                  Widen radius
-                </button>
-                <select
-                  aria-label="Route to organization"
-                  value={route}
-                  onChange={(e) => setRoute(e.target.value)}
-                  className="rounded-md border border-stone-300 bg-white px-2 py-1.5 text-xs"
-                >
-                  <option value="">Route to an organization…</option>
-                  {data.orgs
-                    .filter((o) => o.verified)
-                    .map((o) => (
-                      <option key={o.id} value={o.id}>
-                        {o.name}
-                      </option>
-                    ))}
-                </select>
-                <button
-                  disabled={!route}
-                  onClick={() => {
-                    const r = manualRoute(c.id, route);
-                    setErr(r.ok ? "" : r.error);
-                  }}
-                  className="rounded-md bg-stone-950 px-3 py-1.5 text-xs font-bold text-white disabled:opacity-40"
-                >
-                  Route
-                </button>
-              </div>
-            )}
-            {err && <p className="mt-1 text-xs font-semibold text-red-700">{err}</p>}
-          </section>
-
-          <ReferByPhone c={c} />
-
-          <section className={box}>
-            <h2 className={h2}>Timeline (everything)</h2>
-            <Timeline events={animal?.timeline ?? []} showInternal showBy />
-          </section>
-
-          <section className={box}>
-            <h2 className={h2}>First aid sent to the reporter</h2>
-            <p className="font-bold">{script.title}</p>
-            <ul className="list-disc pl-5 text-sm">
-              {script.steps.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
-          </section>
-        </div>
-      </div>
+      )}
     </div>
   );
 }

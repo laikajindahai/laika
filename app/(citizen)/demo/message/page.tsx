@@ -1,16 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Camera, MapPin, Mic } from "lucide-react";
 import DemoBadge from "@/components/DemoBadge";
+import BackButton from "@/components/ui/BackButton";
+import Icon from "@/components/ui/Icon";
+import type { LucideIcon } from "lucide-react";
 
-const SCRIPT: { from: "me" | "ai"; text: string }[] = [
+const SCRIPT: { from: "me" | "ai"; text: string; icon?: LucideIcon }[] = [
   {
     from: "me",
-    text: "🎤 Voice note (0:08): “Illi nayi ge accident aagide, raktha barta ide.” (Dog hit here, bleeding)",
+    icon: Mic,
+    text: "Voice note (0:08): “Illi nayi ge accident aagide, raktha barta ide.” (Dog hit here, bleeding)",
   },
-  { from: "me", text: "📷 Photo" },
-  { from: "me", text: "📍 Location pin: Silk Board Junction" },
-  { from: "ai", text: "Got it. This looks serious. Marking it CRITICAL and finding a rescuer now." },
+  { from: "me", icon: Camera, text: "Photo" },
+  { from: "me", icon: MapPin, text: "Location pin: Silk Board Junction" },
+  { from: "ai", text: "Got it. This looks serious. Finding a rescuer now." },
   {
     from: "ai",
     text: "Do not move the dog unless it is in traffic. Keep clear of its head. Press a clean cloth on the bleeding. No food or water.",
@@ -33,29 +38,30 @@ export default function MessageDemo() {
   }, [shown]);
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col">
-      <div className="flex items-center justify-between bg-emerald-700 p-4 text-white">
-        <p className="font-bold">PawAlert Rescue</p>
-        <DemoBadge />
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-5 pb-safe">
+      <BackButton fallback="/" label="Home" />
+      <div className="flex items-center justify-between gap-3 py-2">
+        <h1 className="text-base font-medium">PawAlert rescue</h1>
+        <DemoBadge note="Scripted, no real WhatsApp connection" />
       </div>
-      <p className="bg-amber-50 px-4 py-1.5 text-xs text-amber-800">
-        Scripted demo. No real WhatsApp connection.
-      </p>
-      <div className="flex flex-1 flex-col gap-2 bg-[#efeae2] p-4">
+      <ul className="flex min-h-64 flex-1 flex-col gap-2 rounded-md border border-line bg-surface p-4" aria-live="polite">
         {SCRIPT.slice(0, shown).map((m, i) => (
-          <div
+          <li
             key={i}
-            className={`max-w-[85%] rounded-xl px-3 py-2 text-sm shadow-sm ${
-              m.from === "me" ? "self-end bg-[#d9fdd3]" : "self-start bg-white"
+            className={`flex max-w-[85%] items-start gap-2 rounded-md border px-3 py-2 text-sm ${
+              m.from === "me" ? "self-end border-line-strong bg-raised" : "self-start border-line bg-bg"
             }`}
           >
+            {m.icon && (
+              <span className="mt-0.5 text-muted">
+                <Icon as={m.icon} />
+              </span>
+            )}
             {m.text}
-          </div>
+          </li>
         ))}
-        {shown < SCRIPT.length && (
-          <div className="self-start rounded-xl bg-white px-3 py-2 text-sm text-stone-400">typing…</div>
-        )}
-      </div>
+        {shown < SCRIPT.length && <li className="self-start px-3 py-2 text-sm text-muted">typing</li>}
+      </ul>
     </main>
   );
 }

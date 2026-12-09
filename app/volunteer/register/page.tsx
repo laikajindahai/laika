@@ -14,6 +14,9 @@ import {
   VEHICLE_OPTIONS,
 } from "@/lib/volunteers";
 import { Chips, DemoNote, Field, INPUT } from "@/components/Field";
+import BackButton from "@/components/ui/BackButton";
+import Button, { LinkButton } from "@/components/ui/Button";
+import Chip from "@/components/ui/Chip";
 
 export default function VolunteerRegisterPage() {
   const data = useStore();
@@ -83,15 +86,14 @@ export default function VolunteerRegisterPage() {
 
   if (done) {
     return (
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-4 p-6 text-center">
-        <p className="text-5xl">✅</p>
-        <h1 className="text-3xl font-extrabold">You&apos;re registered</h1>
-        <p className="text-lg text-stone-700">
+      <main className="pt-safe pb-safe mx-auto flex min-h-dvh w-full max-w-md flex-1 flex-col justify-center gap-4 px-4 py-8">
+        <h1 className="text-2xl">You are registered</h1>
+        <p className="text-sm text-muted">
           Thank you, {name}. Your request to join is waiting for the organization to approve it. You can log in with your phone and PIN meanwhile.
         </p>
-        <Link href="/volunteer/login" className="rounded-2xl bg-stone-950 py-4 text-lg font-extrabold text-white">
+        <LinkButton href="/volunteer/login" variant="primary" block>
           Log in
-        </Link>
+        </LinkButton>
       </main>
     );
   }
@@ -99,12 +101,10 @@ export default function VolunteerRegisterPage() {
   const verified = (data?.orgs ?? []).filter((o) => o.verified);
 
   return (
-    <main className="mx-auto w-full max-w-md flex-1 p-5">
-      <Link href="/welcome" className="text-sm font-bold text-stone-700 underline">
-        ← Back
-      </Link>
-      <h1 className="mt-2 text-2xl font-extrabold">Become a volunteer</h1>
-      <p className="mb-5 text-sm text-stone-600">Help rescue animals near you. The organization you join assigns you tasks, one at a time, once it approves you.</p>
+    <main className="pt-safe pb-safe mx-auto w-full max-w-md flex-1 px-4 py-6">
+      <BackButton fallback="/volunteer/login" />
+      <h1 className="mt-2 text-2xl">Become a volunteer</h1>
+      <p className="mb-5 mt-1 text-sm text-muted">Help rescue animals near you. The organization you join assigns you tasks, one at a time, once it approves you.</p>
 
       <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
         <Field label="Join an organization" error={errors.orgId}>
@@ -148,30 +148,22 @@ export default function VolunteerRegisterPage() {
         <Field label="Area or pin code" error={errors.area}>
           <input className={INPUT} value={area} onChange={(e) => setArea(e.target.value)} />
         </Field>
-        <Field label="Skills" error={errors.skills}>
+        <Field group label="Skills" error={errors.skills}>
           <Chips options={SKILL_OPTIONS} value={skills} onChange={setSkills} />
         </Field>
-        <Field label="Animals you can handle" error={errors.animals}>
+        <Field group label="Animals you can handle" error={errors.animals}>
           <Chips options={ANIMAL_OPTIONS} value={animals} onChange={setAnimals} />
         </Field>
-        <Field label="Vehicle" error={errors.vehicle}>
+        <Field group label="Vehicle" error={errors.vehicle}>
           <div className="flex flex-wrap gap-2">
             {VEHICLE_OPTIONS.map((v) => (
-              <button
-                type="button"
-                key={v.value}
-                aria-pressed={vehicle === v.value}
-                onClick={() => setVehicle(v.value)}
-                className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold ${
-                  vehicle === v.value ? "border-stone-950 bg-stone-950 text-white" : "border-stone-300 bg-white"
-                }`}
-              >
+              <Chip key={v.value} selected={vehicle === v.value} onClick={() => setVehicle(v.value)}>
                 {v.label}
-              </button>
+              </Chip>
             ))}
           </div>
         </Field>
-        <Field label="Availability: days" error={errors.days}>
+        <Field group label="Availability: days" error={errors.days}>
           <Chips options={DAY_OPTIONS} value={days} onChange={setDays} />
         </Field>
         <div className="grid grid-cols-2 gap-3">
@@ -182,15 +174,15 @@ export default function VolunteerRegisterPage() {
             <input className={INPUT} type="time" value={to} onChange={(e) => setTo(e.target.value)} />
           </Field>
         </div>
-        <Field label="Languages" error={errors.languages}>
+        <Field group label="Languages" error={errors.languages}>
           <Chips options={LANGUAGE_OPTIONS} value={languages} onChange={setLanguages} />
         </Field>
 
         <DemoNote />
-        <button disabled={busy} className="rounded-2xl bg-stone-950 py-4 text-lg font-extrabold text-white disabled:opacity-50">
+        <Button type="submit" variant="primary" loading={busy} block>
           Register
-        </button>
-        <Link href="/volunteer/login" className="text-center text-sm text-stone-600 underline">
+        </Button>
+        <Link href="/volunteer/login" className="flex min-h-11 items-center justify-center text-sm text-muted underline hover:text-fg">
           Already registered? Log in
         </Link>
       </form>

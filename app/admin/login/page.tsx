@@ -1,4 +1,5 @@
 import DemoCredentials from "@/components/DemoCredentials";
+import Card from "@/components/ui/Card";
 import { demoKeyHint } from "@/lib/roleAuth";
 import AdminLoginForm from "./LoginForm";
 
@@ -7,13 +8,13 @@ import AdminLoginForm from "./LoginForm";
 export default function AdminLoginPage() {
   const key = demoKeyHint("admin");
   return (
-    <main className="flex flex-1 items-center justify-center bg-stone-100 p-6">
-      <div className="w-full max-w-sm rounded-2xl border border-stone-300 bg-white p-6 shadow-sm">
-        <h1 className="mb-1 text-xl font-extrabold">PawAlert Admin</h1>
-        <p className="mb-5 text-sm text-stone-600">Platform operators only.</p>
+    <main className="flex flex-1 items-center justify-center p-4">
+      <Card className="w-full max-w-sm p-6">
+        <h1 className="mb-1 text-xl">PawAlert Admin</h1>
+        <p className="mb-5 text-sm text-muted">Platform operators only.</p>
         <AdminLoginForm />
         {key && <DemoCredentials lines={[{ label: "Key", value: key }]} />}
-      </div>
+      </Card>
     </main>
   );
 }

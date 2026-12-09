@@ -13,7 +13,7 @@ export interface Point {
 
 const pin = L.divIcon({
   className: "",
-  html: '<div style="font-size:34px;line-height:1;transform:translate(-50%,-100%)">📍</div>',
+  html: '<div style="width:20px;height:20px;border-radius:9999px;background:#c2514e;border:3px solid #ededed;transform:translate(-50%,-50%)"></div>',
   iconSize: [0, 0],
 });
 
@@ -77,6 +77,6 @@ export default function LeafletPinPreview({ point, onMove }: { point: Point; onM
     };
   }, [mounted, lat, lng]);
 
-  if (!mounted) return <div className="h-44 w-full animate-pulse rounded-2xl bg-stone-200" />;
-  return <div ref={box} className="z-0 h-44 w-full rounded-2xl border-2 border-stone-400" />;
+  if (!mounted) return <div className="h-44 w-full rounded-md bg-raised" />;
+  return <div ref={box} className="z-0 h-44 w-full rounded-md border border-line-strong" />;
 }

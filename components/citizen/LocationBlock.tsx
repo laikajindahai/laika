@@ -2,17 +2,18 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
+import { MapPin } from "lucide-react";
 import MapBoundary from "@/components/maps/MapBoundary";
+import Button from "@/components/ui/Button";
+import Icon from "@/components/ui/Icon";
+import { Field, Input } from "@/components/ui/Field";
 import type { Point } from "./LeafletPinPreview";
 
 // Leaflet and OpenStreetMap, loaded on the client only.
 const LeafletPinPreview = dynamic(() => import("./LeafletPinPreview"), {
   ssr: false,
-  loading: () => <div className="h-44 w-full animate-pulse rounded-2xl bg-stone-200" />,
+  loading: () => <div className="h-44 w-full rounded-md bg-raised" />,
 });
-
-const BTN = "w-full rounded-2xl p-5 text-xl font-extrabold";
-const FIELD = "w-full rounded-2xl border-2 border-stone-500 bg-white p-4 text-lg";
 
 export interface LocationProps {
   geo: Point | null;
@@ -24,31 +25,28 @@ export interface LocationProps {
   demoPoint: Point | null;
 }
 
-// "Use my location" (browser GPS), a landmark box, a draggable-pin preview, and the demo lat,lng override.
-export default function LocationBlock({
-  geo,
-  setGeo,
-  landmark,
-  setLandmark,
-  demoLoc,
-  setDemoLoc,
-  demoPoint,
-}: LocationProps) {
+// Browser location with a "Change" link, a landmark box, a draggable-pin preview, and the demo lat,lng override.
+export default function LocationBlock({ geo, setGeo, landmark, setLandmark, demoLoc, setDemoLoc, demoPoint }: LocationProps) {
   const [geoMsg, setGeoMsg] = useState("");
+  const [finding, setFinding] = useState(false);
   const point = demoPoint ?? geo; // the demo location wins over GPS
 
   function useMyLocation() {
     if (!navigator.geolocation) {
-      setGeoMsg("Location not available. Type a landmark instead.");
+      setGeoMsg("Location is not available. Type a landmark instead.");
       return;
     }
-    setGeoMsg("Finding you…");
+    setGeoMsg("");
+    setFinding(true);
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         setGeo({ lat: pos.coords.latitude, lng: pos.coords.longitude });
-        setGeoMsg("");
+        setFinding(false);
       },
-      () => setGeoMsg("Could not get location. Type a landmark instead."),
+      () => {
+        setFinding(false);
+        setGeoMsg("Could not get your location. Type a landmark instead.");
+      },
       { timeout: 8000, enableHighAccuracy: true },
     );
   }
@@ -60,44 +58,56 @@ export default function LocationBlock({
 
   return (
     <div className="flex flex-col gap-4">
-      <button
-        type="button"
-        onClick={useMyLocation}
-        className={`${BTN} ${geo ? "bg-emerald-700 text-white" : "border-2 border-stone-950 bg-white"}`}
-      >
-        {geo ? `📍 Location shared (${geo.lat.toFixed(3)}, ${geo.lng.toFixed(3)})` : "📍 Use my location"}
-      </button>
-      {geoMsg && <p className="text-sm font-bold text-red-800">{geoMsg}</p>}
+      {point ? (
+        <div className="flex items-center justify-between gap-3 rounded-md border border-line bg-surface px-3 py-2">
+          <p className="flex items-center gap-2 text-sm">
+            <Icon as={MapPin} />
+            <span>
+              Location shared <span className="tnum text-muted">({point.lat.toFixed(3)}, {point.lng.toFixed(3)})</span>
+            </span>
+          </p>
+          <button
+            type="button"
+            onClick={useMyLocation}
+            disabled={finding}
+            className="inline-flex min-h-11 items-center px-1 text-sm text-muted underline transition-colors duration-150 hover:text-fg disabled:opacity-40"
+          >
+            {finding ? "Finding you" : "Change"}
+          </button>
+        </div>
+      ) : (
+        <Button variant="secondary" onClick={useMyLocation} loading={finding} block icon={finding ? undefined : <Icon as={MapPin} />}>
+          {finding ? "Finding you" : "Use my location"}
+        </Button>
+      )}
+      {geoMsg && (
+        <p role="alert" className="text-sm text-fg">
+          {geoMsg}
+        </p>
+      )}
 
-      <input
-        value={landmark}
-        onChange={(e) => setLandmark(e.target.value)}
-        placeholder="Landmark (for example: next to the bus stop)"
-        className={FIELD}
-      />
+      <Field label="Landmark" hint="For example: next to the bus stop">
+        {(id, d) => <Input id={id} aria-describedby={d} value={landmark} onChange={(e) => setLandmark(e.target.value)} />}
+      </Field>
 
       {point && (
         <div>
           <MapBoundary className="h-44 w-full">
             <LeafletPinPreview point={point} onMove={movePin} />
           </MapBoundary>
-          <p className="mt-1 text-xs font-bold text-stone-600">Drag the pin to correct the position.</p>
+          <p className="mt-1 text-xs text-muted">Drag the pin to correct the position.</p>
         </div>
       )}
 
-      <div>
-        <input
-          value={demoLoc}
-          onChange={(e) => setDemoLoc(e.target.value)}
-          placeholder="Demo location: lat,lng (for testing)"
-          className="w-full rounded-xl border border-dashed border-stone-400 bg-stone-50 p-3 text-sm"
-        />
-        {demoLoc && (
-          <p className={`mt-1 text-xs font-semibold ${demoPoint ? "text-emerald-800" : "text-red-800"}`}>
-            {demoPoint ? "Using the demo location instead of GPS." : "Use the form 12.9177, 77.6233"}
-          </p>
-        )}
-      </div>
+      <details className="text-sm text-muted">
+        <summary className="inline-flex min-h-11 cursor-pointer items-center">Demo location for testing</summary>
+        <div className="mt-1">
+          <Input value={demoLoc} onChange={(e) => setDemoLoc(e.target.value)} placeholder="12.9177, 77.6233" aria-label="Demo location, latitude and longitude" />
+          {demoLoc && (
+            <p className="mt-1 text-xs text-fg">{demoPoint ? "Using the demo location instead of GPS." : "Use the form 12.9177, 77.6233"}</p>
+          )}
+        </div>
+      </details>
     </div>
   );
 }

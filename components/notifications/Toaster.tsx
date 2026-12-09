@@ -38,23 +38,20 @@ export default function Toaster({ audience }: { audience: Audience }) {
   if (toasts.length === 0) return null;
 
   return (
-    <div className="pointer-events-none fixed bottom-4 right-4 z-[60] flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-2">
+    <div aria-live="polite" className="pointer-events-none fixed bottom-20 right-4 z-[60] flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-2 md:bottom-4">
       {toasts.map((n) => (
-        <div
-          key={n.id}
-          role="status"
-          className="pointer-events-auto rounded-xl border border-stone-300 bg-white p-3 shadow-lg"
-        >
+        <div key={n.id} role="status" className="enter pointer-events-auto rounded-md border border-line-strong bg-raised">
           <button
-            className="block w-full text-left"
+            type="button"
+            className="block min-h-11 w-full p-3 text-left"
             onClick={() => {
               markRead(n.id);
               setToasts((t) => t.filter((x) => x.id !== n.id));
               router.push(notificationHref(n.audience, n.caseId));
             }}
           >
-            <span className="block text-sm font-bold">🔔 {n.title}</span>
-            <span className="block text-sm text-stone-700">{n.body}</span>
+            <span className="block text-sm font-medium">{n.title}</span>
+            <span className="block text-sm text-muted">{n.body}</span>
           </button>
         </div>
       ))}

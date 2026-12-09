@@ -1,45 +1,68 @@
 import Link from "next/link";
+import { Camera, MessageCircle, PhoneCall, Siren } from "lucide-react";
 import MyReports from "@/components/citizen/MyReports";
 import BellMenu from "@/components/notifications/BellMenu";
 import { SwitchLink, WelcomeGate } from "@/components/citizen/Welcome";
+import { LinkButton } from "@/components/ui/Button";
+import Icon from "@/components/ui/Icon";
+import { SectionTitle } from "@/components/ui/Card";
 
-const BIG =
-  "flex flex-col items-center justify-center gap-2 rounded-3xl p-6 text-xl font-bold shadow-sm";
+const QUIET =
+  "flex min-h-11 items-center justify-between gap-3 border-b border-line py-2 text-sm text-fg transition-colors duration-150 hover:text-muted";
 
 export default function Home() {
   return (
     <WelcomeGate>
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 p-5">
-      <header className="pt-4 text-center">
-        <div className="flex items-center justify-end gap-3">
-          <BellMenu audience="citizen" />
-          <SwitchLink />
-        </div>
-        <h1 className="text-3xl font-extrabold">🐾 PawAlert</h1>
-        <p className="mt-1 text-stone-600">Found an animal in distress? Tell us. No sign-up.</p>
-      </header>
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-5 pb-safe">
+        <header className="flex min-h-14 items-center justify-between gap-3">
+          <span className="text-sm font-medium">PawAlert</span>
+          <div className="flex items-center gap-3">
+            <BellMenu audience="citizen" />
+            <SwitchLink />
+          </div>
+        </header>
 
-      <Link href="/report" className={`${BIG} border border-stone-200 bg-white`}>
-        <span className="text-4xl">📷</span>Upload photo
-      </Link>
-      <Link href="/demo/message" className={`${BIG} border border-stone-200 bg-white`}>
-        <span className="text-4xl">💬</span>Message
-        <span className="text-xs font-semibold text-amber-700">Demo</span>
-      </Link>
-      <Link href="/demo/call" className={`${BIG} border border-stone-200 bg-white`}>
-        <span className="text-4xl">📞</span>Call
-        <span className="text-xs font-semibold text-amber-700">Demo</span>
-      </Link>
-      <Link href="/report?sos=1" className={`${BIG} bg-red-600 text-white`}>
-        <span className="text-4xl">🆘</span>SOS
-      </Link>
+        <section className="flex min-h-[60dvh] flex-col justify-center gap-6 py-8">
+          <h1 className="text-2xl font-medium">Found an animal in distress?</h1>
+          <div className="flex flex-col gap-3">
+            <LinkButton href="/report" variant="primary" block className="min-h-14 text-base" icon={<Icon as={Camera} />}>
+              Report an animal
+            </LinkButton>
+            <LinkButton href="/help" variant="secondary" block className="min-h-12 text-base">
+              Find help nearby
+            </LinkButton>
+          </div>
+          <p className="text-sm text-muted">No account needed.</p>
+        </section>
 
-      <MyReports />
+        <section className="flex flex-col gap-8 pb-8">
+          <MyReports />
 
-      <Link href="/help" className="rounded-2xl border-2 border-stone-950 bg-white p-4 text-center text-lg font-extrabold">
-        Rescue contacts
-      </Link>
-    </main>
+          <div>
+            <SectionTitle className="mb-1">Other ways to reach us</SectionTitle>
+            <Link href="/report?sos=1" className={QUIET}>
+              <span className="flex items-center gap-2">
+                <Icon as={Siren} />
+                SOS, top of the queue
+              </span>
+            </Link>
+            <Link href="/demo/message" className={QUIET}>
+              <span className="flex items-center gap-2">
+                <Icon as={MessageCircle} />
+                Message
+              </span>
+              <span className="text-xs text-muted">Demo</span>
+            </Link>
+            <Link href="/demo/call" className={QUIET}>
+              <span className="flex items-center gap-2">
+                <Icon as={PhoneCall} />
+                Call
+              </span>
+              <span className="text-xs text-muted">Demo</span>
+            </Link>
+          </div>
+        </section>
+      </main>
     </WelcomeGate>
   );
 }

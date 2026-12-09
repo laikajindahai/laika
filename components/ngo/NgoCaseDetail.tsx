@@ -1,38 +1,44 @@
 "use client";
 
+import { Phone } from "lucide-react";
 import { telHref } from "@/lib/contacts";
 import AiAssessmentCard from "@/components/AiAssessmentCard";
 import ReportedAt, { NewBadge } from "@/components/ReportedAt";
-import Link from "next/link";
-import { useNgo } from "@/lib/useNgo";
 import { getScript } from "@/lib/firstAid";
-import { SPECIES_EMOJI } from "@/lib/triage";
 import { effectiveLabel } from "@/lib/verify";
 import { VerificationBadge } from "@/components/badges";
 import LiveMap from "@/components/LiveMap";
 import StatusChip from "@/components/StatusChip";
 import Timeline from "@/components/Timeline";
 import UrgencyChip from "@/components/UrgencyChip";
+import BackButton from "@/components/ui/BackButton";
+import { LinkButton } from "@/components/ui/Button";
+import Card, { SectionTitle } from "@/components/ui/Card";
+import EmptyState from "@/components/ui/EmptyState";
+import Icon from "@/components/ui/Icon";
 import ActiveCaseCard from "./ActiveCaseCard";
+import NgoGate from "./NgoGate";
 import OfferCard from "./OfferCard";
+import { CaseSkeleton } from "./skeletons";
+import type { Org, StoreData } from "@/lib/types";
 
-// One case, as an NGO sees it. An NGO can only open a case that was offered to it or that it
-// accepted. It sees only the verification badge (never the signals), and only its own part of the
-// timeline: other NGOs' answers stay private.
-export default function NgoCaseDetail({ id }: { id: string }) {
-  const { data, org } = useNgo();
-  if (!data || !org) return <p className="p-6 text-stone-600">Loading…</p>;
+const WRAP = "mx-auto w-full max-w-5xl px-4 py-6 md:px-6";
 
+function Detail({ id, data, org }: { id: string; data: StoreData; org: Org }) {
   const c = data.cases.find((x) => x.id === id);
   const mine = c && (c.acceptedByOrgId === org.id || c.offers.some((o) => o.orgId === org.id));
   if (!c || !mine) {
     return (
-      <p className="p-6">
-        This case is not available to your organization.{" "}
-        <Link href="/ngo" className="underline">
-          Back to dashboard
-        </Link>
-      </p>
+      <div className={WRAP}>
+        <EmptyState
+          title="This case is not available to your organization."
+          action={
+            <LinkButton href="/ngo" variant="primary">
+              Back to dashboard
+            </LinkButton>
+          }
+        />
+      </div>
     );
   }
 
@@ -41,23 +47,18 @@ export default function NgoCaseDetail({ id }: { id: string }) {
   const script = getScript(c.firstAidScriptId);
   const events = (animal?.timeline ?? []).filter((e) => !e.internal || e.by === org.name);
   const myOffer = c.offers.find((o) => o.orgId === org.id);
-  const box = "rounded-lg border border-stone-300 bg-white p-4";
-  const h2 = "mb-2 text-xs font-extrabold uppercase tracking-wide text-stone-600";
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-6 py-6">
-      <Link href="/ngo" className="text-sm font-semibold text-stone-700 hover:underline">
-        ← Back to dashboard
-      </Link>
+    <div className={WRAP}>
+      <BackButton fallback="/ngo" label="Dashboard" />
 
       <header className="mt-2 flex flex-wrap items-center gap-3">
-        <span className="text-3xl">{SPECIES_EMOJI[c.species]}</span>
-        <h1 className="text-2xl font-extrabold">{c.label}</h1>
-        <UrgencyChip urgency={c.urgency} big />
+        <h1 className="text-2xl">{c.label}</h1>
+        <UrgencyChip urgency={c.urgency} />
         <VerificationBadge label={effectiveLabel(c)} />
         <StatusChip status={c.status} />
         <NewBadge at={c.createdAt} />
-        <ReportedAt at={c.createdAt} className="ml-auto text-sm font-semibold text-stone-600" />
+        <ReportedAt at={c.createdAt} className="ml-auto text-sm text-muted tnum" />
       </header>
 
       <div className="mt-4 flex flex-col gap-4">
@@ -66,87 +67,93 @@ export default function NgoCaseDetail({ id }: { id: string }) {
           <ActiveCaseCard c={c} org={org} volunteers={data.volunteers.filter((v) => v.orgId === org.id)} cases={data.cases} />
         )}
         {c.acceptedByOrgId !== org.id && myOffer && myOffer.state !== "pending" && (
-          <p className="rounded-lg bg-stone-100 p-3 text-sm text-stone-700">
-            Your offer: <b>{myOffer.state}</b>
+          <p className="rounded-md border border-line bg-surface p-3 text-sm text-muted">
+            Your offer: <span className="text-fg">{myOffer.state}</span>
             {myOffer.reason ? ` (${myOffer.reason})` : ""}. This case is now with another organization or the platform.
           </p>
         )}
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
-        <div className="flex flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-4">
           <AiAssessmentCard c={c} />
 
-          <section className={box}>
-            <h2 className={h2}>Summary (facts only)</h2>
-            <p>{c.summary}</p>
-            <div className="mt-2 flex flex-wrap gap-1">
+          <Card>
+            <SectionTitle className="mb-2">Summary (facts only)</SectionTitle>
+            <p className="text-sm">{c.summary}</p>
+            <div className="mt-3 flex flex-wrap gap-1.5">
               {c.parameters.map((p) => (
-                <span key={p} className="rounded bg-red-50 px-1.5 py-0.5 text-xs text-red-900 ring-1 ring-red-200">
+                <span key={p} className="rounded-full border border-line-strong px-2 py-0.5 text-xs">
                   {p}
                 </span>
               ))}
             </div>
-          </section>
+          </Card>
 
-          <section className={box}>
-            <h2 className={h2}>Photo and report</h2>
+          <Card>
+            <SectionTitle className="mb-2">Photo and report</SectionTitle>
             <div className="flex gap-4">
-              <div className="h-28 w-28 shrink-0 overflow-hidden rounded-md bg-stone-200">
+              <div className="h-28 w-28 shrink-0 overflow-hidden rounded-md border border-line bg-raised">
                 {c.photoThumb ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={c.photoThumb} alt="Reported animal" className="h-full w-full object-cover" />
                 ) : (
-                  <span className="flex h-full items-center justify-center text-5xl">{SPECIES_EMOJI[c.species]}</span>
+                  <span className="flex h-full items-center justify-center px-2 text-center text-xs text-muted">No photo</span>
                 )}
               </div>
-              <p className="text-sm text-stone-800">{report?.description || "No description."}</p>
+              <p className="text-sm">{report?.description || "No description."}</p>
             </div>
             {/* The citizen's contact is shown only to the organization that accepted the case. */}
             {c.acceptedByOrgId === org.id && (report?.reporterContact || report?.reporterName) && (
-              <p className="mt-3 text-sm">
-                Citizen: <b>{report?.reporterName ?? "Name not shared"}</b>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4 text-sm">
+                <p>
+                  <span className="text-muted">Citizen: </span>
+                  {report?.reporterName ?? "Name not shared"}
+                </p>
                 {report?.reporterContact && (
-                  <>
-                    {" "}
-                    ·{" "}
-                    <a href={telHref(report.reporterContact)} className="font-semibold underline">
-                      📞 {report.reporterContact}
-                    </a>
-                  </>
+                  <LinkButton variant="secondary" href={telHref(report.reporterContact)} icon={<Icon as={Phone} />}>
+                    <span className="tnum">{report.reporterContact}</span>
+                  </LinkButton>
                 )}
-              </p>
+              </div>
             )}
-          </section>
+          </Card>
 
-          <section className={box}>
-            <h2 className={h2}>Location</h2>
-            <p className="font-semibold">{c.landmark}</p>
+          <Card>
+            <SectionTitle className="mb-2">Location</SectionTitle>
+            <p className="text-sm">{c.landmark}</p>
             {c.lat !== undefined && c.lng !== undefined && (
-              <p className="mb-3 text-sm text-stone-700">
+              <p className="tnum mb-3 text-xs text-muted">
                 {c.lat.toFixed(5)}, {c.lng.toFixed(5)}
               </p>
             )}
             {c.lat !== undefined && <LiveMap c={c} />}
-          </section>
+          </Card>
         </div>
 
-        <div className="flex flex-col gap-4">
-          <section className={box}>
-            <h2 className={h2}>First aid sent to the reporter</h2>
-            <p className="font-bold">{script.title}</p>
-            <ul className="list-disc pl-5 text-sm">
+        <div className="flex min-w-0 flex-col gap-4">
+          <Card>
+            <SectionTitle className="mb-2">First aid sent to the reporter</SectionTitle>
+            <p className="text-sm font-medium">{script.title}</p>
+            <ul className="mt-1 list-disc pl-5 text-sm text-muted">
               {script.steps.map((s) => (
                 <li key={s}>{s}</li>
               ))}
             </ul>
-          </section>
-          <section className={box}>
-            <h2 className={h2}>Timeline</h2>
+          </Card>
+          <Card>
+            <SectionTitle className="mb-2">Timeline</SectionTitle>
             <Timeline events={events} showInternal />
-          </section>
+          </Card>
         </div>
       </div>
     </div>
   );
+}
+
+// One case, as an NGO sees it. An NGO can only open a case that was offered to it or that it
+// accepted. It sees only the verification badge (never the signals), and only its own part of the
+// timeline: other NGOs' answers stay private.
+export default function NgoCaseDetail({ id }: { id: string }) {
+  return <NgoGate fallback={<CaseSkeleton />}>{({ data, org }) => <Detail id={id} data={data} org={org} />}</NgoGate>;
 }
