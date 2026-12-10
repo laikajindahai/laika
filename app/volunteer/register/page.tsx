@@ -2,10 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { hashSecret, phoneTaken, randomSalt } from "@/lib/accounts";
 import { fieldErrors, volunteerSchema } from "@/lib/schemas";
-import { addVolunteer, getSnapshotData, useStore } from "@/lib/store";
-import { ORG_KIND_LABEL, type VolunteerRec } from "@/lib/types";
+import { registerVolunteer, useStore } from "@/lib/store";
+import { ORG_KIND_LABEL } from "@/lib/types";
 import {
   ANIMAL_OPTIONS,
   DAY_OPTIONS,
@@ -46,40 +45,19 @@ export default function VolunteerRegisterPage() {
       setErrors(fieldErrors(parsed.error));
       return;
     }
-    const snap = getSnapshotData();
-    if (phoneTaken(snap, parsed.data.phone)) {
-      setErrors({ phone: "A volunteer with this phone is already registered" });
-      return;
-    }
     setErrors({});
     setBusy(true);
-    const org = snap.orgs.find((o) => o.id === parsed.data.orgId);
     const d = parsed.data;
-    const salt = randomSalt();
-    const rec: VolunteerRec = {
-      id: `vol-${Date.now().toString(36)}`,
-      orgId: d.orgId,
-      name: d.name,
-      phone: d.phone,
-      area: d.area,
-      // Their base is near the NGO they volunteer with (there is no geocoding here).
-      lat: (org?.lat ?? 12.9716) + (Math.random() - 0.5) * 0.02,
-      lng: (org?.lng ?? 77.5946) + (Math.random() - 0.5) * 0.02,
-      skills: d.skills,
-      animals: d.animals,
-      vehicle: d.vehicle,
-      days: d.days,
-      from: d.from,
-      to: d.to,
-      languages: d.languages,
-      onShift: false,
-      approval: "pending", // the organization approves the request first
-      reliability: 0.7, // private: only nudges matching
-      salt,
-      pinHash: await hashSecret(d.pin, salt), // never the plain PIN
-      createdAt: new Date().toISOString(),
-    };
-    addVolunteer(rec);
+    // The server hashes the PIN and files the request to join (the organization approves it).
+    const r = await registerVolunteer(
+      { orgId: d.orgId, name: d.name, phone: d.phone, area: d.area, skills: d.skills, animals: d.animals, vehicle: d.vehicle, days: d.days, from: d.from, to: d.to, languages: d.languages },
+      d.pin,
+    ).catch(() => ({ ok: false as const, error: "Could not register. Try again." }));
+    if (!r.ok) {
+      setErrors(r.error.includes("phone") ? { phone: r.error } : r.error.includes("PIN") ? { pin: r.error } : { orgId: r.error });
+      setBusy(false);
+      return;
+    }
     setDone(true);
     setBusy(false);
   }

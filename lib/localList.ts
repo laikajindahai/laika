@@ -1,21 +1,14 @@
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "./reactHooks";
+import { getItem, setItem, subscribeBackend } from "./backend";
 
-// A small localStorage-backed list with a React hook. The hook returns an empty list on the server
-// and on the first client render, so pages stay hydration-safe. Data stays in this browser only.
+// A small list document with a React hook. Shared lists (notifications, messages, settings) live on the
+// server and the browser holds this role's copy (see lib/backend.ts); local-only lists (AI stats) stay in
+// this browser. The hook returns an empty list on the server and on the first client render, so pages
+// stay hydration-safe.
 export function createListStore<T>(key: string) {
-  const listeners = new Set<() => void>();
   const EMPTY: T[] = [];
   let cacheRaw: string | null | undefined;
   let cache: T[] = EMPTY;
-  let memoryRaw: string | null = null; // fallback when storage is blocked
-
-  function readRaw(): string | null {
-    try {
-      return window.localStorage.getItem(key) ?? memoryRaw;
-    } catch {
-      return memoryRaw;
-    }
-  }
 
   function parse(raw: string | null): T[] {
     try {
@@ -27,16 +20,16 @@ export function createListStore<T>(key: string) {
   }
 
   function subscribe(cb: () => void) {
-    listeners.add(cb);
+    const off = subscribeBackend(cb);
     window.addEventListener("storage", cb);
     return () => {
-      listeners.delete(cb);
+      off();
       window.removeEventListener("storage", cb);
     };
   }
 
   function getSnapshot(): T[] {
-    const raw = readRaw();
+    const raw = getItem(key);
     if (raw !== cacheRaw) {
       cacheRaw = raw;
       cache = parse(raw);
@@ -45,23 +38,13 @@ export function createListStore<T>(key: string) {
   }
 
   return {
-    // Tell subscribers to re-read storage (used by pollers; hooks only re-render if data changed).
-    notify(): void {
-      listeners.forEach((l) => l());
-    },
-    // Imperative read for event handlers and other non-React code.
+    // Kept for callers that poll; the backend notifies on every refresh.
+    notify(): void {},
     read(): T[] {
-      return typeof window === "undefined" ? EMPTY : parse(readRaw());
+      return parse(getItem(key));
     },
     write(list: T[]): void {
-      const raw = JSON.stringify(list);
-      memoryRaw = raw;
-      try {
-        window.localStorage.setItem(key, raw);
-      } catch {
-        // quota or private mode: the in-memory copy keeps the demo working
-      }
-      listeners.forEach((l) => l());
+      setItem(key, JSON.stringify(list));
     },
     useList(): T[] {
       return useSyncExternalStore(subscribe, getSnapshot, () => EMPTY);

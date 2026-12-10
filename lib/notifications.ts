@@ -1,4 +1,5 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo } from "./reactHooks";
+import { action } from "./backend";
 import { createListStore } from "./localList";
 
 // In-app notifications, kept in this browser only (localStorage "notifications").
@@ -99,11 +100,11 @@ export function getNotifications(audience: Audience, scope?: Scope): Notificatio
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
-export function markRead(id: string): void {
+export function markReadImpl(id: string): void {
   store.write(store.read().map((n) => (n.id === id ? { ...n, read: true } : n)));
 }
 
-export function markAllRead(audience: Audience, scope?: Scope): void {
+export function markAllReadImpl(audience: Audience, scope?: Scope): void {
   store.write(store.read().map((n) => (matches(n, audience, scope) ? { ...n, read: true } : n)));
 }
 
@@ -140,3 +141,7 @@ export function replaceNotifications(list: Notification[]): void {
 
 // Every notification, unfiltered.
 export const useAllNotifications = store.useList;
+
+// Changes to shared data run on the server (see lib/backend.ts).
+export const markRead = action("markRead", markReadImpl);
+export const markAllRead = action("markAllRead", markAllReadImpl);

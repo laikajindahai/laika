@@ -41,8 +41,8 @@ export default function AssignVolunteer({
     }
   }
 
-  function assign() {
-    const r = assignVolunteer(c.id, sel, org.name);
+  async function assign() {
+    const r = await assignVolunteer(c.id, sel, org.name);
     setErr(r.ok ? "" : r.error);
     if (r.ok) {
       setSent(true);

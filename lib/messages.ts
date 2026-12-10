@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo } from "./reactHooks";
 import { createListStore } from "./localList";
 
 // A short message thread per case between the citizen and the volunteer on the case.

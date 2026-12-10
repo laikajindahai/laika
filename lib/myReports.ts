@@ -1,6 +1,7 @@
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "./reactHooks";
 
-// The citizen's own report ids, kept in the browser only (no login). Key: "myReports".
+// The tracking tokens of the reports made on this device (no login). Key: "myReports". A convenience only:
+// the server also links reports to this device through an httpOnly cookie.
 const KEY = "myReports";
 const listeners = new Set<() => void>();
 let cacheRaw: string | null | undefined;

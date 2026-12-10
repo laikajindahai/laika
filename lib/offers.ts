@@ -1,5 +1,6 @@
 import { addNotification } from "./notifications";
-import { advanceCase, runRank, sendToOrg, tickDispatch, widenAndRerank } from "./autoDispatch";
+import { action, background } from "./backend";
+import { advanceCase, runRank, sendToOrgImpl, tickDispatch, widenAndRerankImpl } from "./autoDispatch";
 import { distanceKm } from "./routing";
 import { getSettings } from "./settings";
 import { logEvent, mutate, type ActionResult } from "./store";
@@ -40,7 +41,7 @@ function offerTo(c: Case, org: Org, km: number, radius: number, nowMs: number, m
 const fail = (error: string): ActionResult => ({ ok: false, error });
 
 // An NGO says yes. The first accept wins; the other pending offers are withdrawn.
-export function acceptOffer(caseId: string, orgId: string): ActionResult {
+export function acceptOfferImpl(caseId: string, orgId: string): ActionResult {
   let out: ActionResult = fail("That offer is no longer open.");
   let orgName = "";
   const withdrawn: string[] = [];
@@ -90,7 +91,7 @@ export function acceptOffer(caseId: string, orgId: string): ActionResult {
 }
 
 // An NGO says no, with a reason. The case moves straight on to the next NGO.
-export function rejectOffer(caseId: string, orgId: string, reason: string): ActionResult {
+export function rejectOfferImpl(caseId: string, orgId: string, reason: string): ActionResult {
   let out: ActionResult = fail("That offer is no longer open.");
   const s = getSettings();
   let token: string | undefined;
@@ -106,12 +107,15 @@ export function rejectOffer(caseId: string, orgId: string, reason: string): Acti
     token = advanceCase(d, c, Date.now(), s).token; // the next wave (or a wider radius) goes out at once
     out = { ok: true };
   });
-  if (token) void runRank(caseId, token);
+  if (token) {
+    const t = token;
+    background(() => runRank(caseId, t));
+  }
   return out;
 }
 
 // An NGO hands the offer to a partner NGO instead of answering itself.
-export function passOffer(caseId: string, orgId: string, partnerId: string): ActionResult {
+export function passOfferImpl(caseId: string, orgId: string, partnerId: string): ActionResult {
   let out: ActionResult = fail("That offer is no longer open.");
   const s = getSettings();
   mutate((d) => {
@@ -138,11 +142,18 @@ export function passOffer(caseId: string, orgId: string, partnerId: string): Act
 }
 
 // Admin: widen the search and re-rank.
-export function widenRadius(caseId: string, by = "Admin"): ActionResult {
-  return widenAndRerank(caseId, by);
+export function widenRadiusImpl(caseId: string, by = "Admin"): ActionResult {
+  return widenAndRerankImpl(caseId, by);
 }
 
 // Admin: send a case to a chosen organization by hand, even outside the radius.
-export function manualRoute(caseId: string, orgId: string, by = "Admin"): ActionResult {
-  return sendToOrg(caseId, orgId, by);
+export function manualRouteImpl(caseId: string, orgId: string, by = "Admin"): ActionResult {
+  return sendToOrgImpl(caseId, orgId, by);
 }
+
+// Changes to shared data run on the server (see lib/backend.ts).
+export const acceptOffer = action("acceptOffer", acceptOfferImpl);
+export const rejectOffer = action("rejectOffer", rejectOfferImpl);
+export const passOffer = action("passOffer", passOfferImpl);
+export const widenRadius = action("widenRadius", widenRadiusImpl);
+export const manualRoute = action("manualRoute", manualRouteImpl);

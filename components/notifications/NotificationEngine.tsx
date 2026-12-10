@@ -1,21 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
-import { tickOffers } from "@/lib/offers";
-import { checkOverdueCases } from "@/lib/store";
-
-// Keeps the platform moving while any dashboard is open: offers time out and move to the next NGO,
-// and the admin alerts (a CRITICAL case still waiting) are raised. Everything is state in
-// localStorage, so a second open tab does not double anything up. Renders nothing.
+// The platform now moves on the server: every poll of /api/state times out offers, sends dispatch waves and
+// raises admin alerts (at most once every 2 seconds, whoever is polling). Kept so the layouts stay the
+// same. Renders nothing.
 export default function NotificationEngine() {
-  useEffect(() => {
-    const run = () => {
-      tickOffers();
-      checkOverdueCases();
-    };
-    run();
-    const t = setInterval(run, 2000);
-    return () => clearInterval(t);
-  }, []);
   return null;
 }

@@ -1,4 +1,5 @@
 import { createListStore } from "./localList";
+import { action } from "./backend";
 import type { Urgency } from "./types";
 
 // How offers are released for each urgency. first and second are counts (0 = everyone left); the
@@ -41,11 +42,11 @@ export function getSettings(): Settings {
   return saved ? { ...DEFAULT_SETTINGS, ...saved, tiers: { ...DEFAULT_SETTINGS.tiers, ...saved.tiers } } : DEFAULT_SETTINGS;
 }
 
-export function saveSettings(s: Settings): void {
+export function saveSettingsImpl(s: Settings): void {
   store.write([s]);
 }
 
-export function resetSettings(): void {
+export function resetSettingsImpl(): void {
   store.write([]);
 }
 
@@ -53,3 +54,7 @@ export function useSettings(): Settings {
   const list = store.useList();
   return list[0] ? { ...DEFAULT_SETTINGS, ...list[0], tiers: { ...DEFAULT_SETTINGS.tiers, ...list[0].tiers } } : DEFAULT_SETTINGS;
 }
+
+// Changes to shared data run on the server (see lib/backend.ts).
+export const saveSettings = action("saveSettings", saveSettingsImpl);
+export const resetSettings = action("resetSettings", resetSettingsImpl);

@@ -4,10 +4,10 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import { Camera, Image as ImageIcon } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { detectSpecies, questionsFor, triage } from "@/lib/triage";
-import { addReport, getSnapshotData, mergeReport, useStore, type NewReport } from "@/lib/store";
+import { fileReport, useStore, type NewReport } from "@/lib/store";
 import { getScript } from "@/lib/firstAid";
 import { citizenLabel } from "@/lib/types";
-import { findDuplicate, fingerprintFile } from "@/lib/duplicates";
+import { fingerprintFile } from "@/lib/duplicates";
 import { addMyReport } from "@/lib/myReports";
 import { aiEnabled, fetchAiAssess, fetchAiQuestions } from "@/lib/ai/client";
 import { mergeAssessment } from "@/lib/ai/merge";
@@ -18,6 +18,7 @@ import { useVoiceField } from "@/lib/useSpeech";
 import ChatIntake, { type ChatData } from "@/components/citizen/ChatIntake";
 import { MicButton, VoicePanel } from "@/components/citizen/Voice";
 import LocationBlock from "@/components/citizen/LocationBlock";
+import TrackingLink from "@/components/citizen/TrackingLink";
 import BackButton from "@/components/ui/BackButton";
 import Button, { LinkButton } from "@/components/ui/Button";
 import Card, { SectionTitle } from "@/components/ui/Card";
@@ -133,7 +134,7 @@ function ReportFlow() {
   const pendingChat = useRef<ChatData | null>(null);
   const lastChat = useRef<ChatData | null>(null); // the chat answers, kept so a rejected photo does not lose them
   const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [outcome, setOutcome] = useState<{ caseId: string; merged: boolean } | null>(null);
+  const [outcome, setOutcome] = useState<{ caseId: string; token: string; merged: boolean } | null>(null);
   const [mode, setMode] = useState<Mode>("form");
   const [lang, setLang] = useState("en-IN");
   // Speech fills the description box and leaves it editable.
@@ -223,18 +224,6 @@ function ReportFlow() {
       channel: sos ? "sos" : "web",
     };
 
-    // Step 1 location (within 20 m), step 2 photo (similarity above 70%).
-    const snap = getSnapshotData();
-    const dup = findDuplicate(location.lat, location.lng, fingerprint, snap.cases, snap.reports);
-    if (dup?.kind === "merge") {
-      const merged = mergeReport(dup.case.id, input, { distanceM: dup.distanceM, similarity: dup.similarity });
-      if (merged) {
-        addMyReport(merged.reportId);
-        setOutcome({ caseId: merged.case.id, merged: true });
-        return undefined;
-      }
-    }
-
     const rule = triage({ description: p.description, fileName: p.file?.name, answers: p.answers, location, sos });
     // Advisory AI assessment. The final urgency is the higher of the rule-based triage and the AI;
     // the AI never lowers it. No name, phone or coordinates are sent.
@@ -252,14 +241,12 @@ function ReportFlow() {
     input.aiUnavailable = unavailable;
     input.photoUnchecked = Boolean(p.file) && !ai?.photoSent;
     const result = merged.result;
-    // A nearby case whose photo could not be compared is flagged for a coordinator, never auto-merged.
-    const created = addReport(
-      input,
-      result,
-      dup?.kind === "possible" ? { possibleDuplicate: { caseId: dup.case.id, distanceM: dup.distanceM } } : undefined,
-    );
-    addMyReport(created.reportId);
-    setOutcome({ caseId: created.case.id, merged: false });
+    // The server checks for a duplicate against every case (location within 20 m, then the photo), merges or
+    // creates the case, and returns a tracking token for this report. The token is kept on this device.
+    const filed = await fileReport(input, result);
+    if (!filed?.token) throw new Error("report not saved");
+    addMyReport(filed.token);
+    setOutcome({ caseId: filed.caseId, token: filed.token, merged: filed.merged });
     return undefined;
   }
 
@@ -419,7 +406,8 @@ function ReportFlow() {
           <h2 className="text-xl font-medium">This animal is already being handled.</h2>
           <p className="mt-1 text-sm text-muted">Your photo and note were added to the existing report.</p>
         </Card>
-        <LinkButton href={`/track/${outcome.caseId}`} variant="primary" block className="min-h-14 text-base">
+        <TrackingLink token={outcome.token} />
+        <LinkButton href={`/track/${outcome.token}`} variant="primary" block className="min-h-14 text-base">
           Track this report
         </LinkButton>
       </Panel>
@@ -445,6 +433,7 @@ function ReportFlow() {
               </dd>
             </dl>
           </section>
+          <TrackingLink token={outcome.token} />
           {c && safetyMessage(safetyForCase(c)) && (
             <p role="note" className="rounded-md border border-line-strong bg-surface p-3 text-base font-medium">
               {safetyMessage(safetyForCase(c))}
@@ -464,7 +453,7 @@ function ReportFlow() {
           )}
         </Panel>
         <StickyBar>
-          <LinkButton href={`/track/${outcome.caseId}`} variant="primary" block className="min-h-12 text-base">
+          <LinkButton href={`/track/${outcome.token}`} variant="primary" block className="min-h-12 text-base">
             Track this report
           </LinkButton>
         </StickyBar>

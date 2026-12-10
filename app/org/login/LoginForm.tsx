@@ -2,9 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { checkNgoLogin } from "@/lib/accounts";
 import { ngoSession } from "@/lib/session";
-import { getSnapshotData } from "@/lib/store";
 import Button from "@/components/ui/Button";
 import { Field, Input } from "@/components/ui/Field";
 
@@ -21,19 +19,21 @@ export default function LoginForm() {
     setBusy(true);
     setError("");
     try {
-      // The account lives in this browser, so the password is checked here. The server only issues the
-      // session cookie. Demo grade, not real authentication.
-      const org = await checkNgoLogin(getSnapshotData(), email, secret);
-      let ok = false;
-      if (org) {
-        ok = (
-          await fetch("/api/org/login", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ account: { id: org.id, name: org.name } }),
-          })
-        ).ok;
-        if (ok) ngoSession.set({ orgId: org.id, name: org.name });
+      // Checked on the server; it sets a signed session cookie for this organization.
+      const res = await fetch("/api/org/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password: secret }),
+      });
+      const ok = res.ok;
+      if (res.status === 429) {
+        setError("Too many tries. Wait a few minutes.");
+        setBusy(false);
+        return;
+      }
+      if (ok) {
+        const who = (await res.json()) as { id: string; name: string };
+        ngoSession.set({ orgId: who.id, name: who.name });
       }
       if (ok) {
         router.replace("/org");

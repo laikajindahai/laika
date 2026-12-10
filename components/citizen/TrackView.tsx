@@ -2,6 +2,8 @@
 
 import ReportedAt from "@/components/ReportedAt";
 import { Phone } from "lucide-react";
+import { useEffect, useState } from "react";
+import { setExtraToken } from "@/lib/backend";
 import { useStore } from "@/lib/store";
 import { getScript } from "@/lib/firstAid";
 import { telHref } from "@/lib/contacts";
@@ -62,17 +64,30 @@ function RescuerCard({ c }: { c: Case }) {
   );
 }
 
+// `id` is the report's tracking token (from the link). The server sends this case only to a device that
+// filed it or that holds its token; anything else is "Report not found".
 export default function TrackView({ id }: { id: string }) {
   const data = useStore();
-  if (!data) return <TrackSkeleton />;
+  const [askedFor, setAskedFor] = useState<string | null>(null);
+  useEffect(() => {
+    let live = true;
+    void setExtraToken(id).then(() => {
+      if (live) setAskedFor(id);
+    });
+    return () => {
+      live = false;
+      void setExtraToken(null);
+    };
+  }, [id]);
+  if (!data || askedFor !== id) return <TrackSkeleton />;
 
-  const c = data.cases.find((x) => x.id === id);
+  const c = data.cases.find((x) => x.access?.some((a) => a.token === id)) ?? data.cases.find((x) => x.id === id);
   if (!c) {
     return (
       <div className="flex flex-col gap-4 p-5">
         <BackButton fallback="/" label="Home" />
         <EmptyState
-          title="We cannot find this report on this device."
+          title="Report not found"
           action={
             <LinkButton href="/" variant="secondary">
               Back home

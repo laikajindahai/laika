@@ -1,12 +1,14 @@
-import { useEffect, useMemo, useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore } from "./reactHooks";
+import { action, background, getItem, isLoaded, newToken, refresh, requestInfo, setItem, subscribeBackend } from "./backend";
+import { findDuplicate } from "./duplicates";
+import { emailTaken, hashSecret, phoneKey, phoneTaken, randomSalt } from "./accounts";
 import { etaMinutes, VEHICLE_LABEL } from "./dispatch";
 import { buildSeed } from "./mockData";
 import { aiNeedsConfirm } from "./ai/merge";
 import { CARE_LEVEL_LABEL, type AiAssessmentRecord } from "./ai/schemas";
 import { tickOffers } from "./offers";
-import { dispatchCase } from "./autoDispatch";
+import { dispatchCaseImpl } from "./autoDispatch";
 import { replaceMessages } from "./messages";
-import { readMyReportIds, setMyReports } from "./myReports";
 import { addNotification, removeNotifications, replaceNotifications } from "./notifications";
 import { distanceKm } from "./routing";
 import { SPECIES_LABEL, triage, type TriageResult } from "./triage";
@@ -32,31 +34,20 @@ import {
   type VolunteerRec,
 } from "./types";
 
-// localStorage-backed store, seeded from mockData. Client-only: every function that touches
-// storage must run in an event handler or effect, never during server render.
-// Everything the four areas share lives here: cases, reports, animals, NGOs and volunteers.
+// The shared store: cases, reports, animals, organizations and volunteers. It lives on the server
+// (Supabase, see lib/backend.ts and lib/server/state.ts). Changes run on the server as actions; the
+// browser holds only what its role may see and refreshes it every 2 seconds.
 
 const KEY = "pawalert:v4"; // v4: one organization type, volunteer approval, no seed data (older keys are ignored)
 const POLL_MS = 2000;
-let memoryRaw: string | null = null; // fallback when localStorage is blocked
-const listeners = new Set<() => void>();
+const EMPTY_DATA: StoreData = { animals: [], reports: [], cases: [], orgs: [], volunteers: [] };
 
 function readRaw(): string | null {
-  try {
-    return window.localStorage.getItem(KEY) ?? memoryRaw;
-  } catch {
-    return memoryRaw;
-  }
+  return getItem(KEY);
 }
 
 function writeRaw(raw: string) {
-  memoryRaw = raw;
-  try {
-    window.localStorage.setItem(KEY, raw);
-  } catch {
-    // quota or private mode: memory copy keeps the demo working
-  }
-  listeners.forEach((l) => l());
+  setItem(KEY, raw);
 }
 
 function parse(raw: string | null): StoreData | null {
@@ -102,12 +93,15 @@ function applySeed(nowMs: number): StoreData {
   writeRaw(JSON.stringify(seed.data));
   replaceNotifications(seed.notifications);
   replaceMessages(seed.messages);
-  setMyReports(seed.myReports);
   return seed.data;
 }
 
+// The server seeds an empty store with the demo data. A browser never seeds: before its first copy
+// arrives it sees an empty store.
 function load(): StoreData {
-  return parse(readRaw()) ?? applySeed(Date.now());
+  const d = parse(readRaw());
+  if (d) return d;
+  return typeof window === "undefined" ? applySeed(Date.now()) : EMPTY_DATA;
 }
 
 function save(data: StoreData) {
@@ -120,7 +114,7 @@ function save(data: StoreData) {
 function txn(compute: (d: StoreData) => StoreData | null): void {
   for (let attempt = 0; attempt < 6; attempt++) {
     const raw0 = readRaw();
-    const d = parse(raw0) ?? applySeed(Date.now());
+    const d = parse(raw0) ?? load();
     const out = compute(d);
     if (out === null) return;
     if (attempt < 5 && raw0 !== null && readRaw() !== raw0) continue;
@@ -136,24 +130,23 @@ export function mutate(fn: (d: StoreData) => boolean | void): void {
 
 // Admin: put the demo data back: the one demo organization, no volunteers, no cases (the imported
 // hospital listings are reloaded by the caller, see resetListings in lib/hospitals.ts).
-export function resetDemo(): void {
+export function resetDemoImpl(): void {
   applySeed(Date.now());
 }
 
 // Admin: a fresh start. Removes every case, report, animal timeline and offer (offers live on the
 // cases), plus notifications, citizen messages and this device's "myReports" list. NGOs, volunteers
 // and their logins, contacts and matching settings are kept.
-export function clearAllCases(): void {
+export function clearAllCasesImpl(): void {
   const d = load();
   save({ ...d, cases: [], reports: [], animals: [] });
   replaceNotifications([]);
   replaceMessages([]);
-  setMyReports([]);
 }
 
 // Admin: note that a case was referred to a directory listing by phone. Internal, and it does not
 // change the case status.
-export function logReferral(caseId: string, listingName: string, note?: string): void {
+export function logReferralImpl(caseId: string, listingName: string, note?: string): void {
   mutate((d) => {
     const c = d.cases.find((x) => x.id === caseId);
     if (!c) return false;
@@ -199,6 +192,12 @@ export function logEvent(d: StoreData, c: Case, text: string, by: string, intern
 }
 
 // ---- Creating reports ----
+
+// The report ids this device filed earlier (used by the silent verification check).
+function ownReportIdsOf(data: StoreData, deviceId: string | undefined): string[] {
+  if (!deviceId) return [];
+  return data.cases.flatMap((c) => (c.access ?? []).filter((a) => a.deviceId === deviceId && a.reportId).map((a) => a.reportId as string));
+}
 
 export interface NewReport {
   description: string;
@@ -311,7 +310,7 @@ function makeAnimal(result: TriageResult, animalId: string, reportId: string, ca
 }
 
 // Creates the Animal, Report and Case together. The offer engine (lib/offers.ts) picks it up from there.
-export function addReport(
+export function addReportImpl(
   input: NewReport,
   result: TriageResult,
   opts?: { possibleDuplicate?: { caseId: string; distanceM: number } },
@@ -332,7 +331,7 @@ export function addReport(
     const verification = verifyReport(report, {
       now: Date.now(),
       reports: data.reports,
-      ownReportIds: readMyReportIds(),
+      ownReportIds: ownReportIdsOf(data, requestInfo().deviceId),
       selfId: reportId,
     });
     const dupe = opts?.possibleDuplicate;
@@ -349,26 +348,45 @@ export function addReport(
     }
     return { ...data, animals: [...data.animals, animal], reports: [...data.reports, report], cases: [...data.cases, c] };
   });
-  // Two tabs can submit in the same millisecond, and the browser's per-tab storage cache can let one
-  // write overwrite the other. A report must never be lost, so check shortly after and put it back.
-  for (const delay of [400, 1500]) {
-    setTimeout(() => {
-      txn((d) => {
-        if (d.cases.some((x) => x.id === caseId)) return null;
-        return { ...d, animals: [...d.animals, keepAnimal], reports: [...d.reports, keepReport], cases: [...d.cases, c] };
-      });
-    }, delay);
-  }
+  void keepReport;
+  void keepAnimal;
   notifyNewCase(c);
   // Start dispatch now, at submit time, so a verified case does not wait for a dashboard timer. It is
   // idempotent and the 2-second tick would start it anyway. (A Suspicious or possible-duplicate case is
   // "under_review" and is skipped until a person releases it.)
-  void dispatchCase(caseId);
+  background(() => dispatchCaseImpl(caseId));
   return { case: c, reportId };
 }
 
+// The citizen's submit, on the server: duplicate check against every case (the browser only sees its
+// own), then merge or create, and a tracking token tied to this device. Returns what the success screen
+// needs. The token is the citizen's link to the case from any device (/track/<token>).
+export function fileReportImpl(input: NewReport, result: TriageResult): { caseId: string; reportId: string; merged: boolean; token: string } {
+  const info = requestInfo();
+  const token = newToken();
+  const data = load();
+  const dup = findDuplicate(input.location.lat, input.location.lng, input.fingerprint, data.cases, data.reports);
+  let out: { caseId: string; reportId: string; merged: boolean } | null = null;
+  if (dup?.kind === "merge") {
+    const m = mergeReportImpl(dup.case.id, input, { distanceM: dup.distanceM, similarity: dup.similarity });
+    if (m) out = { caseId: m.case.id, reportId: m.reportId, merged: true };
+  }
+  if (!out) {
+    const created = addReportImpl(input, result, dup?.kind === "possible" ? { possibleDuplicate: { caseId: dup.case.id, distanceM: dup.distanceM } } : undefined);
+    out = { caseId: created.case.id, reportId: created.reportId, merged: false };
+  }
+  const caseId = out.caseId;
+  const reportId = out.reportId;
+  mutate((d) => {
+    const c = d.cases.find((x) => x.id === caseId);
+    if (!c) return false;
+    c.access = [...(c.access ?? []), { deviceId: info.deviceId, token, reportId }];
+  });
+  return { ...out, token };
+}
+
 // Duplicate found: attach the report to the existing case as an "Additional report" (PRD 9.1).
-export function mergeReport(
+export function mergeReportImpl(
   caseId: string,
   input: NewReport,
   meta: { distanceM: number; similarity: number },
@@ -421,7 +439,7 @@ export function mergeReport(
 }
 
 // Admin override (PRD 9.1): split every additional report back out into its own case.
-export function undoMerge(caseId: string): void {
+export function undoMergeImpl(caseId: string): void {
   const data = load();
   const target = data.cases.find((c) => c.id === caseId);
   if (!target || target.reportIds.length < 2) return;
@@ -468,7 +486,7 @@ export function undoMerge(caseId: string): void {
 }
 
 // An admin confirms a "possible duplicate": the flagged case is folded into the other one.
-export function mergeCaseInto(sourceId: string, targetId: string): void {
+export function mergeCaseIntoImpl(sourceId: string, targetId: string): void {
   const data = load();
   const s = data.cases.find((c) => c.id === sourceId);
   const t = data.cases.find((c) => c.id === targetId);
@@ -515,7 +533,7 @@ export function mergeCaseInto(sourceId: string, targetId: string): void {
 }
 
 // "Not a duplicate": the case goes on to the normal flow.
-export function dismissDuplicate(caseId: string): void {
+export function dismissDuplicateImpl(caseId: string): void {
   mutate((d) => {
     const c = d.cases.find((x) => x.id === caseId);
     if (!c) return false;
@@ -530,7 +548,7 @@ export function dismissDuplicate(caseId: string): void {
 // ---- Admin: verification and triage overrides ----
 
 // Human override of the silent verification score (PRD 9.2). Records who decided, when, and why.
-export function setVerificationDecision(id: string, decision: "genuine" | "fake", by = "Admin"): void {
+export function setVerificationDecisionImpl(id: string, decision: "genuine" | "fake", by = "Admin"): void {
   let label = "";
   mutate((d) => {
     const c = d.cases.find((x) => x.id === id);
@@ -575,7 +593,7 @@ export function setVerificationDecision(id: string, decision: "genuine" | "fake"
   }
 }
 
-export function confirmTriage(id: string, by = "Admin"): void {
+export function confirmTriageImpl(id: string, by = "Admin"): void {
   mutate((d) => {
     const c = d.cases.find((x) => x.id === id);
     if (!c) return false;
@@ -592,7 +610,7 @@ export type ActionResult = { ok: true } | { ok: false; error: string };
 const fail = (error: string): ActionResult => ({ ok: false, error });
 
 // An organization gives an accepted case to one of its own approved volunteers. The volunteer then accepts or declines.
-export function assignVolunteer(caseId: string, volunteerId: string, by: string): ActionResult {
+export function assignVolunteerImpl(caseId: string, volunteerId: string, by: string): ActionResult {
   let out: ActionResult = fail("Case not found.");
   let name = "";
   let task = "";
@@ -647,7 +665,7 @@ export function assignVolunteer(caseId: string, volunteerId: string, by: string)
 }
 
 // The volunteer says yes or no. A yes tells the citizen who is coming, with a Call button.
-export function volunteerRespond(caseId: string, volunteerId: string, accept: boolean): ActionResult {
+export function volunteerRespondImpl(caseId: string, volunteerId: string, accept: boolean): ActionResult {
   let out: ActionResult = fail("Task not found.");
   let info: { name: string; vehicle: string; phone: string; eta: number; orgId: string } | null = null;
   mutate((d) => {
@@ -714,7 +732,7 @@ export function volunteerRespond(caseId: string, volunteerId: string, accept: bo
 export type FieldStep = "on_the_way" | "arrived" | "rescued" | "handed_to_vet";
 
 // The volunteer moves the case along in the field. Each step is logged and the right people are told.
-export function volunteerAdvance(caseId: string, volunteerId: string, step: FieldStep): ActionResult {
+export function volunteerAdvanceImpl(caseId: string, volunteerId: string, step: FieldStep): ActionResult {
   let out: ActionResult = fail("Task not found.");
   let notify: { name: string; orgId: string; eta: number } | null = null;
   mutate((d) => {
@@ -788,7 +806,7 @@ export function volunteerAdvance(caseId: string, volunteerId: string, step: Fiel
 }
 
 // An NGO takes the assignment back (before the volunteer sets off).
-export function unassignVolunteer(caseId: string, by: string): ActionResult {
+export function unassignVolunteerImpl(caseId: string, by: string): ActionResult {
   let out: ActionResult = fail("Case not found.");
   let volunteerId = "";
   mutate((d) => {
@@ -817,7 +835,7 @@ export function unassignVolunteer(caseId: string, by: string): ActionResult {
 }
 
 // Admin-approved preemption: a volunteer leaves a lower-priority case for a CRITICAL one (same NGO).
-export function reassignVolunteer(fromCaseId: string, toCaseId: string, volunteerId: string, by = "Admin"): ActionResult {
+export function reassignVolunteerImpl(fromCaseId: string, toCaseId: string, volunteerId: string, by = "Admin"): ActionResult {
   let ok = false;
   mutate((d) => {
     const c = d.cases.find((x) => x.id === fromCaseId);
@@ -851,10 +869,10 @@ export function reassignVolunteer(fromCaseId: string, toCaseId: string, voluntee
     title: "Task cancelled",
     body: "You were moved to a more urgent case.",
   });
-  return assignVolunteer(toCaseId, volunteerId, by);
+  return assignVolunteerImpl(toCaseId, volunteerId, by);
 }
 
-export function closeCase(caseId: string, by: string): void {
+export function closeCaseImpl(caseId: string, by: string): void {
   mutate((d) => {
     const c = d.cases.find((x) => x.id === caseId);
     if (!c || c.status !== "rescued") return false;
@@ -872,7 +890,93 @@ export function addOrg(org: Org): void {
   });
 }
 
-export function updateOrg(id: string, patch: Partial<Omit<Org, "id">>): void {
+type Reg = { ok: true; id: string; name: string } | { ok: false; error: string };
+const text = (x: unknown, max = 200): string => (typeof x === "string" ? x.trim().slice(0, max) : "");
+const num = (x: unknown, dflt: number): number => (typeof x === "number" && Number.isFinite(x) ? x : dflt);
+const strList = (x: unknown): string[] => (Array.isArray(x) ? x.filter((y): y is string => typeof y === "string").slice(0, 20) : []);
+
+// Public sign-up, run on the server: the password is hashed here and the account always starts
+// unverified. Fields the organization may not set itself (verification, demo flags) are ignored.
+export async function registerOrgImpl(draft: Partial<Org>, password: string): Promise<Reg> {
+  if (typeof password !== "string" || password.length < 8 || password.length > 200) return { ok: false, error: "Use a password of at least 8 characters." };
+  const email = text(draft.email, 120).toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !text(draft.name)) return { ok: false, error: "Check the name and email." };
+  if (emailTaken(load(), email)) return { ok: false, error: "An organization with this email is already registered" };
+  const salt = randomSalt();
+  const passwordHash = await hashSecret(password, salt);
+  const type: OrgKind = draft.type === "hospital" || draft.type === "veterinarian" ? draft.type : "ngo";
+  const org: Org = {
+    id: `org-${Date.now().toString(36)}${Math.floor(Math.random() * 1296).toString(36)}`,
+    name: text(draft.name, 120),
+    type,
+    registrationNumber: text(draft.registrationNumber, 60),
+    contactPerson: text(draft.contactPerson, 80),
+    phone: text(draft.phone, 30),
+    email,
+    address: text(draft.address, 300),
+    serviceArea: text(draft.serviceArea, 120),
+    lat: num(draft.lat, 12.9716),
+    lng: num(draft.lng, 77.5946),
+    species: strList(draft.species),
+    kennels: { total: Math.max(0, Math.min(999, num(draft.kennels?.total, 0))), used: 0 },
+    open24x7: draft.open24x7 === true,
+    emergency: type === "ngo" ? undefined : draft.emergency === true,
+    salt,
+    passwordHash,
+    verified: false,
+    createdAt: new Date().toISOString(),
+  };
+  mutate((d) => {
+    if (d.orgs.some((o) => o.email.toLowerCase() === email)) return false;
+    d.orgs.push(org);
+  });
+  return { ok: true, id: org.id, name: org.name };
+}
+
+// A volunteer's request to join an organization, run on the server. The PIN is hashed here; the request
+// waits for the organization's approval.
+export async function registerVolunteerImpl(draft: Partial<VolunteerRec>, pin: string): Promise<Reg> {
+  if (typeof pin !== "string" || !/^\d{4,8}$/.test(pin)) return { ok: false, error: "The PIN is 4 to 8 digits." };
+  const data = load();
+  const org = data.orgs.find((o) => o.id === draft.orgId);
+  if (!org) return { ok: false, error: "Choose an organization." };
+  const phone = text(draft.phone, 30);
+  if (phoneKey(phone).length < 10 || !text(draft.name)) return { ok: false, error: "Check the name and phone." };
+  if (phoneTaken(data, phone)) return { ok: false, error: "A volunteer with this phone is already registered" };
+  const salt = randomSalt();
+  const pinHash = await hashSecret(pin, salt);
+  const vehicle = draft.vehicle === "bike" || draft.vehicle === "car" || draft.vehicle === "van" ? draft.vehicle : "none";
+  const rec: VolunteerRec = {
+    id: `vol-${Date.now().toString(36)}${Math.floor(Math.random() * 1296).toString(36)}`,
+    orgId: org.id,
+    name: text(draft.name, 80),
+    phone,
+    area: text(draft.area, 120),
+    // Their base is near the organization they volunteer with (there is no geocoding here).
+    lat: org.lat + (Math.random() - 0.5) * 0.02,
+    lng: org.lng + (Math.random() - 0.5) * 0.02,
+    skills: strList(draft.skills),
+    animals: strList(draft.animals),
+    vehicle,
+    days: strList(draft.days),
+    from: text(draft.from, 5),
+    to: text(draft.to, 5),
+    languages: strList(draft.languages),
+    onShift: false,
+    approval: "pending",
+    reliability: 0.7, // private: only nudges matching
+    salt,
+    pinHash,
+    createdAt: new Date().toISOString(),
+  };
+  mutate((d) => {
+    if (d.volunteers.some((x) => phoneKey(x.phone) === phoneKey(phone))) return false;
+    d.volunteers.push(rec);
+  });
+  return { ok: true, id: rec.id, name: rec.name };
+}
+
+export function updateOrgImpl(id: string, patch: Partial<Omit<Org, "id">>): void {
   mutate((d) => {
     const o = d.orgs.find((x) => x.id === id);
     if (!o) return false;
@@ -880,7 +984,7 @@ export function updateOrg(id: string, patch: Partial<Omit<Org, "id">>): void {
   });
 }
 
-export function setOrgVerified(id: string, verified: boolean): void {
+export function setOrgVerifiedImpl(id: string, verified: boolean): void {
   updateOrg(id, { verified });
 }
 
@@ -891,7 +995,7 @@ export function addVolunteer(v: VolunteerRec): void {
 }
 
 // An organization answers a volunteer's request to join. Declining removes the request.
-export function decideVolunteer(id: string, approve: boolean): void {
+export function decideVolunteerImpl(id: string, approve: boolean): void {
   mutate((d) => {
     const i = d.volunteers.findIndex((x) => x.id === id);
     if (i < 0) return false;
@@ -904,7 +1008,7 @@ export function decideVolunteer(id: string, approve: boolean): void {
   });
 }
 
-export function setVolunteerOnShift(id: string, onShift: boolean): void {
+export function setVolunteerOnShiftImpl(id: string, onShift: boolean): void {
   mutate((d) => {
     const v = d.volunteers.find((x) => x.id === id);
     if (!v) return false;
@@ -992,7 +1096,7 @@ const SURGE = [
   { description: "Healthy dog resting near the park in Jayanagar, friendly", photo: "dog-park-surge.jpg", landmark: "Jayanagar 3rd Block park", lat: 12.9261, lng: 77.5953 },
 ];
 
-export function simulateSurge(): number {
+export function simulateSurgeImpl(): number {
   for (const r of SURGE) {
     const location = { lat: r.lat, lng: r.lng, landmark: r.landmark };
     const result = triage({ description: r.description, fileName: r.photo, answers: {}, location });
@@ -1011,17 +1115,21 @@ export function kmBetween(aLat: number, aLng: number, bLat: number, bLng: number
 let cacheRaw: string | null | undefined;
 let cacheData: StoreData | null = null;
 let pollTimer: ReturnType<typeof setInterval> | undefined;
+const hookListeners = new Set<() => void>();
 
-// Cross-tab sync: the "storage" event plus one shared 2-second poll while anything is subscribed.
-// Polling only notifies; components re-render only when the stored data actually changed.
+// One shared 2-second refresh from the server while anything is subscribed. Components re-render only
+// when the data they get actually changed.
 function subscribe(cb: () => void) {
-  listeners.add(cb);
-  window.addEventListener("storage", cb);
-  if (!pollTimer) pollTimer = setInterval(() => listeners.forEach((l) => l()), POLL_MS);
+  hookListeners.add(cb);
+  const off = subscribeBackend(cb);
+  if (!pollTimer) {
+    void refresh();
+    pollTimer = setInterval(() => void refresh(), POLL_MS);
+  }
   return () => {
-    listeners.delete(cb);
-    window.removeEventListener("storage", cb);
-    if (listeners.size === 0 && pollTimer) {
+    off();
+    hookListeners.delete(cb);
+    if (hookListeners.size === 0 && pollTimer) {
       clearInterval(pollTimer);
       pollTimer = undefined;
     }
@@ -1029,25 +1137,48 @@ function subscribe(cb: () => void) {
 }
 
 function getSnapshot(): StoreData | null {
+  if (!isLoaded()) return null;
   const raw = readRaw();
   if (raw !== cacheRaw) {
     cacheRaw = raw;
-    cacheData = parse(raw);
+    cacheData = parse(raw) ?? EMPTY_DATA;
   }
   return cacheData;
 }
 
-// Returns null on the server and until the store is seeded on the client.
+// Returns null on the server and until the first copy arrives from the server.
 export function useStore(): StoreData | null {
-  const data = useSyncExternalStore(subscribe, getSnapshot, () => null);
-  useEffect(() => {
-    if (!parse(readRaw())) load();
-  }, []);
-  return data;
+  return useSyncExternalStore(subscribe, getSnapshot, () => null);
 }
 
 export function useCases(): Case[] | null {
   const data = useStore();
-  // Memoized on the stored data, so the 2-second poll does not hand every consumer a new array.
+  // Memoized on the stored data, so the 2-second refresh does not hand every consumer a new array.
   return useMemo(() => (data ? rankCases(data.cases) : null), [data]);
 }
+
+// Changes to shared data run on the server (see lib/backend.ts).
+export const resetDemo = action("resetDemo", resetDemoImpl);
+export const clearAllCases = action("clearAllCases", clearAllCasesImpl);
+export const logReferral = action("logReferral", logReferralImpl);
+export const addReport = action("addReport", addReportImpl);
+export const mergeReport = action("mergeReport", mergeReportImpl);
+export const undoMerge = action("undoMerge", undoMergeImpl);
+export const mergeCaseInto = action("mergeCaseInto", mergeCaseIntoImpl);
+export const dismissDuplicate = action("dismissDuplicate", dismissDuplicateImpl);
+export const setVerificationDecision = action("setVerificationDecision", setVerificationDecisionImpl);
+export const confirmTriage = action("confirmTriage", confirmTriageImpl);
+export const assignVolunteer = action("assignVolunteer", assignVolunteerImpl);
+export const volunteerRespond = action("volunteerRespond", volunteerRespondImpl);
+export const volunteerAdvance = action("volunteerAdvance", volunteerAdvanceImpl);
+export const unassignVolunteer = action("unassignVolunteer", unassignVolunteerImpl);
+export const reassignVolunteer = action("reassignVolunteer", reassignVolunteerImpl);
+export const closeCase = action("closeCase", closeCaseImpl);
+export const updateOrg = action("updateOrg", updateOrgImpl);
+export const setOrgVerified = action("setOrgVerified", setOrgVerifiedImpl);
+export const decideVolunteer = action("decideVolunteer", decideVolunteerImpl);
+export const setVolunteerOnShift = action("setVolunteerOnShift", setVolunteerOnShiftImpl);
+export const simulateSurge = action("simulateSurge", simulateSurgeImpl);
+export const fileReport = action("fileReport", fileReportImpl);
+export const registerOrg = action("registerOrg", registerOrgImpl);
+export const registerVolunteer = action("registerVolunteer", registerVolunteerImpl);

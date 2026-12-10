@@ -279,6 +279,9 @@ export interface Case {
   needsHumanConfirm: boolean; // Tier 2 when confidence is below 0.75, or the AI is unsure
   aiUnavailable?: boolean; // the AI was switched on but the call failed (the case says "AI unavailable")
   photoUnchecked?: boolean; // a photo came in but the AI never checked that it shows an animal
+  // Server only: who may follow this case without a login (each reporter's device and tracking token).
+  // Stripped before anything is sent to a browser, except the caller's own token.
+  access?: { deviceId?: string; token: string; reportId?: string }[];
   ai?: AiAssessmentRecord; // advisory Gemini assessment; staff only, never shown to the citizen
   status: CaseStatus;
   offers: Offer[];

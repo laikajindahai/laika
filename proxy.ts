@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { COOKIE, sessionToken, type Role } from "@/lib/roleAuth";
+import { COOKIE, verifySession, type Role } from "@/lib/roleAuth";
 
 // Keeps the four areas apart. Citizens have no login. Each of the other three areas has its own
-// httpOnly cookie and its own token, so one role's cookie never opens another area:
+// httpOnly cookie, signed on the server with the role and account, so one role's cookie never opens another area:
 //   /org/*        needs the organization cookie (login and register are public)
 //   /admin/*      needs the admin cookie      (login is public)
 //   /volunteer/*  needs the volunteer cookie  (login and register are public)
@@ -31,7 +31,7 @@ export async function proxy(request: NextRequest) {
   const area = AREAS.find((a) => pathname === a.prefix || pathname.startsWith(`${a.prefix}/`));
   if (!area) return NextResponse.next();
 
-  const authed = request.cookies.get(COOKIE[area.role])?.value === (await sessionToken(area.role));
+  const authed = (await verifySession(area.role, request.cookies.get(COOKIE[area.role])?.value)) !== null;
   // ?switch=1 lets a logged-in browser reach the login page to sign in as a different account (each tab
   // keeps its own identity, see lib/session.ts).
   if (pathname === area.login && authed && !request.nextUrl.searchParams.has("switch")) return NextResponse.redirect(new URL(area.prefix, request.url));

@@ -1,4 +1,5 @@
 import { addNotification } from "./notifications";
+import { action, background, locked, outside, serverRank } from "./backend";
 import { distanceKm } from "./routing";
 import { aiEnabledFlag } from "./dispatchFlags";
 import { getSettings, type Settings, type Tier } from "./settings";
@@ -365,19 +366,25 @@ const labelOf = (i: number) => (i < 26 ? String.fromCharCode(65 + i) : `A${Strin
 // The request carries labels and factor numbers only. The list is anonymous.
 async function fetchWeights(c: Case, dp: Dispatch): Promise<RankResult | null> {
   if (!aiEnabledFlag()) return null;
+  const body = {
+    urgency: c.urgency,
+    care_level: careLevelOf(c),
+    capabilities: c.ai?.required_capabilities ?? [],
+    radius_km: dp.radiusKm,
+    candidates: dp.ranked.map((r, i) => ({ id: labelOf(i), factors: r.factors })),
+  };
+  const direct = serverRank();
+  if (direct) {
+    const json = (await direct(body).catch(() => null)) as { ok: boolean; data?: RankResult } | null;
+    return json?.ok && json.data ? json.data : null;
+  }
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), RANK_TIMEOUT_MS);
   try {
     const res = await fetch("/api/ai/rank", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        urgency: c.urgency,
-        care_level: careLevelOf(c),
-        capabilities: c.ai?.required_capabilities ?? [],
-        radius_km: dp.radiusKm,
-        candidates: dp.ranked.map((r, i) => ({ id: labelOf(i), factors: r.factors })),
-      }),
+      body: JSON.stringify(body),
       signal: ctl.signal,
     });
     const json = (await res.json()) as { ok: boolean; data?: RankResult };
@@ -392,18 +399,23 @@ async function fetchWeights(c: Case, dp: Dispatch): Promise<RankResult | null> {
 // Runs the ranking request for a round this tab started. Safe to call twice: only the first result is applied.
 export async function runRank(caseId: string, token: string): Promise<void> {
   let snapshot: { c: Case; dp: Dispatch } | null = null;
-  mutate((d) => {
-    const c = d.cases.find((x) => x.id === caseId);
-    if (c?.dispatch && c.dispatch.rankToken === token && c.dispatch.phase === "ranking") snapshot = { c: structuredClone(c), dp: structuredClone(c.dispatch) };
-    return false;
-  });
+  await locked(() =>
+    mutate((d) => {
+      const c = d.cases.find((x) => x.id === caseId);
+      if (c?.dispatch && c.dispatch.rankToken === token && c.dispatch.phase === "ranking") snapshot = { c: structuredClone(c), dp: structuredClone(c.dispatch) };
+      return false;
+    }),
+  );
   const snap = snapshot as { c: Case; dp: Dispatch } | null;
-  const result = snap ? await fetchWeights(snap.c, snap.dp) : null;
-  const s = getSettings();
-  mutate((d) => {
-    const c = d.cases.find((x) => x.id === caseId);
-    if (!c) return false;
-    return applyRank(d, c, token, result, Date.now(), s);
+  // The model call runs without the server lock held, so dashboards keep working while it waits.
+  const result = snap ? await outside(() => fetchWeights(snap.c, snap.dp)) : null;
+  await locked(() => {
+    const s = getSettings();
+    mutate((d) => {
+      const c = d.cases.find((x) => x.id === caseId);
+      if (!c) return false;
+      return applyRank(d, c, token, result, Date.now(), s);
+    });
   });
 }
 
@@ -480,19 +492,21 @@ export function tickDispatch(): void {
     }
     return any;
   });
-  for (const x of started) void runRank(x.caseId, x.token);
+  for (const x of started) background(() => runRank(x.caseId, x.token));
 }
 
 // Starts dispatch for one case. Idempotent: a case that already has a dispatch is not started again.
-export async function dispatchCase(caseId: string): Promise<void> {
-  const s = getSettings();
+export async function dispatchCaseImpl(caseId: string): Promise<void> {
   let token: string | undefined;
-  mutate((d) => {
-    const c = d.cases.find((x) => x.id === caseId);
-    if (!c) return false;
-    const r = advanceCase(d, c, Date.now(), s);
-    token = r.token;
-    return r.changed;
+  await locked(() => {
+    const s = getSettings();
+    mutate((d) => {
+      const c = d.cases.find((x) => x.id === caseId);
+      if (!c) return false;
+      const r = advanceCase(d, c, Date.now(), s);
+      token = r.token;
+      return r.changed;
+    });
   });
   if (token) await runRank(caseId, token);
 }
@@ -507,7 +521,7 @@ function overrideLog(d: StoreData, c: Case, what: string, by: string) {
   logEvent(d, c, `Admin overrode dispatch: ${what}`, by, true);
 }
 
-export function pauseDispatch(caseId: string, by = "Admin"): Res {
+export function pauseDispatchImpl(caseId: string, by = "Admin"): Res {
   let out: Res = fail("Case not found.");
   mutate((d) => {
     const c = d.cases.find((x) => x.id === caseId);
@@ -520,7 +534,7 @@ export function pauseDispatch(caseId: string, by = "Admin"): Res {
 }
 
 // Resume: un-pauses, and restarts an exhausted case from the first radius (people may have registered since).
-export function resumeDispatch(caseId: string, by = "Admin"): Res {
+export function resumeDispatchImpl(caseId: string, by = "Admin"): Res {
   const s = getSettings();
   let token: string | undefined;
   let out: Res = fail("Case not found.");
@@ -538,12 +552,15 @@ export function resumeDispatch(caseId: string, by = "Admin"): Res {
     c.updatedAt = new Date().toISOString();
     out = { ok: true };
   });
-  if (token) void runRank(caseId, token);
+  if (token) {
+    const t = token;
+    background(() => runRank(caseId, t));
+  }
   return out;
 }
 
 // Move a queued (not yet sent) organization up or down the ranking.
-export function moveQueued(caseId: string, orgId: string, dir: -1 | 1, by = "Admin"): Res {
+export function moveQueuedImpl(caseId: string, orgId: string, dir: -1 | 1, by = "Admin"): Res {
   let out: Res = fail("That organization is not queued.");
   mutate((d) => {
     const c = d.cases.find((x) => x.id === caseId);
@@ -562,7 +579,7 @@ export function moveQueued(caseId: string, orgId: string, dir: -1 | 1, by = "Adm
 }
 
 // Send the case to a chosen organization now, even outside the radius or the filters.
-export function sendToOrg(caseId: string, orgId: string, by = "Admin"): Res {
+export function sendToOrgImpl(caseId: string, orgId: string, by = "Admin"): Res {
   const s = getSettings();
   let out: Res = fail("Case not found.");
   mutate((d) => {
@@ -615,7 +632,7 @@ export function sendToOrg(caseId: string, orgId: string, by = "Admin"): Res {
 }
 
 // Widen the radius by hand and re-rank.
-export function widenAndRerank(caseId: string, by = "Admin"): Res {
+export function widenAndRerankImpl(caseId: string, by = "Admin"): Res {
   const s = getSettings();
   let token: string | undefined;
   let out: Res = fail("Case not found.");
@@ -630,7 +647,10 @@ export function widenAndRerank(caseId: string, by = "Admin"): Res {
     overrideLog(d, c, `widened to ${next} km`, by);
     out = { ok: true };
   });
-  if (token) void runRank(caseId, token);
+  if (token) {
+    const t = token;
+    background(() => runRank(caseId, t));
+  }
   return out;
 }
 
@@ -658,10 +678,19 @@ export function orgDispatchState(c: Case, orgId: string): OrgDispatchState {
 }
 
 // An organization opened the offer.
-export function markOfferSeen(caseId: string, orgId: string): void {
+export function markOfferSeenImpl(caseId: string, orgId: string): void {
   mutate((d) => {
     const o = d.cases.find((x) => x.id === caseId)?.offers.find((x) => x.orgId === orgId && x.state === "pending" && !x.seenAt);
     if (!o) return false;
     o.seenAt = new Date().toISOString();
   });
 }
+
+// Changes to shared data run on the server (see lib/backend.ts).
+export const dispatchCase = action("dispatchCase", dispatchCaseImpl);
+export const pauseDispatch = action("pauseDispatch", pauseDispatchImpl);
+export const resumeDispatch = action("resumeDispatch", resumeDispatchImpl);
+export const moveQueued = action("moveQueued", moveQueuedImpl);
+export const sendToOrg = action("sendToOrg", sendToOrgImpl);
+export const widenAndRerank = action("widenAndRerank", widenAndRerankImpl);
+export const markOfferSeen = action("markOfferSeen", markOfferSeenImpl);

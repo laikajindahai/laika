@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { COOKIE, isAdminKey, sessionToken } from "@/lib/roleAuth";
+import { COOKIE, isAdminKey, signSession } from "@/lib/roleAuth";
 import { clearFails, clientIp, recordFail, retryAfter } from "@/lib/rateLimit";
 
 // The admin key is checked here on the server: the real ADMIN_ACCESS_KEY or the demo key. 5 failed tries
@@ -14,7 +14,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "Wrong admin key" }, { status: 401 });
   }
   clearFails(ip);
-  (await cookies()).set(COOKIE.admin, await sessionToken("admin"), {
+  (await cookies()).set(COOKIE.admin, await signSession("admin", "admin"), {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",

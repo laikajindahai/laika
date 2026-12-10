@@ -1,4 +1,5 @@
 import { hashSecret, randomSalt } from "./accounts";
+import { action } from "./backend";
 import { addOrg, addVolunteer, getSnapshotData } from "./store";
 import type { Org, VolunteerRec } from "./types";
 
@@ -78,7 +79,7 @@ const VOLS: { org: string; name: string; phone: string; vehicle: VolunteerRec["v
   { org: "org-test-hospital", name: "Test Volunteer Five", phone: "+91 90000 21005", vehicle: "car" },
 ];
 
-export async function addTestOrganizations(): Promise<number> {
+export async function addTestOrganizationsImpl(): Promise<number> {
   const have = new Set(getSnapshotData().orgs.map((o) => o.id));
   let added = 0;
   for (const o of ORGS) {
@@ -118,3 +119,6 @@ export async function addTestOrganizations(): Promise<number> {
   }
   return added;
 }
+
+// Changes to shared data run on the server (see lib/backend.ts).
+export const addTestOrganizations = action("addTestOrganizations", addTestOrganizationsImpl);

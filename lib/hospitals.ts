@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "./reactHooks";
+import { action } from "./backend";
 import { createListStore } from "./localList";
 import { distanceKm } from "./routing";
 import type { Species } from "./types";
@@ -59,28 +60,42 @@ export interface Listing {
   hidden?: boolean; // set by an admin, never by an import
 }
 
-const store = createListStore<Listing>("hospitalListings");
-const useStoredListings = store.useList;
-export const readListings = store.read;
+// The directory itself is the bundled public data (data/hospitals.json). The only thing that changes is
+// which listings an admin has hidden: a list of ids kept on the server ("listingHidden").
+const hiddenStore = createListStore<string>("listingHidden");
 
-// The directory as this browser has it. A browser where no admin ever imported it (every citizen's phone)
-// gets the bundled public directory, loaded on demand, so citizens always see the contacts.
+// On the server the bundled data is installed directly (lib/server/listings.ts); the browser loads it on
+// demand, so it stays out of the page bundles.
+type G = typeof globalThis & { __laikaListings?: Listing[] };
 let bundled: Listing[] | null = null;
+const source = (): Listing[] => (globalThis as G).__laikaListings ?? bundled ?? [];
+
+function withHidden(list: Listing[], hidden: string[]): Listing[] {
+  if (hidden.length === 0) return list;
+  const h = new Set(hidden);
+  return list.map((l) => (h.has(l.id) ? { ...l, hidden: true } : l));
+}
+
+export function readListings(): Listing[] {
+  return withHidden(source(), hiddenStore.read());
+}
+
+// The directory with the admin's hidden flags. Every browser gets it, logged in or not.
 export function useListings(): Listing[] {
-  const stored = useStoredListings();
-  const [fallback, setFallback] = useState<Listing[]>(bundled ?? []);
+  const hidden = hiddenStore.useList();
+  const [list, setList] = useState<Listing[]>(source());
   useEffect(() => {
-    if (stored.length > 0 || bundled) return;
+    if (bundled) return;
     let live = true;
     import("@/data/hospitals.json").then((mod) => {
       bundled = (mod as unknown as { default: Listing[] }).default;
-      if (live) setFallback(bundled);
+      if (live) setList(bundled);
     });
     return () => {
       live = false;
     };
-  }, [stored.length]);
-  return stored.length > 0 ? stored : fallback;
+  }, []);
+  return useMemo(() => withHidden(list, hidden), [list, hidden]);
 }
 
 export const NEARBY_KM = 5;
@@ -102,44 +117,25 @@ export interface ImportResult {
   skipped: number;
 }
 
-// Loads data/hospitals.json (fetched on demand so it stays out of the page bundle). Idempotent: a
-// listing is matched on its id, so a second run adds nothing. An admin's "hidden" choice is kept.
+// The directory is bundled with the app, so there is nothing to import: this reports what is there.
 export async function importListings(): Promise<ImportResult> {
   const mod = (await import("@/data/hospitals.json")) as unknown as { default: Listing[] };
-  const incoming = mod.default;
-  const current = store.read();
-  const byId = new Map(current.map((l) => [l.id, l]));
-  let imported = 0;
-  let updated = 0;
-  let skipped = 0;
-  for (const rec of incoming) {
-    const have = byId.get(rec.id);
-    if (!have) {
-      byId.set(rec.id, rec);
-      imported++;
-      continue;
-    }
-    const { hidden, ...rest } = have;
-    if (JSON.stringify(rest) === JSON.stringify(rec)) {
-      skipped++;
-    } else {
-      byId.set(rec.id, hidden ? { ...rec, hidden } : rec);
-      updated++;
-    }
-  }
-  store.write([...byId.values()]);
-  return { imported, updated, skipped };
+  return { imported: 0, updated: 0, skipped: mod.default.length };
 }
 
-// "Load demo data": the listings go back to exactly the imported 112 (hidden flags are cleared).
-export async function resetListings(): Promise<ImportResult> {
-  store.write([]);
-  return importListings();
+// "Load demo data": every listing visible again.
+export function resetListingsImpl(): ImportResult {
+  hiddenStore.write([]);
+  return { imported: 0, updated: 0, skipped: source().length };
 }
 
-export function setListingHidden(id: string, hidden: boolean): void {
-  store.write(store.read().map((l) => (l.id === id ? { ...l, hidden: hidden || undefined } : l)));
+export function setListingHiddenImpl(id: string, hidden: boolean): void {
+  const now = hiddenStore.read().filter((x) => x !== id);
+  hiddenStore.write(hidden ? [...now, id] : now);
 }
+
+export const resetListings = action("resetListings", resetListingsImpl);
+export const setListingHidden = action("setListingHidden", setListingHiddenImpl);
 
 export function hasPin(l: Listing): l is Listing & { lat: number; lng: number } {
   return !l.citywide && Number.isFinite(l.lat) && Number.isFinite(l.lng);

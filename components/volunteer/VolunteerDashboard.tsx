@@ -98,7 +98,8 @@ export default function VolunteerDashboard() {
   const next = task ? NEXT[task.status] : undefined;
   const canFinish = task && (task.status === "on_the_way" || task.status === "arrived");
 
-  function run(r: { ok: boolean } & { error?: string }) {
+  async function run(pr: ({ ok: boolean } & { error?: string }) | Promise<{ ok: boolean } & { error?: string }>) {
+    const r = await pr;
     setErr(r.ok ? "" : (r.error ?? "That did not work."));
   }
 

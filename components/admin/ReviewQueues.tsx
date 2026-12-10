@@ -63,8 +63,8 @@ const UnacceptedRow = memo(function UnacceptedRow({ c, orgs }: { c: Case; orgs: 
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
         <Button
           variant="primary"
-          onClick={() => {
-            const r = resumeDispatch(c.id);
+          onClick={async () => {
+            const r = await resumeDispatch(c.id);
             setErr(r.ok ? "" : r.error);
             if (r.ok) toast("Dispatch resumed.");
           }}

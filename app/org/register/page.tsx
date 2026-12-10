@@ -2,9 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { emailTaken, hashSecret, randomSalt } from "@/lib/accounts";
-import { addOrg, getSnapshotData } from "@/lib/store";
-import { ORG_KIND_LABEL, ORG_KINDS, type Org } from "@/lib/types";
+import { registerOrg } from "@/lib/store";
+import { ORG_KIND_LABEL, ORG_KINDS } from "@/lib/types";
 import { fieldErrors, orgSchema } from "@/lib/schemas";
 import { Chips, DemoNote, Field, INPUT } from "@/components/Field";
 import BackButton from "@/components/ui/BackButton";
@@ -48,38 +47,36 @@ export default function OrgRegisterPage() {
       setErrors(fieldErrors(parsed.error));
       return;
     }
-    if (emailTaken(getSnapshotData(), parsed.data.email)) {
-      setErrors({ email: "An organization with this email is already registered" });
-      return;
-    }
     setErrors({});
     setBusy(true);
     const d = parsed.data;
     const [lat, lng] = d.location ? d.location.split(",").map((x) => Number(x.trim())) : [CITY_CENTRE.lat, CITY_CENTRE.lng];
-    const salt = randomSalt();
-    const org: Org = {
-      id: `org-${Date.now().toString(36)}`,
-      name: d.name,
-      type: d.type,
-      registrationNumber: d.registrationNumber,
-      contactPerson: d.contactPerson,
-      phone: d.phone,
-      email: d.email,
-      address: d.address,
-      serviceArea: d.serviceArea,
-      lat,
-      lng,
-      species: d.species,
-      kennels: { total: Number(d.kennels), used: 0 },
-      open24x7: d.open24x7,
-      emergency: d.type === "ngo" ? undefined : (d.emergency ?? false),
-      salt,
-      passwordHash: await hashSecret(d.password, salt), // never the plain password
-      verified: false,
-      createdAt: new Date().toISOString(),
-    };
-    addOrg(org);
-    setDone(org.name);
+    // The server hashes the password and creates the account (always unverified).
+    const r = await registerOrg(
+      {
+        name: d.name,
+        type: d.type,
+        registrationNumber: d.registrationNumber,
+        contactPerson: d.contactPerson,
+        phone: d.phone,
+        email: d.email,
+        address: d.address,
+        serviceArea: d.serviceArea,
+        lat,
+        lng,
+        species: d.species,
+        kennels: { total: Number(d.kennels), used: 0 },
+        open24x7: d.open24x7,
+        emergency: d.emergency,
+      },
+      d.password,
+    ).catch(() => ({ ok: false as const, error: "Could not register. Try again." }));
+    if (!r.ok) {
+      setErrors(r.error.includes("email") ? { email: r.error } : { password: r.error });
+      setBusy(false);
+      return;
+    }
+    setDone(r.name);
     setBusy(false);
   }
 

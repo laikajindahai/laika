@@ -2,9 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { checkVolunteerLogin } from "@/lib/accounts";
 import { volunteerSession } from "@/lib/session";
-import { getSnapshotData } from "@/lib/store";
 import Button from "@/components/ui/Button";
 import { Field, Input } from "@/components/ui/Field";
 
@@ -21,18 +19,21 @@ export default function VolunteerLoginForm() {
     setBusy(true);
     setError("");
     try {
-      // The PIN is checked here against the hashed PIN in this browser. The server only issues the
-      // session cookie. Demo grade, not real authentication.
-      const v = await checkVolunteerLogin(getSnapshotData(), phone, pin);
-      let ok = false;
-      if (v) {
-        const res = await fetch("/api/volunteer/login", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ volunteer: { id: v.id, name: v.name } }),
-        });
-        ok = res.ok;
-        if (ok) volunteerSession.set({ volunteerId: v.id, name: v.name });
+      // Checked on the server; it sets a signed session cookie for this volunteer.
+      const res = await fetch("/api/volunteer/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone, pin }),
+      });
+      const ok = res.ok;
+      if (res.status === 429) {
+        setError("Too many tries. Wait a few minutes.");
+        setBusy(false);
+        return;
+      }
+      if (ok) {
+        const who = (await res.json()) as { id: string; name: string };
+        volunteerSession.set({ volunteerId: who.id, name: who.name });
       }
       if (ok) {
         router.replace("/volunteer");

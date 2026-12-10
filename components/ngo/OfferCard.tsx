@@ -64,7 +64,8 @@ function OfferCard({ c, org, orgs }: { c: Case; org: Org; orgs: Org[] }) {
   const rivals = c.offers.filter((o) => o.state === "pending" && o.orgId !== org.id).length;
 
   // The store call is synchronous. After a success the card is locked so a second tap cannot fire.
-  function run(r: Result) {
+  async function run(pr: Result | Promise<Result>) {
+    const r = await pr;
     if (r.ok) {
       setSent(true);
       setErr("");

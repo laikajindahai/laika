@@ -63,7 +63,8 @@ export function OverrideMenu({ c, orgs }: { c: Case; orgs: Org[] }) {
   const queued = dp ? dp.ranked.filter((r) => r.sentWave === undefined) : [];
   const nameOf = (id: string) => orgs.find((o) => o.id === id)?.name ?? id;
 
-  function done(r: { ok: true } | { ok: false; error: string }, okText: string) {
+  async function done(pr: ({ ok: true } | { ok: false; error: string }) | Promise<{ ok: true } | { ok: false; error: string }>, okText: string) {
+    const r = await pr;
     toast(r.ok ? okText : r.error);
   }
 
@@ -112,9 +113,10 @@ export function OverrideMenu({ c, orgs }: { c: Case; orgs: Org[] }) {
                 variant="primary"
                 disabled={!target || !canAct}
                 onClick={() => {
-                  const r = sendToOrg(c.id, target);
-                  done(r, `Sent to ${nameOf(target)}.`);
-                  if (r.ok) setTarget("");
+                  void sendToOrg(c.id, target).then((r) => {
+                    void done(r, `Sent to ${nameOf(target)}.`);
+                    if (r.ok) setTarget("");
+                  });
                 }}
               >
                 Send
