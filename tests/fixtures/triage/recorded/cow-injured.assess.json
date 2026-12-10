@@ -2,48 +2,54 @@
  "animal_present": "yes",
  "rejection_code": null,
  "species": "cow",
- "condition_summary": "An adult cow standing outdoors with prominent ribs and one deformed or broken horn pointing upwards.",
+ "condition_summary": "A white cow is standing near a road. It appears thin with visible ribs and has one prominent horn pointing upwards while the other horn is broken or short.",
  "visible_signs": [
-  "Prominent ribs and spine",
-  "Abnormal horn shape on the left side"
+  "White coat and visible ribs",
+  "One long horn pointing upward",
+  "One short or broken horn",
+  "Standing on a paved surface"
  ],
- "severity": "moderate",
  "visible_findings": [
   {
-   "finding": "Prominent ribs",
-   "body_part": "torso",
+   "finding": "Emaciation and visible ribs",
+   "body_part": "body",
    "severity": "moderate"
   },
   {
-   "finding": "Deformed horn",
+   "finding": "Horn anomaly or shortened horn",
    "body_part": "head",
    "severity": "mild"
   }
  ],
- "urgency": "WATCH",
+ "bleeding": false,
+ "unable_to_stand": false,
+ "breathing_difficulty": false,
+ "emaciated": true,
+ "severity": "moderate",
+ "urgency": "HIGH",
  "urgency_reasons": [
-  "Signs of being underweight"
+  "Severe emaciation and visible ribs",
+  "Animal is located on or near a roadway"
  ],
  "care_level": "veterinary_clinic",
  "required_capabilities": [
   "large_animal"
  ],
- "act_within_hours": 48,
- "red_flags": [],
+ "act_within_hours": 24,
+ "red_flags": [
+  "Severe emaciation",
+  "Traffic hazard location"
+ ],
  "count": 1,
  "age_class": "adult",
  "size_class": "large",
  "image_quality": "good",
  "is_screenshot": false,
- "bleeding": false,
- "unable_to_stand": false,
- "breathing_difficulty": false,
- "emaciated": true,
- "safety_flag": "none",
+ "safety_flag": "do_not_approach",
  "confidence": 0.95,
  "species_confidence": 0.99,
  "tier_confidence": 0.9,
  "needs_human_review": false,
  "photo_matches_description": true,
- "first_aid_card_id": "generic_watch"
+ "first_aid_card_id": "cow_down"
 }

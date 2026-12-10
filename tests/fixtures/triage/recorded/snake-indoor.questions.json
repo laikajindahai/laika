@@ -4,23 +4,23 @@
  "urgency_estimate": "HIGH",
  "observations": {
   "species_guess": "snake",
-  "visible_condition": "The snake appears to be resting on a marble surface indoors near a metal post.",
+  "visible_condition": "The snake appears to be resting on a marble surface near a metal railing. No visible wounds or injuries appear present.",
   "confidence": 0.99
  },
  "questions": [
   {
    "id": "still_there",
-   "text": "Is the snake still in the exact same spot?",
+   "text": "Is the snake still at the same spot?",
    "type": "yes_no",
-   "why": "Changes whether rescuer searches or acts immediately.",
+   "why": "Changes whether rescue team needs to search for it.",
    "priority": 1,
    "required": true
   },
   {
    "id": "contained",
-   "text": "Can you safely keep eyes on it from a distance?",
+   "text": "Can you keep a safe distance and watch it?",
    "type": "yes_no",
-   "why": "Determines if location tracking is possible.",
+   "why": "Determines if rescuer monitoring is required upon arrival.",
    "priority": 2,
    "required": true
   }

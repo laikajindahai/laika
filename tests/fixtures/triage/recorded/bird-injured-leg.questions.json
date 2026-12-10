@@ -4,8 +4,17 @@
  "urgency_estimate": "LOW",
  "observations": {
   "species_guess": "bird",
-  "visible_condition": "The bird appears to be standing on a concrete surface and appears alert with no visible injuries.",
-  "confidence": 1
+  "visible_condition": "The bird appears to be standing alertly on a stone surface with no visible severe wounds.",
+  "confidence": 0.95
  },
- "questions": []
+ "questions": [
+  {
+   "id": "q1",
+   "text": "Is the bird still in the same spot?",
+   "type": "yes_no",
+   "why": "Determines whether the bird is still there.",
+   "priority": 1,
+   "required": true
+  }
+ ]
 }

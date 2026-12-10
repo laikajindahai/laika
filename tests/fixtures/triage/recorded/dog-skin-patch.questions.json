@@ -4,7 +4,7 @@
  "urgency_estimate": "WATCH",
  "observations": {
   "species_guess": "dog",
-  "visible_condition": "The dog appears to be lying down on a tiled floor resting, with some patchy fur on the underbelly.",
+  "visible_condition": "The dog appears to be lying down on a tiled floor resting. Skin appears slightly thin in areas.",
   "confidence": 0.95
  },
  "questions": [
@@ -12,15 +12,15 @@
    "id": "still_there",
    "text": "Is the dog still at this location?",
    "type": "yes_no",
-   "why": "Determines if rescuers need to search for the animal.",
+   "why": "Determines if the animal is still there.",
    "priority": 1,
    "required": true
   },
   {
    "id": "can_approach",
-   "text": "Can the dog be approached safely?",
+   "text": "Can you safely approach the dog?",
    "type": "yes_no",
-   "why": "Helps decide if special handling equipment is required.",
+   "why": "Determines whether rescuers can approach safely.",
    "priority": 2,
    "required": true
   }

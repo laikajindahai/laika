@@ -16,10 +16,10 @@ import Switch from "@/components/ui/Switch";
 import type { NavItem } from "@/components/ui/Sidebar";
 
 const ITEMS: NavItem[] = [
-  { href: "/ngo", label: "Offers", icon: HandHelping, exact: true },
-  { href: "/ngo?tab=active", label: "Active cases", icon: ListChecks, exact: true },
-  { href: "/ngo/volunteers", label: "Volunteers", icon: Users },
-  { href: "/ngo/profile", label: "Profile", icon: UserRound },
+  { href: "/org", label: "Offers", icon: HandHelping, exact: true },
+  { href: "/org?tab=active", label: "Active cases", icon: ListChecks, exact: true },
+  { href: "/org/volunteers", label: "Volunteers", icon: Users },
+  { href: "/org/profile", label: "Profile", icon: UserRound },
 ];
 
 // Shell for organizations (hospitals, veterinarians and NGOs). It only links inside this area.
@@ -27,16 +27,16 @@ export default function NgoShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const { org } = useNgo();
   async function logout() {
-    await fetch("/api/ngo/logout", { method: "POST" });
+    await fetch("/api/org/logout", { method: "POST" });
     ngoSession.set(null);
-    router.replace("/ngo/login");
+    router.replace("/org/login");
     router.refresh();
   }
   return (
     <AppShell
       brand="laika"
       tag="Organization"
-      home="/ngo"
+      home="/org"
       items={ITEMS}
       title={
         org && (

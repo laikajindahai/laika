@@ -24,7 +24,7 @@ export default function Sidebar({ brand, tag, home, items, footer }: { brand: st
   const active = (i: NavItem) => {
     const [p, q] = i.href.split("?");
     if (q) return path === p && tab === new URLSearchParams(q).get("tab");
-    if (i.exact) return path === p && (p !== "/ngo" || !tab);
+    if (i.exact) return path === p && (p !== "/org" || !tab);
     return path === p || path.startsWith(`${p}/`);
   };
   return (

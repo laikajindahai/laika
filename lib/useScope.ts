@@ -21,7 +21,7 @@ export function useScope(audience: Audience): string[] | undefined {
 
 export const NOTIFICATIONS_HREF: Record<Audience, string> = {
   citizen: "/notifications",
-  ngo: "/ngo/notifications",
+  ngo: "/org/notifications",
   volunteer: "/volunteer/notifications",
   admin: "/admin/notifications",
 };

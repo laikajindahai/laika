@@ -2,41 +2,43 @@
  "animal_present": "yes",
  "rejection_code": null,
  "species": "dog",
- "condition_summary": "An adult dog appears visibly emaciated with prominent ribs and spine visible, chained near a wooden kennel.",
+ "condition_summary": "An adult dog appears severely emaciated with visible ribs and spine, chained near a wooden doghouse.",
  "visible_signs": [
-  "Prominent ribs and spine visible",
-  "Rib cage clearly defined",
-  "Chained near a wooden shelter"
+  "Ribs and backbone clearly visible",
+  "Chained near a wooden shelter",
+  "Thin body condition"
  ],
- "severity": "severe",
  "visible_findings": [
   {
-   "finding": "severe emaciation and visible ribs",
+   "finding": "severe emaciation",
    "body_part": "body",
    "severity": "severe"
   }
  ],
+ "bleeding": false,
+ "unable_to_stand": false,
+ "breathing_difficulty": false,
+ "emaciated": true,
+ "severity": "severe",
  "urgency": "HIGH",
  "urgency_reasons": [
-  "Severe emaciation visible"
+  "Severe emaciation visible on the dog"
  ],
  "care_level": "veterinary_clinic",
  "required_capabilities": [
-  "general_practice"
+  "general_practice",
+  "wound_care"
  ],
- "act_within_hours": 24,
+ "act_within_hours": 12,
  "red_flags": [
-  "Severe emaciation"
+  "Extremely thin and emaciated",
+  "Chained outside"
  ],
  "count": 1,
  "age_class": "adult",
  "size_class": "medium",
  "image_quality": "good",
  "is_screenshot": false,
- "bleeding": false,
- "unable_to_stand": false,
- "breathing_difficulty": false,
- "emaciated": true,
  "safety_flag": "none",
  "confidence": 0.95,
  "species_confidence": 0.99,

@@ -11,7 +11,7 @@ Source of truth for the product is `docs/PRD.pdf`; the demo scope is in `docs/BU
 | Role | Where | Login |
 |---|---|---|
 | Citizen | `/` , `/report`, `/track/[id]`, `/help` | None |
-| Organization (hospital, veterinarian, NGO) | `/ngo` | Email and password |
+| Organization (hospital, veterinarian, NGO) | `/org` (old `/ngo` links redirect) | Email and password |
 | Volunteer | `/volunteer` | Phone and 4-digit PIN, approved by the organization |
 | Platform admin | `/admin` | Admin access key |
 

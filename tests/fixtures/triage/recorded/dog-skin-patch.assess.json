@@ -2,26 +2,32 @@
  "animal_present": "yes",
  "rejection_code": null,
  "species": "dog",
- "condition_summary": "An adult dog appears to be lying down on a tiled floor with visible hair loss and reddened skin on the abdomen.",
+ "condition_summary": "An adult dog appears to be lying down on a tiled floor with visible skin patches and redness on the belly area.",
  "visible_signs": [
-  "hair loss on abdomen",
-  "reddened skin on abdomen",
-  "lying down on tiled floor"
+  "lying on tiled floor",
+  "hairless and reddish skin patches on belly",
+  "eyes closed"
  ],
- "severity": "mild",
  "visible_findings": [
   {
-   "finding": "hair loss and reddened skin",
-   "body_part": "abdomen",
+   "finding": "hairless and red skin patches",
+   "body_part": "belly",
    "severity": "mild"
   }
  ],
+ "bleeding": false,
+ "unable_to_stand": false,
+ "breathing_difficulty": false,
+ "emaciated": false,
+ "severity": "mild",
  "urgency": "WATCH",
  "urgency_reasons": [
-  "Skin condition with hair loss and redness observed"
+  "visible skin condition on belly"
  ],
  "care_level": "veterinary_clinic",
- "required_capabilities": [],
+ "required_capabilities": [
+  "wound_care"
+ ],
  "act_within_hours": 48,
  "red_flags": [],
  "count": 1,
@@ -29,10 +35,6 @@
  "size_class": "medium",
  "image_quality": "good",
  "is_screenshot": false,
- "bleeding": false,
- "unable_to_stand": false,
- "breathing_difficulty": false,
- "emaciated": false,
  "safety_flag": "none",
  "confidence": 0.95,
  "species_confidence": 0.99,

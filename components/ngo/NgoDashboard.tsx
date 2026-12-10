@@ -88,7 +88,7 @@ function Dashboard({ data, org }: { data: StoreData; org: Org }) {
           ) : view.offers.length === 0 && view.taken.length === 0 ? (
             <EmptyState
               title={org.onDuty === false ? "You are off duty. Offers will not arrive until you switch on duty." : "No offers right now. New cases near you appear here with a countdown."}
-              action={view.active.length > 0 ? <LinkButton variant="secondary" href="/ngo?tab=active">See active cases</LinkButton> : undefined}
+              action={view.active.length > 0 ? <LinkButton variant="secondary" href="/org?tab=active">See active cases</LinkButton> : undefined}
             />
           ) : (
             <div className="flex flex-col gap-3">

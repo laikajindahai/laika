@@ -33,7 +33,7 @@ function Detail({ id, data, org }: { id: string; data: StoreData; org: Org }) {
         <EmptyState
           title="This case is not available to your organization."
           action={
-            <LinkButton href="/ngo" variant="primary">
+            <LinkButton href="/org" variant="primary">
               Back to dashboard
             </LinkButton>
           }
@@ -50,7 +50,7 @@ function Detail({ id, data, org }: { id: string; data: StoreData; org: Org }) {
 
   return (
     <div className={WRAP}>
-      <BackButton fallback="/ngo" label="Dashboard" />
+      <BackButton fallback="/org" label="Dashboard" />
 
       <header className="mt-2 flex flex-wrap items-center gap-3">
         <h1 className="text-2xl">{c.label}</h1>

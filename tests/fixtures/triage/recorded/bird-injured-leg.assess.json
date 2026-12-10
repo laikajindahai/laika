@@ -2,29 +2,43 @@
  "animal_present": "yes",
  "rejection_code": null,
  "species": "bird",
- "condition_summary": "A pigeon appears to be standing on a concrete wall.",
- "visible_signs": [],
- "severity": "none",
- "visible_findings": [],
- "urgency": "LOW",
- "urgency_reasons": [],
+ "condition_summary": "An adult pigeon appears to be standing on a concrete surface, with some visible swelling or abnormality on its feet.",
+ "visible_signs": [
+  "Standing pigeon",
+  "Swelling on feet"
+ ],
+ "visible_findings": [
+  {
+   "finding": "Swelling or lesion",
+   "body_part": "feet",
+   "severity": "mild"
+  }
+ ],
+ "bleeding": false,
+ "unable_to_stand": false,
+ "breathing_difficulty": false,
+ "emaciated": false,
+ "severity": "mild",
+ "urgency": "WATCH",
+ "urgency_reasons": [
+  "Bird is standing and mobile with mild foot swelling",
+  "Raised to WATCH by rule: visible injury or condition"
+ ],
  "care_level": "first_aid_and_shelter",
- "required_capabilities": [],
- "act_within_hours": 72,
+ "required_capabilities": [
+  "avian"
+ ],
+ "act_within_hours": 48,
  "red_flags": [],
  "count": 1,
  "age_class": "adult",
  "size_class": "small",
  "image_quality": "good",
  "is_screenshot": false,
- "bleeding": false,
- "unable_to_stand": false,
- "breathing_difficulty": false,
- "emaciated": false,
  "safety_flag": "none",
  "confidence": 0.95,
- "species_confidence": 0.95,
- "tier_confidence": 0.95,
+ "species_confidence": 0.99,
+ "tier_confidence": 0.9,
  "needs_human_review": false,
  "photo_matches_description": true,
  "first_aid_card_id": "bird_injured"

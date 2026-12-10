@@ -1,22 +1,27 @@
 {
- "animal_present": "yes",
+ "animal_present": "unsure",
  "rejection_code": null,
- "species": "dog",
- "condition_summary": "The photo appears to show an animal's skin with a wound closed by metal surgical staples.",
+ "species": "unknown",
+ "condition_summary": "An image showing a close-up of skin with fur and a metal surgical staple or foreign object, with no clear full view of an animal.",
  "visible_signs": [
-  "Surgical staples in skin wound"
+  "metal staple or foreign object in skin",
+  "brown fur"
  ],
- "severity": "moderate",
  "visible_findings": [
   {
-   "finding": "Surgical staples in skin wound",
+   "finding": "metal object or staple",
    "body_part": "skin",
    "severity": "moderate"
   }
  ],
+ "bleeding": false,
+ "unable_to_stand": false,
+ "breathing_difficulty": false,
+ "emaciated": false,
+ "severity": "moderate",
  "urgency": "HIGH",
  "urgency_reasons": [
-  "Open or stapled wound requires veterinary monitoring"
+  "Visible metal staple or injury on skin requiring veterinary examination"
  ],
  "care_level": "veterinary_clinic",
  "required_capabilities": [
@@ -24,21 +29,17 @@
  ],
  "act_within_hours": 24,
  "red_flags": [
-  "Wound with surgical staples"
+  "metal staple embedded in skin"
  ],
  "count": 1,
  "age_class": "unknown",
  "size_class": "unknown",
  "image_quality": "good",
  "is_screenshot": false,
- "bleeding": false,
- "unable_to_stand": false,
- "breathing_difficulty": false,
- "emaciated": false,
  "safety_flag": "none",
- "confidence": 0.8,
- "species_confidence": 0.7,
- "tier_confidence": 0.8,
+ "confidence": 0.5,
+ "species_confidence": 0.1,
+ "tier_confidence": 0.5,
  "needs_human_review": true,
  "photo_matches_description": true,
  "first_aid_card_id": "generic_injured"

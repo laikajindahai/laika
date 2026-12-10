@@ -4,24 +4,24 @@
  "urgency_estimate": "HIGH",
  "observations": {
   "species_guess": "dog",
-  "visible_condition": "There appears to be brown fur and a wound closed with metal surgical staples.",
-  "confidence": 0.8
+  "visible_condition": "It appears to be a close-up of brown fur with a small wound that has a metal wire or staple embedded in it.",
+  "confidence": 0.7
  },
  "questions": [
   {
-   "id": "location",
-   "text": "What is the exact location of the animal?",
-   "type": "text",
-   "why": "Determines dispatch location.",
+   "id": "still_there",
+   "text": "Is the animal still at this location?",
+   "type": "yes_no",
+   "why": "Determines if rescuers need to search the area.",
    "priority": 1,
    "required": true
   },
   {
-   "id": "present",
-   "text": "Is the animal still at this location?",
+   "id": "secured",
+   "text": "Can you safely confine the animal?",
    "type": "yes_no",
-   "why": "Checks if the animal is still there.",
-   "priority": 1,
+   "why": "Decides if immediate handling gear is required.",
+   "priority": 2,
    "required": true
   }
  ]

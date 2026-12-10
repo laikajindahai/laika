@@ -4,8 +4,8 @@
  "urgency_estimate": "LOW",
  "observations": {
   "species_guess": "dog",
-  "visible_condition": "The dog appears to be alert and healthy with its tongue out, wearing a collar outdoors.",
-  "confidence": 1
+  "visible_condition": "The dog appears to be healthy, with an open mouth and tongue out, wearing a collar outdoors.",
+  "confidence": 0.99
  },
  "questions": []
 }

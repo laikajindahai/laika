@@ -20,7 +20,7 @@ export default function NgoGate({ fallback, children }: { fallback: ReactNode; c
         <EmptyState
           title="Could not find your organization."
           action={
-            <LinkButton href="/ngo/login" variant="primary">
+            <LinkButton href="/org/login" variant="primary">
               Log in again
             </LinkButton>
           }

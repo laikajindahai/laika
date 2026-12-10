@@ -17,6 +17,8 @@ const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 const DEFAULT_FALLBACK_MODEL = "gemini-3.6-flash";
 const TIMEOUT_MS = 15_000;
 const MAX_ATTEMPTS = 4;
+// One attempt that hangs must not use the whole deadline: it is cut off and retried. Normal calls take 2 to 6 s.
+const ATTEMPT_MS = 8_000;
 const BACKOFF_MS = [0, 300, 800, 1500];
 
 // Bytes of a base64 string, so the log can show the image size without printing the image.
@@ -54,7 +56,7 @@ function statusOf(e: unknown): number | undefined {
   return typeof s === "number" ? s : undefined;
 }
 
-// One structured call: 15 s overall, up to 4 attempts on overload, rate limit or server errors (alternating
+// One structured call: 15 s overall, at most 8 s per attempt, up to 4 attempts on overload, rate limit or server errors (alternating
 // with the fallback model), temperature 0.2, the reply checked against the zod schema, which is also what is
 // sent to Gemini. A failure here means the photo goes unchecked, so it is worth trying hard within the deadline.
 export async function callGemini<T>(opts: CallOptions<T>, primaryModel?: string): Promise<CallResult<T>> {
@@ -80,6 +82,7 @@ export async function callGemini<T>(opts: CallOptions<T>, primaryModel?: string)
     model = next;
     if (BACKOFF_MS[attempt]) await new Promise((r) => setTimeout(r, BACKOFF_MS[attempt]));
     if (deadline.aborted) return { ok: false, reason: "timeout" };
+    const attemptSignal = AbortSignal.any([deadline, AbortSignal.timeout(ATTEMPT_MS)]);
     const t0 = Date.now();
     try {
       const res = await ai.models.generateContent({
@@ -90,7 +93,7 @@ export async function callGemini<T>(opts: CallOptions<T>, primaryModel?: string)
           temperature: 0.2,
           responseMimeType: "application/json",
           responseJsonSchema: jsonSchemaFor(opts.out),
-          abortSignal: deadline,
+          abortSignal: attemptSignal,
         },
       });
       const text = res.text;
@@ -103,6 +106,11 @@ export async function callGemini<T>(opts: CallOptions<T>, primaryModel?: string)
       return { ok: true, data: parsed.data, model, prompt_version: opts.promptVersion, schema_version: schemaVersion(opts.out) };
     } catch (e) {
       if (deadline.aborted) return { ok: false, reason: "timeout" };
+      if (attemptSignal.aborted) {
+        console.error(`[gemini] model=${model} attempt=${attempt} cut off after ${ATTEMPT_MS} ms, retrying`);
+        last = "timeout";
+        continue; // this attempt hung: try again (on the other model) while the deadline allows
+      }
       const status = statusOf(e);
       // Status and the API's own message only (it never contains the key or the citizen's text).
       console.error(`[gemini] model=${model} image_bytes=${imageBytes} mime=${opts.photo?.mime ?? "none"} http=${status ?? "error"}`, String((e as Error)?.message ?? "").slice(0, 160));

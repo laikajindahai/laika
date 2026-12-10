@@ -12,7 +12,7 @@ export function notificationHref(audience: Audience, caseId: string): string {
     case "citizen":
       return `/track/${caseId}`;
     case "ngo":
-      return `/ngo/case/${caseId}`;
+      return `/org/case/${caseId}`;
     case "admin":
       return `/admin/case/${caseId}`;
     default:

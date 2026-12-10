@@ -3,10 +3,10 @@ import { COOKIE, sessionToken, type Role } from "@/lib/roleAuth";
 
 // Keeps the four areas apart. Citizens have no login. Each of the other three areas has its own
 // httpOnly cookie and its own token, so one role's cookie never opens another area:
-//   /ngo/*        needs the NGO cookie        (login and register are public)
+//   /org/*        needs the organization cookie (login and register are public)
 //   /admin/*      needs the admin cookie      (login is public)
 //   /volunteer/*  needs the volunteer cookie  (login and register are public)
-// Old /org links are sent to /ngo.
+// Old /ngo links are sent permanently to /org.
 
 interface Area {
   prefix: string;
@@ -16,7 +16,7 @@ interface Area {
 }
 
 const AREAS: Area[] = [
-  { prefix: "/ngo", role: "ngo", login: "/ngo/login", open: ["/ngo/login", "/ngo/register"] },
+  { prefix: "/org", role: "ngo", login: "/org/login", open: ["/org/login", "/org/register"] },
   { prefix: "/admin", role: "admin", login: "/admin/login", open: ["/admin/login"] },
   { prefix: "/volunteer", role: "volunteer", login: "/volunteer/login", open: ["/volunteer/login", "/volunteer/register"] },
 ];
@@ -24,8 +24,8 @@ const AREAS: Area[] = [
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
-  if (pathname === "/org" || pathname.startsWith("/org/")) {
-    return NextResponse.redirect(new URL(`${pathname.replace(/^\/org/, "/ngo")}${search}`, request.url));
+  if (pathname === "/ngo" || pathname.startsWith("/ngo/")) {
+    return NextResponse.redirect(new URL(`${pathname.replace(/^\/ngo/, "/org")}${search}`, request.url), 308);
   }
 
   const area = AREAS.find((a) => pathname === a.prefix || pathname.startsWith(`${a.prefix}/`));

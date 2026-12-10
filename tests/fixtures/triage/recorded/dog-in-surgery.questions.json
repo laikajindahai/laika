@@ -4,15 +4,15 @@
  "urgency_estimate": "CRITICAL",
  "observations": {
   "species_guess": "dog",
-  "visible_condition": "An adult dog appears to be lying on an operating table in a medical setting, connected to monitoring equipment and receiving professional veterinary care.",
+  "visible_condition": "A dog appears to be lying on a medical table in an operating room with veterinary staff around it, connected to monitoring equipment.",
   "confidence": 1
  },
  "questions": [
   {
-   "id": "help_status",
-   "text": "Is this animal currently under professional veterinary care?",
+   "id": "status",
+   "text": "Is this a current emergency needing rescue dispatch?",
    "type": "yes_no",
-   "why": "Determines if rescue dispatch needs to intervene.",
+   "why": "Determines whether active rescue dispatch is still required.",
    "priority": 1,
    "required": true
   }

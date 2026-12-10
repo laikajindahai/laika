@@ -94,7 +94,7 @@ export default function OrgRegisterPage() {
         <p className="text-sm text-muted">
           The platform admin approves new organizations. Until then you can log in and set up your profile and volunteers.
         </p>
-        <LinkButton href="/ngo/login" variant="primary" block>
+        <LinkButton href="/org/login" variant="primary" block>
           Log in
         </LinkButton>
       </main>
@@ -103,7 +103,7 @@ export default function OrgRegisterPage() {
 
   return (
     <main className="pt-safe pb-safe mx-auto w-full max-w-lg flex-1 px-4 py-6">
-      <BackButton fallback="/ngo/login" />
+      <BackButton fallback="/org/login" />
       <h1 className="mt-2 text-2xl">Register your organization</h1>
       <p className="mb-5 mt-1 text-sm text-muted">
         Registered organizations join the verified directory and receive routed cases.
@@ -185,7 +185,7 @@ export default function OrgRegisterPage() {
         <Button type="submit" variant="primary" loading={busy} block>
           Register
         </Button>
-        <Link href="/ngo/login" className="flex min-h-12 items-center justify-center text-sm text-orange underline hover:text-orange-hover">
+        <Link href="/org/login" className="flex min-h-12 items-center justify-center text-sm text-orange underline hover:text-orange-hover">
           Already registered? Log in
         </Link>
       </form>

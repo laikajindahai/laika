@@ -23,7 +23,7 @@ const Row = memo(function Row({ c, org, volunteers, cases }: { c: Case; org: Org
         <UrgencyChip urgency={c.urgency} />
       </Td>
       <Td className="min-w-40">
-        <Link href={`/ngo/case/${c.id}`} className="font-medium hover:underline">
+        <Link href={`/org/case/${c.id}`} className="font-medium hover:underline">
           {c.label}
         </Link>
         <p className="mt-0.5 flex items-center gap-2 text-xs text-muted">
@@ -58,7 +58,7 @@ const Row = memo(function Row({ c, org, volunteers, cases }: { c: Case; org: Org
           </Button>
         )}
         {(c.status === "volunteer_assigned" && c.volunteerResponse === "accepted") || c.status === "on_the_way" || c.status === "arrived" ? (
-          <LinkButton variant="secondary" href={`/ngo/case/${c.id}`}>Open</LinkButton>
+          <LinkButton variant="secondary" href={`/org/case/${c.id}`}>Open</LinkButton>
         ) : null}
       </Td>
     </Tr>

@@ -8,6 +8,9 @@ import { LinkButton } from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import { SectionTitle } from "@/components/ui/Card";
 
+// Staff entry points: quiet links for convenience only. Each area's own login and the server check keep it closed.
+const STAFF_LINK = "inline-flex min-h-12 items-center text-sm text-muted underline transition-colors duration-150 hover:text-fg";
+
 const QUIET =
   "flex min-h-12 items-center justify-between gap-3 border-b border-line py-2 text-sm text-fg transition-colors duration-150 hover:text-muted";
 
@@ -20,6 +23,9 @@ export default function Home() {
           <div className="flex items-center gap-3">
             <BellMenu audience="citizen" />
             <SwitchLink />
+            <Link href="/admin/login" className={STAFF_LINK}>
+              Admin
+            </Link>
           </div>
         </header>
 
@@ -63,6 +69,18 @@ export default function Home() {
             </Link>
           </div>
         </section>
+
+        <footer className="flex flex-wrap items-center gap-x-5 border-t border-line py-4">
+          <Link href="/org/login" className={STAFF_LINK}>
+            Organization login
+          </Link>
+          <Link href="/volunteer/login" className={STAFF_LINK}>
+            Volunteer login
+          </Link>
+          <Link href="/admin/login" className={STAFF_LINK}>
+            Admin
+          </Link>
+        </footer>
       </main>
     </WelcomeGate>
   );

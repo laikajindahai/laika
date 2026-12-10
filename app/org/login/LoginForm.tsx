@@ -27,7 +27,7 @@ export default function LoginForm() {
       let ok = false;
       if (org) {
         ok = (
-          await fetch("/api/ngo/login", {
+          await fetch("/api/org/login", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ account: { id: org.id, name: org.name } }),
@@ -36,7 +36,7 @@ export default function LoginForm() {
         if (ok) ngoSession.set({ orgId: org.id, name: org.name });
       }
       if (ok) {
-        router.replace("/ngo");
+        router.replace("/org");
         router.refresh();
         return; // stay busy while the redirect happens
       }

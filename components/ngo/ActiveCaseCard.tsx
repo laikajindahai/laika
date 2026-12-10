@@ -38,7 +38,7 @@ function ActiveCaseCard({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <UrgencyChip urgency={c.urgency} />
-          <Link href={`/ngo/case/${c.id}`} className="text-base font-medium hover:underline">
+          <Link href={`/org/case/${c.id}`} className="text-base font-medium hover:underline">
             {c.label}
           </Link>
           <VerificationBadge label={effectiveLabel(c)} />

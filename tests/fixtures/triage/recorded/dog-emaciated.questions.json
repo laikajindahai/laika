@@ -4,15 +4,23 @@
  "urgency_estimate": "HIGH",
  "observations": {
   "species_guess": "dog",
-  "visible_condition": "The dog appears to be very thin with visible ribs, standing outside a wooden enclosure while tethered with a chain.",
-  "confidence": 0.99
+  "visible_condition": "The dog appears to be very thin with visible ribs and is chained near a wooden enclosure.",
+  "confidence": 1
  },
  "questions": [
   {
-   "id": "safe_approach",
-   "text": "Can a rescuer approach the dog safely without aggression?",
+   "id": "still_there",
+   "text": "Is the dog still chained at this location?",
    "type": "yes_no",
-   "why": "Determines how rescue personnel should approach.",
+   "why": "Determines if the animal is still there.",
+   "priority": 1,
+   "required": true
+  },
+  {
+   "id": "approachable",
+   "text": "Can the dog be approached safely?",
+   "type": "yes_no",
+   "why": "Determines whether it can be approached safely.",
    "priority": 2,
    "required": true
   }

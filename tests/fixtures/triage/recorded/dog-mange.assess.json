@@ -2,35 +2,45 @@
  "animal_present": "yes",
  "rejection_code": null,
  "species": "dog",
- "condition_summary": "An adult dog appears severely emaciated with extensive crusting, hair loss, and open skin lesions across its body.",
+ "condition_summary": "An adult dog appears severely emaciated with widespread severe skin lesions, hair loss, and crusting across the body, standing near food on a road.",
  "visible_signs": [
-  "Severe hair loss and crusting over entire body",
-  "Prominent ribs and spine indicating emaciation",
-  "Open wound or sore visible on the upper body",
-  "Standing near paper packaging on a paved surface"
+  "Severe hair loss across the entire body",
+  "Extensive crusty and scabby skin lesions",
+  "Severe emaciation with prominent ribs and spine",
+  "Open raw wound on the back",
+  "Standing near a paper bag on a road"
  ],
- "severity": "severe",
  "visible_findings": [
   {
-   "finding": "widespread hair loss and crusting skin",
+   "finding": "widespread severe skin lesions and crusting",
    "body_part": "skin",
    "severity": "severe"
   },
   {
-   "finding": "severe emaciation with prominent bones",
+   "finding": "severe hair loss",
+   "body_part": "coat",
+   "severity": "severe"
+  },
+  {
+   "finding": "severe emaciation",
    "body_part": "body",
    "severity": "severe"
   },
   {
-   "finding": "open wound or lesion",
-   "body_part": "torso",
+   "finding": "open wound",
+   "body_part": "back",
    "severity": "severe"
   }
  ],
+ "bleeding": false,
+ "unable_to_stand": false,
+ "breathing_difficulty": false,
+ "emaciated": true,
+ "severity": "severe",
  "urgency": "HIGH",
  "urgency_reasons": [
-  "Severe emaciation",
-  "Extensive open skin wounds and severe skin condition"
+  "Severe emaciation visible",
+  "Extensive severe skin condition and open wound visible"
  ],
  "care_level": "veterinary_clinic",
  "required_capabilities": [
@@ -40,20 +50,16 @@
  "act_within_hours": 12,
  "red_flags": [
   "Severe emaciation",
-  "Extensive skin lesions"
+  "Extensive skin lesions and open wound"
  ],
  "count": 1,
  "age_class": "adult",
  "size_class": "medium",
  "image_quality": "good",
  "is_screenshot": false,
- "bleeding": false,
- "unable_to_stand": false,
- "breathing_difficulty": false,
- "emaciated": true,
  "safety_flag": "traffic_hazard",
  "confidence": 0.95,
- "species_confidence": 0.98,
+ "species_confidence": 0.99,
  "tier_confidence": 0.9,
  "needs_human_review": false,
  "photo_matches_description": true,

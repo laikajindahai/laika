@@ -4,23 +4,23 @@
  "urgency_estimate": "HIGH",
  "observations": {
   "species_guess": "dog",
-  "visible_condition": "The dog appears to be extremely emaciated with severe skin disease, widespread hair loss, thickened skin crusts, and an open sore on its shoulder area.",
-  "confidence": 1
+  "visible_condition": "The dog appears to be extremely emaciated with severe, widespread skin loss and crusting, and appears to be searching for food near a paper bag on the ground.",
+  "confidence": 0.95
  },
  "questions": [
   {
-   "id": "location_status",
-   "text": "Is the dog still at this exact spot?",
+   "id": "still_there",
+   "text": "Is the dog still at this exact location?",
    "type": "yes_no",
-   "why": "Determines if rescuers should search the immediate area.",
+   "why": "Determines whether rescuers should go to this spot now.",
    "priority": 1,
    "required": true
   },
   {
-   "id": "animal_movement",
-   "text": "Can the dog walk or move away if approached?",
+   "id": "can_approach",
+   "text": "Can the dog be approached safely?",
    "type": "yes_no",
-   "why": "Changes how quickly rescue equipment needs to be prepared.",
+   "why": "Determines if special handling equipment is needed.",
    "priority": 2,
    "required": true
   }

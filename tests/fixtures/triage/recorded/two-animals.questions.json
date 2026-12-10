@@ -4,7 +4,7 @@
  "urgency_estimate": "LOW",
  "observations": {
   "species_guess": "dog",
-  "visible_condition": "Two puppies appear to be playing outdoors on the ground. No visible injuries or distress appear present.",
+  "visible_condition": "Two small puppies appear to be playing outdoors on the ground. No visible injuries or distress appear present.",
   "confidence": 1
  },
  "questions": [
@@ -12,7 +12,7 @@
    "id": "still_there",
    "text": "Are the puppies still at this location?",
    "type": "yes_no",
-   "why": "Determines if the animals are still there.",
+   "why": "Determines whether the animals are still there.",
    "priority": 1,
    "required": false
   }

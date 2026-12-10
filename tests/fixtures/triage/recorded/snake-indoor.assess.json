@@ -2,15 +2,19 @@
  "animal_present": "yes",
  "rejection_code": null,
  "species": "snake",
- "condition_summary": "A snake appears to be resting indoors on a light-colored surface near a railing.",
+ "condition_summary": "A snake appears to be resting on a marble surface indoors near a pillar.",
  "visible_signs": [
-  "Snake is present on an indoor surface"
+  "snake resting on indoor marble surface"
  ],
- "severity": "none",
  "visible_findings": [],
+ "bleeding": false,
+ "unable_to_stand": false,
+ "breathing_difficulty": false,
+ "emaciated": false,
+ "severity": "none",
  "urgency": "WATCH",
  "urgency_reasons": [
-  "Snake sighting in an indoor area"
+  "snake sighting in a built environment"
  ],
  "care_level": "snake_handler",
  "required_capabilities": [],
@@ -21,10 +25,6 @@
  "size_class": "medium",
  "image_quality": "good",
  "is_screenshot": false,
- "bleeding": false,
- "unable_to_stand": false,
- "breathing_difficulty": false,
- "emaciated": false,
  "safety_flag": "do_not_approach",
  "confidence": 0.95,
  "species_confidence": 0.95,
