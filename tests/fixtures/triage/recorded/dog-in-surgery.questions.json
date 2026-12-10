@@ -1,23 +1,20 @@
 {
  "animal_present": "yes",
  "rejection_code": null,
+ "urgency_estimate": "CRITICAL",
  "observations": {
   "species_guess": "dog",
-  "visible_condition": "An animal appears to be a dog lying on a surgical table surrounded by medical staff and equipment, appearing to be under anesthesia.",
-  "confidence": 0.99
+  "visible_condition": "A dog appears to be lying on a surgical table receiving medical attention from veterinary staff in an operating room.",
+  "confidence": 1
  },
  "questions": [
   {
-   "id": "status",
-   "text": "Is this animal currently under veterinary care at a clinic?",
+   "id": "help_status",
+   "text": "Is this animal currently in professional veterinary care?",
    "type": "yes_no",
-   "why": "To determine if the animal is already receiving professional medical attention."
-  },
-  {
-   "id": "assistance",
-   "text": "Do you need help coordinating emergency transport or rescue for this animal?",
-   "type": "yes_no",
-   "why": "To understand if intervention is required from our rescue network."
+   "why": "Determines whether rescue coordination is still needed.",
+   "priority": 1,
+   "required": true
   }
  ]
 }

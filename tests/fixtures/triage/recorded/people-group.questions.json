@@ -1,9 +1,10 @@
 {
  "animal_present": "no",
  "rejection_code": "person_only",
+ "urgency_estimate": "LOW",
  "observations": {
   "species_guess": "unknown",
-  "visible_condition": "Only people are visible in the photo; no animal appears.",
+  "visible_condition": "No animal appears to be present in the photo, only a group of people.",
   "confidence": 1
  },
  "questions": []

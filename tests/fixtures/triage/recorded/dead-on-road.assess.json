@@ -4,18 +4,28 @@
  "species": "other",
  "condition_summary": "An animal appears to be deceased on a roadway.",
  "visible_signs": [
-  "animal lying motionless on the road",
-  "appears to be deceased"
+  "animal appears deceased on road surface"
  ],
  "urgency": "LOW",
  "urgency_reasons": [
-  "Animal appears to be deceased, requiring removal or disposal rather than emergency medical care."
+  "animal appears to be deceased"
  ],
  "care_level": "other",
- "required_capabilities": [
-  "carcass removal"
- ],
- "confidence": 0.9,
+ "required_capabilities": [],
+ "act_within_hours": 168,
+ "red_flags": [],
+ "count": 1,
+ "age_class": "adult",
+ "size_class": "small",
+ "image_quality": "good",
+ "bleeding": false,
+ "unable_to_stand": false,
+ "breathing_difficulty": false,
+ "emaciated": false,
+ "safety_flag": "traffic_hazard",
+ "confidence": 0.95,
+ "species_confidence": 0.8,
+ "tier_confidence": 0.9,
  "needs_human_review": false,
  "photo_matches_description": true,
  "first_aid_card_id": "dead_animal"

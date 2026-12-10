@@ -1,29 +1,11 @@
 {
  "animal_present": "yes",
  "rejection_code": null,
+ "urgency_estimate": "LOW",
  "observations": {
   "species_guess": "dog",
-  "visible_condition": "A black dog appears to be sitting outdoors on grass with its mouth open and tongue out, wearing a collar with a tag.",
-  "confidence": 1
+  "visible_condition": "The dog appears to be a black Labrador sitting outdoors on grass with its mouth open and tongue out, wearing a collar with a tag.",
+  "confidence": 0.99
  },
- "questions": [
-  {
-   "id": "q1",
-   "text": "Is the dog injured or bleeding anywhere?",
-   "type": "yes_no",
-   "why": "To check for hidden injuries that are not clearly visible in the photo."
-  },
-  {
-   "id": "q2",
-   "text": "Can the dog stand up and walk normally?",
-   "type": "yes_no",
-   "why": "To assess mobility and potential distress."
-  },
-  {
-   "id": "q3",
-   "text": "Does the dog belong to someone nearby?",
-   "type": "yes_no",
-   "why": "To determine if this is a stray or a pet with an owner present."
-  }
- ]
+ "questions": []
 }

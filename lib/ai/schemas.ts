@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { ANIMAL_PRESENT, REJECTION_CODES } from "./gate";
+import { MAX_QUESTIONS } from "./questions";
+import { SAFETY_FLAGS } from "./safety";
 
 // Shapes shared by the AI routes and the browser. No secrets here.
 // Inputs are .strict(): a field the schema does not list (a name, a phone number, coordinates) is
@@ -7,11 +9,33 @@ import { ANIMAL_PRESENT, REJECTION_CODES } from "./gate";
 
 export const URGENCIES = ["CRITICAL", "HIGH", "WATCH", "LOW"] as const;
 export const SPECIES = ["dog", "cat", "cow", "bird", "snake", "other", "unknown"] as const; // "unknown" only when no animal is visible
-export const QUESTION_COUNT = { min: 3, max: 5 } as const;
+// Questions asked: 0 to 4 (zero is valid). The schema allows a few more, and normalizeQuestions cuts the
+// list down, so one extra question never throws away a whole assessment.
+export const QUESTION_COUNT = { min: 0, max: MAX_QUESTIONS } as const;
+const QUESTIONS_SCHEMA_MAX = 6;
 export const OPTIONS_MAX = 5;
 // Limits on the ranking weights. autoDispatch re-checks them, and the rank prompt quotes them.
 export const WEIGHT_MAX = 60;
 export const DISTANCE_WEIGHT_MIN = 10;
+
+// What a clinic must be able to do. Matched against hospital and org services in dispatch.
+export const CAPABILITIES = [
+  "general_practice",
+  "surgery",
+  "orthopaedic",
+  "ophthalmology",
+  "wound_care",
+  "neonatal",
+  "large_animal",
+  "avian",
+  "exotic",
+  "antivenom",
+  "isolation_infectious",
+  "euthanasia_assessment", // flags that a human must decide: the AI never recommends it (tier 3)
+] as const;
+export const AGE_CLASSES = ["neonate", "juvenile", "adult", "senior", "unknown"] as const;
+export const SIZE_CLASSES = ["small", "medium", "large", "unknown"] as const;
+export const IMAGE_QUALITY = ["good", "usable", "poor"] as const;
 
 export const FIRST_AID_CARD_IDS = [
   "dog_injured",
@@ -79,6 +103,7 @@ const gate = {
 
 export const QuestionsOut = z.object({
   ...gate,
+  urgency_estimate: z.enum(URGENCIES), // lets the app cap a CRITICAL case at 2 safety questions
   observations: z.object({
     species_guess: z.string().max(80),
     visible_condition: z.string().max(400),
@@ -91,11 +116,13 @@ export const QuestionsOut = z.object({
         text: z.string().min(3).max(200),
         type: z.enum(["yes_no", "choice", "text"]),
         options: z.array(z.string().max(80)).max(OPTIONS_MAX).optional(),
-        why: z.string().max(200),
+        why: z.string().max(200), // what decision the answer changes (admin-facing, trimmed to 15 words)
+        priority: z.number().int().min(1).max(3),
+        required: z.boolean(),
       }).strict(),
     )
-    .max(QUESTION_COUNT.max),
-}).strict()
+    .max(QUESTIONS_SCHEMA_MAX),
+}).strict();
 export type AiQuestions = z.infer<typeof QuestionsOut>;
 export type AiQuestion = AiQuestions["questions"][number];
 
@@ -107,8 +134,21 @@ export const AssessOut = z.object({
   urgency: z.enum(URGENCIES),
   urgency_reasons: z.array(z.string().max(200)).max(6),
   care_level: z.enum(CARE_LEVELS),
-  required_capabilities: z.array(z.string().max(80)).max(6),
-  confidence: z.number().min(0).max(1),
+  required_capabilities: z.array(z.enum(CAPABILITIES)).max(6),
+  act_within_hours: z.number().min(0).max(168),
+  red_flags: z.array(z.string().max(160)).max(6),
+  count: z.number().int().min(1).max(50),
+  age_class: z.enum(AGE_CLASSES),
+  size_class: z.enum(SIZE_CLASSES),
+  image_quality: z.enum(IMAGE_QUALITY),
+  bleeding: z.boolean(),
+  unable_to_stand: z.boolean(),
+  breathing_difficulty: z.boolean(),
+  emaciated: z.boolean(),
+  safety_flag: z.enum(SAFETY_FLAGS), // the model only flags; the warning words are fixed in safety.ts
+  confidence: z.number().min(0).max(1), // overall
+  species_confidence: z.number().min(0).max(1),
+  tier_confidence: z.number().min(0).max(1),
   needs_human_review: z.boolean(),
   photo_matches_description: z.boolean(),
   first_aid_card_id: z.enum(FIRST_AID_CARD_IDS),

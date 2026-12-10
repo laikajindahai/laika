@@ -2,18 +2,31 @@
  "animal_present": "yes",
  "rejection_code": null,
  "species": "cat",
- "condition_summary": "An orange cat appears to be sitting next to a television and video game console.",
+ "condition_summary": "An adult cat appears to be sitting on a wooden floor next to a television setup.",
  "visible_signs": [
-  "appears to be alert",
-  "appears to be sitting"
+  "appears alert",
+  "sitting upright"
  ],
  "urgency": "LOW",
  "urgency_reasons": [
-  "appears healthy and normal with no visible injuries"
+  "appears to be a healthy cat with no visible injuries or distress"
  ],
  "care_level": "first_aid_and_shelter",
  "required_capabilities": [],
- "confidence": 1,
+ "act_within_hours": 72,
+ "red_flags": [],
+ "count": 1,
+ "age_class": "adult",
+ "size_class": "small",
+ "image_quality": "good",
+ "bleeding": false,
+ "unable_to_stand": false,
+ "breathing_difficulty": false,
+ "emaciated": false,
+ "safety_flag": "none",
+ "confidence": 0.99,
+ "species_confidence": 0.99,
+ "tier_confidence": 0.99,
  "needs_human_review": false,
  "photo_matches_description": true,
  "first_aid_card_id": "generic_watch"

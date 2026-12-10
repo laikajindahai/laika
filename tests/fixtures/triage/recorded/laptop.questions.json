@@ -1,9 +1,10 @@
 {
  "animal_present": "no",
  "rejection_code": "screenshot_or_document",
+ "urgency_estimate": "LOW",
  "observations": {
   "species_guess": "unknown",
-  "visible_condition": "No animal appears to be present in the image.",
+  "visible_condition": "No animal appears to be present in the document screenshot.",
   "confidence": 1
  },
  "questions": []

@@ -1,29 +1,20 @@
 {
  "animal_present": "yes",
  "rejection_code": null,
+ "urgency_estimate": "LOW",
  "observations": {
   "species_guess": "dog",
-  "visible_condition": "Two small dogs appear to be playing outdoors on dry grass.",
+  "visible_condition": "Two small puppies appear to be playing outdoors on the ground. No visible injuries appear present.",
   "confidence": 1
  },
  "questions": [
   {
-   "id": "q1",
-   "text": "Are these dogs injured in any way?",
+   "id": "still_there",
+   "text": "Are the puppies still at this location?",
    "type": "yes_no",
-   "why": "To check if any of the puppies need medical attention."
-  },
-  {
-   "id": "q2",
-   "text": "Are these puppies alone or do they have an adult dog or owner nearby?",
-   "type": "yes_no",
-   "why": "To determine their dependency status."
-  },
-  {
-   "id": "q3",
-   "text": "Are they in a safe location away from fast traffic?",
-   "type": "yes_no",
-   "why": "To assess immediate environmental hazards."
+   "why": "Determines whether dispatch is still needed.",
+   "priority": 1,
+   "required": true
   }
  ]
 }

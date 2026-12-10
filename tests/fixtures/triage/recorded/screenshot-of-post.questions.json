@@ -1,35 +1,28 @@
 {
- "animal_present": "yes",
+ "animal_present": "unsure",
  "rejection_code": null,
+ "urgency_estimate": "WATCH",
  "observations": {
   "species_guess": "dog",
-  "visible_condition": "The dog appears to be a black Labrador wearing sunglasses and a collar with a tag, sitting outdoors on grass with its tongue out.",
-  "confidence": 0.99
+  "visible_condition": "A black dog appears to be wearing sunglasses and has a collar with a tag, sitting outdoors on grass.",
+  "confidence": 0.8
  },
  "questions": [
   {
-   "id": "q1",
-   "text": "Is the dog injured or bleeding anywhere?",
+   "id": "still_there",
+   "text": "Is the dog still at this location near the bridge?",
    "type": "yes_no",
-   "why": "To check if the animal requires immediate medical attention."
+   "why": "Determines whether to dispatch help to the current location.",
+   "priority": 1,
+   "required": true
   },
   {
-   "id": "q2",
-   "text": "Can the dog stand and walk normally?",
+   "id": "safe_approach",
+   "text": "Can the dog be approached safely?",
    "type": "yes_no",
-   "why": "To assess mobility and potential internal injuries."
-  },
-  {
-   "id": "q3",
-   "text": "Is the dog friendly or showing any signs of aggression?",
-   "type": "yes_no",
-   "why": "To ensure safety during rescue handling."
-  },
-  {
-   "id": "q4",
-   "text": "Is the dog currently in a safe location away from traffic?",
-   "type": "yes_no",
-   "why": "To gauge the urgency of moving the animal from the bridge area."
+   "why": "Helps rescuers prepare safety measures.",
+   "priority": 2,
+   "required": false
   }
  ]
 }

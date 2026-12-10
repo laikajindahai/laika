@@ -4,10 +4,12 @@
 // schema in ../schemas.ts, so the prompt and the schema cannot drift apart.
 
 import { ANIMAL_PRESENT, REJECTION_CODES } from "../gate";
-import { DISTANCE_WEIGHT_MIN, FIRST_AID_CARD_IDS, OPTIONS_MAX, QUESTION_COUNT, SPECIES, URGENCIES, WEIGHT_MAX } from "../schemas";
+import { AGE_CLASSES, CAPABILITIES, DISTANCE_WEIGHT_MIN, FIRST_AID_CARD_IDS, IMAGE_QUALITY, OPTIONS_MAX, QUESTION_COUNT, SIZE_CLASSES, SPECIES, URGENCIES, WEIGHT_MAX } from "../schemas";
+import { MAX_QUESTIONS_CRITICAL, MAX_QUESTION_WORDS, MAX_REQUIRED, MAX_WHY_WORDS } from "../questions";
+import { SAFETY_FLAGS } from "../safety";
 
 // One version per prompt, so an edit to one job never relabels another.
-export const PROMPT_VERSION = { questions: "questions-2", assess: "assess-2", rank: "rank-1" } as const;
+export const PROMPT_VERSION = { questions: "questions-3", assess: "assess-3", rank: "rank-1" } as const;
 
 // The animal gate. A false "no" loses a real report, so "no" is only for a photo that clearly has no animal.
 const GATE_RULES = [
@@ -36,27 +38,36 @@ export const SYSTEM_INSTRUCTION = [
 
 export function questionsPrompt(description: string, known: string[]): string {
   return [
-    `First identify the animal in the photo, if one is visible; the photo is the main evidence and the description must not override it. If no animal is visible (animal_present \"no\") write no questions. Otherwise write ${QUESTION_COUNT.min} to ${QUESTION_COUNT.max} short follow-up questions for the citizen who found the animal, using the photo and the description below.`,
-    "Choose questions that depend on what is visible or described:",
-    "- Injury: can it walk, is it breathing normally, how much bleeding, is it near traffic.",
-    "- Thin, skin problems: how long has it been like this, is it eating, is it alone or with young, is it aggressive.",
-    "- Bird or wildlife: can it fly, is there a safe place nearby.",
-    "- Snake or cow hazard: how far from people, is it trapped.",
-    `Never ask for something the description or the known facts already answer. Use type yes_no, choice (with up to ${OPTIONS_MAX} options) or text. Give each question a short id and a one-line reason (why).`,
+    "First identify the animal in the photo, if one is visible; the photo is the main evidence and the description must not override it.",
+    `If no animal is visible (animal_present "no") write no questions. Otherwise write ${QUESTION_COUNT.min} to ${QUESTION_COUNT.max} follow-up questions for the citizen who found the animal. Zero questions is a correct answer when the photo and the description already say enough.`,
+    "The questions are not a form. Collect only what the photo cannot show and a rescuer needs in order to act, and name the decision each answer changes in why:",
+    "- whether the animal is still there, whether it can be approached safely, whether anyone is already helping, whether it can be moved, whether the reporter can stay with it, or the exact spot.",
+    "Never ask what the photo already answers (what animal it is, whether it is bleeding when blood is visible, to describe the injury). Never ask its age, breed or vaccination. Never ask for history. If you cannot say which decision an answer would change, do not ask the question.",
+    `Set urgency_estimate to your urgency level for the case. For CRITICAL ask at most ${MAX_QUESTIONS_CRITICAL} questions, only about immediate safety and access.`,
+    `Each question is at most ${MAX_QUESTION_WORDS} words in plain language. why is at most ${MAX_WHY_WORDS} words and says what decision the answer changes. At most ${MAX_REQUIRED} questions have required true; the rest are optional the citizen can skip. priority is 1 (most important) to 3.`,
+    `Use type yes_no, choice (with up to ${OPTIONS_MAX} options) or text. Give each question a short id.`,
+    "No medical advice, dosage or home treatment, in a question or anywhere else.",
     "Also fill observations: your species guess, the visible condition in plain words (use \"appears to\"), and your confidence from 0 to 1.",
     "",
     "<description>",
     description,
     "</description>",
-    known.length ? `<known_facts>\n${known.join("\n")}\n</known_facts>` : "",
-  ].join("\n");
+    known.length ? ["<known_facts>", ...known, "</known_facts>"].join(String.fromCharCode(10)) : "",
+  ].join(String.fromCharCode(10));
 }
 
 export function assessPrompt(description: string, answers: string): string {
   return [
     `Assess this animal report. First identify the animal in the photo if one is visible (species); the photo is the main evidence and the description must not override it. Use species "unknown" only when truly no animal is visible. Species is one of: ${SPECIES.join(", ")}. Describe only what is visible or stated; do not diagnose and do not give treatment advice.`,
     `urgency is one of ${URGENCIES.join(", ")}. CRITICAL (needs help now): active or recent heavy bleeding, breathing difficulty, road accident, trapped, burns, heatstroke, poisoning or snakebite, seizure, prolapse, a newborn that needs feeding now, or immediate danger from traffic or people. HIGH (needs help within about an hour): suspected fracture, deep wound that is not bleeding heavily, eye injury, unable to stand or walk, severe emaciation, maggots or an open wound, signs of distemper or parvo, a large animal down. WATCH (monitor, re-check later): minor wound, skin condition, ticks or fleas, limping but still mobile. LOW (not urgent): a healthy stray, a sterilisation or vaccination request. When unsure, or when your confidence is below 0.6, choose the higher level and set needs_human_review true.`,
-    "care_level: the kind of help that suits best. required_capabilities: short phrases such as \"vehicle\", \"vet\", \"capture equipment\".",
+    "care_level: the kind of help that suits best.",
+    `required_capabilities: only what a general clinic could not do, from: ${CAPABILITIES.join(", ")}. An empty list is fine. euthanasia_assessment only flags that a person must decide; never recommend it.`,
+    "act_within_hours: how many hours the animal can safely wait for care (CRITICAL about 2 or less, HIGH about 1 to 24, WATCH and LOW more).",
+    "red_flags: short facts that raised the urgency. Describe only what is visible.",
+    `count: how many animals. age_class is one of ${AGE_CLASSES.join(", ")}. size_class is one of ${SIZE_CLASSES.join(", ")}. image_quality is one of ${IMAGE_QUALITY.join(", ")}.`,
+    "bleeding, unable_to_stand, breathing_difficulty, emaciated: true only when visible or stated.",
+    `safety_flag is one of ${SAFETY_FLAGS.join(", ")}. Use do_not_approach for a snake, monkey, aggressive or frightened dog, or a large animal in distress. Use traffic_hazard when the animal is on or beside a road. Otherwise none. You only choose the flag; never write a warning.`,
+    "confidence is overall; species_confidence and tier_confidence are for the species and the urgency level, 0 to 1.",
     "photo_matches_description: false if the photo shows no animal or something different from the description.",
     "needs_human_review: true when you are unsure or the photo is unclear.",
     `first_aid_card_id: pick ONE of these existing card ids: ${FIRST_AID_CARD_IDS.join(", ")}. Never write new advice.`,

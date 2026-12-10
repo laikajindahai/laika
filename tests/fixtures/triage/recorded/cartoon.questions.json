@@ -1,9 +1,10 @@
 {
  "animal_present": "no",
  "rejection_code": "illustration_or_ai_image",
+ "urgency_estimate": "LOW",
  "observations": {
   "species_guess": "unknown",
-  "visible_condition": "An illustration of a cartoon animal is visible instead of a real animal.",
+  "visible_condition": "An illustration or graphic of an animal is visible, not a real animal.",
   "confidence": 1
  },
  "questions": []

@@ -11,6 +11,7 @@ import { findDuplicate, fingerprintFile } from "@/lib/duplicates";
 import { addMyReport } from "@/lib/myReports";
 import { aiEnabled, fetchAiAssess, fetchAiQuestions } from "@/lib/ai/client";
 import { mergeAssessment } from "@/lib/ai/merge";
+import { safetyMessage } from "@/lib/ai/safety";
 import { gateAction, precheckPhoto, rejectionMessage, type RejectionCode } from "@/lib/ai/gate";
 import type { AiQuestion } from "@/lib/ai/schemas";
 import { useVoiceField } from "@/lib/useSpeech";
@@ -290,6 +291,11 @@ function ReportFlow() {
     if (r && r.questions.length > 0) {
       setAiQs(r.questions);
       setStep("questions");
+    } else if (r) {
+      // The model needs nothing more: zero questions is a correct answer, so the report goes straight in.
+      const chat = pendingChat.current;
+      if (chat) void submitChat(chat, []);
+      else void submit({ description: d.description, file: d.file, landmark, phone, name: reporterName, point: demoPoint ?? geo, answers: {}, aiAnswers: [] });
     } else {
       fallBackToStatic();
     }
@@ -310,10 +316,11 @@ function ReportFlow() {
     fallBackToStatic();
   }
 
-  function answerAi(value: string) {
+  function answerAi(value: string | null) {
     const q = aiQs?.[qIndex];
     if (!q || !aiQs) return;
-    const next = [...aiAnswers, { question: q.text, answer: value }];
+    // null = skipped an optional question: nothing is recorded for it.
+    const next = value === null ? aiAnswers : [...aiAnswers, { question: q.text, answer: value }];
     setAiAnswers(next);
     setTextAnswer("");
     if (qIndex + 1 < aiQs.length) {
@@ -435,6 +442,11 @@ function ReportFlow() {
               </dd>
             </dl>
           </section>
+          {safetyMessage(c?.ai?.safety_flag) && (
+            <p role="note" className="rounded-md border border-line-strong bg-surface p-3 text-base font-medium">
+              {safetyMessage(c?.ai?.safety_flag)}
+            </p>
+          )}
           {script && (
             <Card raised>
               <SectionTitle>While you wait</SectionTitle>
@@ -500,6 +512,11 @@ function ReportFlow() {
               </Chip>
             ))}
           </div>
+        )}
+        {!q.required && (
+          <Button onClick={() => answerAi(null)} className="min-h-12 self-start">
+            Skip this question
+          </Button>
         )}
       </Panel>
     );

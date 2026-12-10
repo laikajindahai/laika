@@ -1,4 +1,5 @@
 import { CARE_LEVEL_LABEL } from "@/lib/ai/schemas";
+import { safetyMessage } from "@/lib/ai/safety";
 import type { Case } from "@/lib/types";
 import UrgencyChip from "@/components/UrgencyChip";
 import Badge from "@/components/ui/Badge";
@@ -29,9 +30,27 @@ export default function AiAssessmentCard({ c }: { c: Case }) {
         <span className="text-muted">species: {a.species}</span>
         <span className="tnum text-muted">confidence {Math.round(a.confidence * 100)}%</span>
         {a.needs_human_review && <Badge tone="high">Review requested</Badge>}
+        {a.animal_present === "unsure" && <Badge tone="high">Animal not certain in the photo</Badge>}
+        {a.image_quality === "poor" && <Badge tone="high">Poor photo</Badge>}
         {!a.photo_matches_description && <Badge tone="critical">Photo may not match the description</Badge>}
       </div>
+      {/* Records saved before these fields existed lack them, so each is read defensively. */}
+      {(a.act_within_hours !== undefined || a.count > 1) && (
+        <p className="tnum mt-2 text-sm text-muted">
+          {a.act_within_hours !== undefined && <>Act within about {a.act_within_hours} h. </>}
+          {a.count > 1 && <>{a.count} animals. </>}
+          {a.age_class && a.age_class !== "unknown" && <>{a.age_class}. </>}
+          {a.size_class && a.size_class !== "unknown" && <>{a.size_class}. </>}
+          {a.tier_confidence !== undefined && <>Urgency confidence {Math.round(a.tier_confidence * 100)}%.</>}
+        </p>
+      )}
+      {safetyMessage(a.safety_flag) && <p className="mt-2 text-sm font-medium">Safety: {safetyMessage(a.safety_flag)}</p>}
       <p className="mt-3 text-sm">{a.condition_summary}</p>
+      {a.red_flags?.length > 0 && (
+        <p className="mt-1 text-sm">
+          <span className="text-muted">Red flags:</span> {a.red_flags.join("; ")}
+        </p>
+      )}
       {a.visible_signs.length > 0 && (
         <p className="mt-1 text-sm">
           <span className="text-muted">Visible:</span> {a.visible_signs.join("; ")}

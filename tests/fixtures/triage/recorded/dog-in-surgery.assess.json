@@ -2,22 +2,37 @@
  "animal_present": "yes",
  "rejection_code": null,
  "species": "dog",
- "condition_summary": "A dog appears to be lying on an operating table under veterinary care in a surgical room with medical staff present.",
+ "condition_summary": "An adult dog appears to be under anesthesia on an operating table surrounded by veterinary staff in a clinical setting.",
  "visible_signs": [
-  "dog lying on surgical table",
-  "medical equipment and monitors attached",
-  "veterinary staff in surgical attire"
+  "dog lying on operating table",
+  "connected to medical equipment",
+  "veterinary staff present"
  ],
  "urgency": "CRITICAL",
  "urgency_reasons": [
-  "dog is undergoing surgical or emergency medical procedure"
+  "animal is undergoing surgery or critical medical procedure"
  ],
  "care_level": "emergency_hospital",
  "required_capabilities": [
-  "emergency veterinary care",
-  "surgical facility"
+  "surgery",
+  "general_practice"
  ],
+ "act_within_hours": 1,
+ "red_flags": [
+  "undergoing surgery"
+ ],
+ "count": 1,
+ "age_class": "adult",
+ "size_class": "medium",
+ "image_quality": "good",
+ "bleeding": false,
+ "unable_to_stand": true,
+ "breathing_difficulty": false,
+ "emaciated": false,
+ "safety_flag": "none",
  "confidence": 0.95,
+ "species_confidence": 0.95,
+ "tier_confidence": 0.9,
  "needs_human_review": false,
  "photo_matches_description": true,
  "first_aid_card_id": "dog_injured"

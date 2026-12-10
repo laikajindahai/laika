@@ -1,34 +1,11 @@
 {
  "animal_present": "yes",
  "rejection_code": null,
+ "urgency_estimate": "LOW",
  "observations": {
   "species_guess": "dog",
-  "visible_condition": "A black dog appears to be sitting outdoors on grass with sunglasses resting on its head and its tongue out. No obvious injuries are visible.",
+  "visible_condition": "A black dog appears to be sitting outdoors on grass, wearing sunglasses and a collar with a tag.",
   "confidence": 1
  },
- "questions": [
-  {
-   "id": "q1",
-   "text": "Is the dog injured or in need of medical assistance?",
-   "type": "yes_no",
-   "why": "To check if the animal requires rescue or medical intervention."
-  },
-  {
-   "id": "q2",
-   "text": "Is this a stray animal or does it belong to someone?",
-   "type": "choice",
-   "options": [
-    "Stray",
-    "Owned/Pet",
-    "Unknown"
-   ],
-   "why": "To determine ownership status."
-  },
-  {
-   "id": "q3",
-   "text": "Does the dog show any signs of illness or distress?",
-   "type": "yes_no",
-   "why": "To assess overall health condition."
-  }
- ]
+ "questions": []
 }

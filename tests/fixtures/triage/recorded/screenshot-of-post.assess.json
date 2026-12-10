@@ -1,24 +1,34 @@
 {
- "animal_present": "yes",
+ "animal_present": "unsure",
  "rejection_code": null,
  "species": "dog",
- "condition_summary": "A black dog wearing sunglasses is visible outdoors with its tongue out, appearing alert.",
+ "condition_summary": "A photo of a black dog wearing sunglasses is shown within a social media screenshot interface.",
  "visible_signs": [
   "dog wearing sunglasses",
   "panting with tongue out",
-  "wearing a collar with tags"
+  "collar with tag visible"
  ],
- "urgency": "WATCH",
+ "urgency": "LOW",
  "urgency_reasons": [
-  "Dog appears alert and in stable condition",
-  "No visible injuries or distress"
+  "The photo appears to be a screenshot of a social media post showing a healthy-looking dog."
  ],
- "care_level": "first_aid_and_shelter",
- "required_capabilities": [
-  "general support"
- ],
- "confidence": 0.9,
+ "care_level": "other",
+ "required_capabilities": [],
+ "act_within_hours": 72,
+ "red_flags": [],
+ "count": 1,
+ "age_class": "adult",
+ "size_class": "medium",
+ "image_quality": "usable",
+ "bleeding": false,
+ "unable_to_stand": false,
+ "breathing_difficulty": false,
+ "emaciated": false,
+ "safety_flag": "none",
+ "confidence": 0.5,
+ "species_confidence": 0.9,
+ "tier_confidence": 0.5,
  "needs_human_review": true,
- "photo_matches_description": true,
- "first_aid_card_id": "dog_watch"
+ "photo_matches_description": false,
+ "first_aid_card_id": "generic_watch"
 }

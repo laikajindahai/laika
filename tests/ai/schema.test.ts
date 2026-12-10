@@ -4,7 +4,7 @@ import { AssessOut, QuestionsOut, RankOut } from "../../lib/ai/schemas";
 
 const validAssess = {
   animal_present: "yes", rejection_code: null, species: "dog", condition_summary: "Appears to limp.", visible_signs: ["limp"], urgency: "HIGH",
-  urgency_reasons: ["limp"], care_level: "veterinary_clinic", required_capabilities: ["vet"], confidence: 0.8,
+  urgency_reasons: ["limp"], care_level: "veterinary_clinic", required_capabilities: ["orthopaedic"], act_within_hours: 6, red_flags: ["limp"], count: 1, age_class: "adult", size_class: "medium", image_quality: "good", bleeding: false, unable_to_stand: false, breathing_difficulty: false, emaciated: false, safety_flag: "none", confidence: 0.8, species_confidence: 0.9, tier_confidence: 0.8,
   needs_human_review: false, photo_matches_description: true, first_aid_card_id: "dog_injured",
 };
 
@@ -84,6 +84,7 @@ describe("prompts quote the schema, they do not retype it", () => {
   it("questions prompt uses the schema bounds", () => {
     const p = questionsPrompt("x", []);
     expect(p).toContain(`${QUESTION_COUNT.min} to ${QUESTION_COUNT.max}`);
+    expect(QUESTION_COUNT).toEqual({ min: 0, max: 4 });
     expect(p).toContain(`up to ${OPTIONS_MAX} options`);
   });
   it("assess prompt lists every species, urgency and first-aid card id", () => {
@@ -106,12 +107,19 @@ describe("gate fields", () => {
   it("unsure carries no code", () => {
     expect(AssessOut.safeParse({ ...validAssess, animal_present: "unsure" }).success).toBe(true);
   });
-  const q = { id: "q1", text: "Can it walk?", type: "yes_no", why: "mobility" };
+  const q = { id: "q1", text: "Can it walk?", type: "yes_no", why: "mobility", priority: 1, required: false };
   const obs = { species_guess: "dog", visible_condition: "appears to limp", confidence: 0.8 };
   it("questions do not decide validity: any count is accepted, the gate pairing is repaired by normalizeGate", () => {
     const three = [q, { ...q, id: "q2" }, { ...q, id: "q3" }];
-    expect(QuestionsOut.safeParse({ animal_present: "yes", rejection_code: null, observations: obs, questions: three }).success).toBe(true);
-    expect(QuestionsOut.safeParse({ animal_present: "yes", rejection_code: null, observations: obs, questions: [] }).success).toBe(true);
-    expect(QuestionsOut.safeParse({ animal_present: "no", rejection_code: "not_an_animal", observations: obs, questions: three }).success).toBe(true);
+    expect(QuestionsOut.safeParse({ animal_present: "yes", rejection_code: null, urgency_estimate: "HIGH", observations: obs, questions: three }).success).toBe(true);
+    expect(QuestionsOut.safeParse({ animal_present: "yes", rejection_code: null, urgency_estimate: "HIGH", observations: obs, questions: [] }).success).toBe(true);
+    expect(QuestionsOut.safeParse({ animal_present: "no", rejection_code: "not_an_animal", urgency_estimate: "HIGH", observations: obs, questions: three }).success).toBe(true);
+  });
+});
+
+describe("assess schema: capabilities and safety are closed lists", () => {
+  it("rejects a free-text capability and a free-text safety warning", () => {
+    expect(AssessOut.safeParse({ ...validAssess, required_capabilities: ["vehicle"] }).success).toBe(false);
+    expect(AssessOut.safeParse({ ...validAssess, safety_flag: "Stay away, it may bite you" }).success).toBe(false);
   });
 });

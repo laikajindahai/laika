@@ -1,34 +1,20 @@
 {
  "animal_present": "yes",
  "rejection_code": null,
+ "urgency_estimate": "LOW",
  "observations": {
   "species_guess": "cat",
-  "visible_condition": "An orange cat appears to be sitting upright on a wooden floor next to a television console and gaming equipment, looking towards the camera with no obvious visible injuries.",
+  "visible_condition": "An orange cat appears to be sitting upright on a wooden floor near a television and gaming console, appearing alert and without visible injuries.",
   "confidence": 1
  },
  "questions": [
   {
-   "id": "injury_check",
-   "text": "Does the cat appear injured or have any visible wounds?",
+   "id": "still_there",
+   "text": "Is the cat still in this exact spot?",
    "type": "yes_no",
-   "why": "To determine if the cat requires medical attention."
-  },
-  {
-   "id": "behavior_check",
-   "text": "Is the cat able to move around normally?",
-   "type": "yes_no",
-   "why": "To assess mobility and potential internal or physical issues."
-  },
-  {
-   "id": "assistance_need",
-   "text": "Is this a stray animal that needs rescue or someone's pet?",
-   "type": "choice",
-   "options": [
-    "Stray",
-    "Pet",
-    "Unknown"
-   ],
-   "why": "To understand the context and determine the appropriate type of assistance needed."
+   "why": "Determines if the animal is still there.",
+   "priority": 1,
+   "required": true
   }
  ]
 }
