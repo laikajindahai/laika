@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { createListStore } from "./localList";
 import { distanceKm } from "./routing";
 import type { Species } from "./types";
@@ -59,8 +60,41 @@ export interface Listing {
 }
 
 const store = createListStore<Listing>("hospitalListings");
-export const useListings = store.useList;
+const useStoredListings = store.useList;
 export const readListings = store.read;
+
+// The directory as this browser has it. A browser where no admin ever imported it (every citizen's phone)
+// gets the bundled public directory, loaded on demand, so citizens always see the contacts.
+let bundled: Listing[] | null = null;
+export function useListings(): Listing[] {
+  const stored = useStoredListings();
+  const [fallback, setFallback] = useState<Listing[]>(bundled ?? []);
+  useEffect(() => {
+    if (stored.length > 0 || bundled) return;
+    let live = true;
+    import("@/data/hospitals.json").then((mod) => {
+      bundled = (mod as unknown as { default: Listing[] }).default;
+      if (live) setFallback(bundled);
+    });
+    return () => {
+      live = false;
+    };
+  }, [stored.length]);
+  return stored.length > 0 ? stored : fallback;
+}
+
+export const NEARBY_KM = 5;
+
+// Organizations within `radiusKm` of a point that a citizen can call: not hidden by an admin, with a phone
+// number and a map pin. Nearest first. Citywide helplines have no pin and are not included.
+export function withinRadius(listings: Listing[], lat: number | undefined, lng: number | undefined, radiusKm = NEARBY_KM): (Listing & { km: number })[] {
+  if (lat === undefined || lng === undefined || !Number.isFinite(lat) || !Number.isFinite(lng)) return [];
+  return listings
+    .filter((l) => !l.hidden && l.primaryPhone && hasPin(l))
+    .map((l) => ({ ...l, km: distanceKm(lat, lng, l.lat as number, l.lng as number) }))
+    .filter((l) => l.km <= radiusKm)
+    .sort((a, b) => a.km - b.km);
+}
 
 export interface ImportResult {
   imported: number;

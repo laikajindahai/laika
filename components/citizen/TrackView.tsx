@@ -9,6 +9,7 @@ import { VEHICLE_LABEL } from "@/lib/dispatch";
 import { useRescuerPosition } from "@/lib/tracking";
 import { CITIZEN_STEPS, citizenLabel, citizenRank, type Case } from "@/lib/types";
 import BellMenu from "@/components/notifications/BellMenu";
+import NearbyContacts from "@/components/citizen/NearbyContacts";
 import LiveMap from "@/components/LiveMap";
 import MessageThread from "@/components/MessageThread";
 import Timeline from "@/components/Timeline";
@@ -145,6 +146,8 @@ export default function TrackView({ id }: { id: string }) {
           })}
         </ol>
       </Card>
+
+      <NearbyContacts lat={c.lat} lng={c.lng} />
 
       <Card raised>
         <SectionTitle>While you wait</SectionTitle>
