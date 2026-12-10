@@ -8,9 +8,10 @@ import { AGE_CLASSES, CAPABILITIES, FIRST_AID_CARD_IDS, IMAGE_QUALITY, OPTIONS_M
 import { allowedProfiles, FACTORS, PROFILE_NAMES, PROFILES } from "../../dispatchConfig";
 import { MAX_QUESTIONS_CRITICAL, MAX_QUESTION_WORDS, MAX_REQUIRED, MAX_WHY_WORDS } from "../questions";
 import { SAFETY_FLAGS } from "../safety";
+import { SEVERITIES } from "../severity";
 
 // One version per prompt, so an edit to one job never relabels another.
-export const PROMPT_VERSION = { questions: "questions-3", assess: "assess-3", rank: "rank-3" } as const;
+export const PROMPT_VERSION = { questions: "questions-3", assess: "assess-7", rank: "rank-3" } as const;
 
 // The animal gate. A false "no" loses a real report, so "no" is only for a photo that clearly has no animal.
 const GATE_RULES = [
@@ -61,12 +62,17 @@ export function assessPrompt(description: string, answers: string): string {
   return [
     `Assess this animal report. First identify the animal in the photo if one is visible (species); the photo is the main evidence and the description must not override it. Use species "unknown" only when truly no animal is visible. Species is one of: ${SPECIES.join(", ")}. Describe only what is visible or stated; do not diagnose and do not give treatment advice.`,
     `urgency is one of ${URGENCIES.join(", ")}. CRITICAL (needs help now): active or recent heavy bleeding, breathing difficulty, road accident, trapped, burns, heatstroke, poisoning or snakebite, seizure, prolapse, a newborn that needs feeding now, or immediate danger from traffic or people. HIGH (needs help within about an hour): suspected fracture, deep wound that is not bleeding heavily, eye injury, unable to stand or walk, severe emaciation, maggots or an open wound, signs of distemper or parvo, a large animal down. WATCH (monitor, re-check later): minor wound, skin condition, ticks or fleas, limping but still mobile. LOW (not urgent): a healthy stray, a sterilisation or vaccination request. When unsure, or when your confidence is below 0.6, choose the higher level and set needs_human_review true.`,
+    "Evidence: use the photo AND the description. What the citizen states (an accident, bleeding, cannot stand, not breathing well) counts as a stated fact: set the matching fields and severity from it, even when there is no photo or the photo does not show it. When there is a photo, the species and whether an animal is present are judged from the photo first; with no photo, take the species from the description. Never dismiss a stated injury as not visible, and never return an empty condition_summary.",
+    `severity is the overall seriousness of what is visible or stated, one of ${SEVERITIES.join(", ")}. none: no injury or illness visible. mild: minor wound, skin problem, ticks, limping but mobile. moderate: a clear injury or illness that needs a vet soon (deep wound, eye injury, suspected fracture, thin). severe: life-threatening or disabling (heavy bleeding, cannot stand, open fracture, very weak or collapsed, breathing trouble).`,
+    "visible_findings: up to 6 things you can actually see, each with the body part and its own severity (mild, moderate, severe). Empty when nothing is wrong. Facts only, no diagnosis.",
+    "Your urgency must be consistent with the severity and the findings: a severe finding is at least HIGH, bleeding with a serious injury or any breathing difficulty is CRITICAL.",
     "care_level: the kind of help that suits best.",
     `required_capabilities: only what a general clinic could not do, from: ${CAPABILITIES.join(", ")}. An empty list is fine. euthanasia_assessment only flags that a person must decide; never recommend it.`,
     "act_within_hours: how many hours the animal can safely wait for care (CRITICAL about 2 or less, HIGH about 1 to 24, WATCH and LOW more).",
     "red_flags: short facts that raised the urgency. Describe only what is visible.",
     `count: how many animals. age_class is one of ${AGE_CLASSES.join(", ")}. size_class is one of ${SIZE_CLASSES.join(", ")}. image_quality is one of ${IMAGE_QUALITY.join(", ")}.`,
     "bleeding, unable_to_stand, breathing_difficulty, emaciated: true only when visible or stated.",
+    "is_screenshot: true when the image is a screenshot, a photo of a phone or computer screen, or a forwarded social media or chat post (app bars, captions, like counts, a frame around the photo).",
     `safety_flag is one of ${SAFETY_FLAGS.join(", ")}. Use do_not_approach for a snake, monkey, aggressive or frightened dog, or a large animal in distress. Use traffic_hazard when the animal is on or beside a road. Otherwise none. You only choose the flag; never write a warning.`,
     "confidence is overall; species_confidence and tier_confidence are for the species and the urgency level, 0 to 1.",
     "photo_matches_description: false if the photo shows no animal or something different from the description.",

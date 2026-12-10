@@ -2,8 +2,10 @@
  "animal_present": "no",
  "rejection_code": "person_only",
  "species": "unknown",
- "condition_summary": "No animal is present in the image, which only displays a group of people.",
+ "condition_summary": "No animal is present in the image, which shows a group of people standing behind a rack of rifles.",
  "visible_signs": [],
+ "severity": "none",
+ "visible_findings": [],
  "urgency": "LOW",
  "urgency_reasons": [],
  "care_level": "other",
@@ -14,6 +16,7 @@
  "age_class": "unknown",
  "size_class": "unknown",
  "image_quality": "usable",
+ "is_screenshot": false,
  "bleeding": false,
  "unable_to_stand": false,
  "breathing_difficulty": false,
@@ -23,6 +26,6 @@
  "species_confidence": 1,
  "tier_confidence": 1,
  "needs_human_review": false,
- "photo_matches_description": true,
+ "photo_matches_description": false,
  "first_aid_card_id": "generic_watch"
 }

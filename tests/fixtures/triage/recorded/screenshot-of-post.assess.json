@@ -1,34 +1,37 @@
 {
- "animal_present": "unsure",
+ "animal_present": "yes",
  "rejection_code": null,
  "species": "dog",
- "condition_summary": "This is a screenshot of a social media post featuring a healthy-looking black dog wearing sunglasses and a collar.",
+ "condition_summary": "A black adult dog appears to be wearing sunglasses on its head and has its tongue out, appearing alert and healthy.",
  "visible_signs": [
-  "Dog appears to be wearing sunglasses",
-  "Collar with tag visible",
-  "Panting with tongue out"
+  "Wearing sunglasses",
+  "Panting with tongue out",
+  "Wearing a collar with a tag"
  ],
- "urgency": "WATCH",
+ "severity": "none",
+ "visible_findings": [],
+ "urgency": "LOW",
  "urgency_reasons": [
-  "Screenshot of a social media post requires human verification"
+  "The animal appears healthy and active with no visible signs of injury or distress."
  ],
  "care_level": "other",
  "required_capabilities": [],
- "act_within_hours": 48,
+ "act_within_hours": 168,
  "red_flags": [],
  "count": 1,
  "age_class": "adult",
  "size_class": "medium",
- "image_quality": "usable",
+ "image_quality": "poor",
+ "is_screenshot": true,
  "bleeding": false,
  "unable_to_stand": false,
  "breathing_difficulty": false,
  "emaciated": false,
  "safety_flag": "none",
- "confidence": 0.5,
- "species_confidence": 0.9,
- "tier_confidence": 0.5,
+ "confidence": 1,
+ "species_confidence": 1,
+ "tier_confidence": 1,
  "needs_human_review": true,
- "photo_matches_description": false,
- "first_aid_card_id": "generic_watch"
+ "photo_matches_description": true,
+ "first_aid_card_id": "dog_watch"
 }

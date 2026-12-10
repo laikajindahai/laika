@@ -4,7 +4,7 @@
  "urgency_estimate": "LOW",
  "observations": {
   "species_guess": "dog",
-  "visible_condition": "The dog appears to be healthy, alert, panting with its tongue out, wearing a collar, and sitting in grassy terrain.",
+  "visible_condition": "The dog appears to be healthy, alert, and panting with its tongue out, wearing a collar outdoors.",
   "confidence": 1
  },
  "questions": []

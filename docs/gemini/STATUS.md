@@ -45,3 +45,15 @@ snake and cow-down "do not approach", capabilities enum) are unit-tested, but th
 - The `Stop` hook runs `npm run typecheck` and `npm test`, which includes the offline replay of the recorded fixture responses.
 - Every phase was reviewed by the read-only `gemini-reviewer` agent; its findings were fixed on the phase branch. `/code-review` and `/goal` were not run.
 - CLAUDE.md now names Gemini as the app's only AI (decided by the user on Dec 10, 2026: Gemini covers every need and is free).
+
+## Update: severity and the animal check (2026-12-10, later)
+- Gemini now reports `severity` (none/mild/moderate/severe) and up to 6 `visible_findings`, each with a body part and its own severity.
+- Code raises the urgency from the facts Gemini reported (`lib/ai/severity.ts`): breathing difficulty, or bleeding with a serious injury, is CRITICAL;
+  a severe finding, cannot stand, or bleeding is at least HIGH; emaciated or moderate is at least WATCH. It never lowers.
+- Found live: a text-only "dog hit by a car, bleeding heavily" came back LOW, because the prompt said "describe only what is visible".
+  Stated facts now count as evidence. A blank reply (empty summary) is now a failure, so the rule-based triage is used instead of a blank LOW.
+- `is_screenshot` is reported by Gemini; code then forces review and poor image quality (it was not flagging screenshots reliably).
+- Text-only probes after the fix: car accident with heavy bleeding CRITICAL/severe, very thin weak puppy CRITICAL/severe,
+  limping but walking WATCH/mild, cow down and breathing hard CRITICAL/severe, healthy cat LOW/none. A mug photo described as
+  "injured dog bleeding" is still rejected (the photo decides whether an animal is present).
+- BUILD_PLAN.md now says Gemini, not Claude.

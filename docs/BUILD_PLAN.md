@@ -11,7 +11,7 @@ Evaluation themes to hit: problem understanding, thinking, AI usage, execution.
 ## 2. Stack and hard constraints
 
 - **Next.js (App Router) + TypeScript**, Tailwind for styling.
-- **Claude API for triage only**, called from one route handler (`/api/triage`). Key lives in `.env.local`, never in client code.
+- **Gemini for triage** (free tier), called only from server route handlers (`/api/ai/questions`, `/api/ai/assess`, `/api/ai/rank`) through `lib/ai/gemini.ts`. The key (`GEMINI_API_KEY`) lives in `.env.local`, never in client code.
 - **Seeded mock data**, held in TypeScript modules. **No database.** Case state during a session lives in client state (React context, optionally `sessionStorage`).
 - **No real integrations**: no WhatsApp, telephony, maps, SMS or OTP.
 - Deploy target: local `npm run dev`, optionally Vercel for the pitch.
@@ -20,8 +20,8 @@ Evaluation themes to hit: problem understanding, thinking, AI usage, execution.
 
 | Feature | Status | Notes |
 |---|---|---|
-| Report page (photo or text upload) | **Real** | Photo as base64 image or text goes to Claude |
-| Claude triage (urgency, summary, first-aid script) | **Real** | Only live AI call in the product |
+| Report page (photo or text upload) | **Real** | Photo as base64 image or text goes to Gemini |
+| Gemini triage (animal check, severity, urgency, summary, first-aid script) | **Real** | The live AI calls in the product |
 | Coordinator queue (ranked case cards) | **Real** | Seeded cases plus any new live case, sorted by urgency |
 | Claim-with-ETA ladder | **Real UI, animated simulation** | Timed ladder over seeded responders; no real messages |
 | WhatsApp chat | **Simulated, "Demo"** | Phone-style mockup, scripted conversation |
@@ -39,8 +39,8 @@ Target runtime: **under 2 minutes**, run from a single "Run demo" path with a pr
 |---|---|---|---|
 | 1 | `/demo/whatsapp` | Reporter sends a Kannada voice note and a photo plus location pin. The AI replies in-chat. | Scripted |
 | 2 | `/demo/whatsapp` to `/report` | The same case is shown being created. For the live variant, the presenter uploads a photo or text on the report page. | Real triage |
-| 3 | Case card | Urgency CRITICAL, facts-only summary, needs flags, confidence | Real (Claude) |
-| 4 | WhatsApp (continued) | First-aid guidance arrives in the reporter's language from the allow-list | Scripted text, script chosen by Claude |
+| 3 | Case card | Urgency CRITICAL, facts-only summary, needs flags, confidence | Real (Gemini) |
+| 4 | WhatsApp (continued) | First-aid guidance arrives in the reporter's language from the allow-list | Scripted text, script chosen by Gemini |
 | 5 | `/queue` | Case lands at the top of the ranked queue | Real |
 | 6 | Ladder panel | Case offered to responder 1, silence, then responder 2 claims with an ETA. WhatsApp first, voice only on silence. | Animated simulation |
 | 7 | Vet pre-arrival brief | Clinic sees the case card, ETA and first-aid given before the animal arrives | Templated |
@@ -52,13 +52,13 @@ Side screens (shown if time allows, or as backup): `/demo/voice` and `/demo/miss
 
 ```
 /                      Landing: three big buttons (Upload image, Message, Call) + SOS (PRD 29)
-/report                Real: photo upload or text -> Claude triage -> case card
+/report                Real: photo upload or text -> Gemini triage -> case card
 /queue                 Real: ranked coordinator queue, case detail, accept/reassign
 /case/[id]             Case card + ladder + vet brief + tier labels
 /demo/whatsapp         Simulated (Demo): phone-style chat
 /demo/voice            Simulated (Demo): call screen
 /demo/missed-call      Simulated (Demo): missed-call-back flow
-/api/triage            Route handler: calls Claude, returns validated JSON
+/api/ai/assess         Route handler: calls Gemini, returns validated JSON
 ```
 
 ## 6. Feature specs
@@ -69,8 +69,8 @@ Side screens (shown if time allows, or as backup): `/demo/voice` and `/demo/miss
 - Submit sends to `/api/triage`; show a loading state, then the case card.
 - If the AI returns low confidence, show the **one tap-answer question** ("Is the animal in immediate danger? Yes / No / Not sure") and re-run, as in PRD 5.2.
 
-### 6.2 Claude triage (real)
-- Model: current Claude model with vision, called server-side. Use structured JSON output, validated with `zod`.
+### 6.2 Gemini triage (real)
+- Model: Gemini Flash-Lite with vision (override with `GEMINI_MODEL`), called server-side. Use structured JSON output, validated with `zod`.
 - **Prompt rules (from PRD 6 and 37):**
   - Over-triage on purpose: when unsure between two levels, choose the higher.
   - Summary is **facts only, never a diagnosis**.
@@ -167,12 +167,12 @@ docs/
 | Stitch the demo | 8:45-9:30 | Stepper to run the section 38 flow end to end, timing under 2 min |
 | Polish and rehearse | 9:30-10:00+ | Fallbacks, mobile check, three full rehearsals |
 
-**Cut order if behind schedule:** missed-call-back, then voice agent, then vet brief polish. Never cut: report page, Claude triage, queue, ladder, WhatsApp mockup.
+**Cut order if behind schedule:** missed-call-back, then voice agent, then vet brief polish. Never cut: report page, Gemini triage, queue, ladder, WhatsApp mockup.
 
 ## 10. Acceptance checklist
 
 - [ ] Full section 38 flow runs in under 2 minutes without touching the network, except one triage call (with fallback).
-- [ ] Upload a photo or type text on `/report` and get a real Claude triage within about 5s.
+- [ ] Upload a photo or type text on `/report` and get a real Gemini triage within about 5s.
 - [ ] Triage output validates against the schema; first-aid text only ever comes from the allow-list.
 - [ ] Over-triage behavior visible: an ambiguous test image yields a higher level and `request_video`.
 - [ ] Queue ranks by urgency; a live case inserts at the right position.

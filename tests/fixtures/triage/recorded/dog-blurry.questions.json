@@ -4,15 +4,15 @@
  "urgency_estimate": "LOW",
  "observations": {
   "species_guess": "dog",
-  "visible_condition": "A black dog appears to be sitting with its mouth open and tongue visible, looking directly towards the camera.",
-  "confidence": 0.95
+  "visible_condition": "The animal appears to be a black dog with its mouth open and tongue visible, sitting outdoors.",
+  "confidence": 0.85
  },
  "questions": [
   {
    "id": "still_there",
    "text": "Is the dog still at this location?",
    "type": "yes_no",
-   "why": "Determines whether the animal is still there.",
+   "why": "Determines if the animal is still there.",
    "priority": 1,
    "required": true
   }

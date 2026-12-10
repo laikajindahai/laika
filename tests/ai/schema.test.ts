@@ -3,8 +3,8 @@ import { jsonSchemaFor } from "../../lib/ai/jsonSchema";
 import { AssessOut, QuestionsOut, RankOut } from "../../lib/ai/schemas";
 
 const validAssess = {
-  animal_present: "yes", rejection_code: null, species: "dog", condition_summary: "Appears to limp.", visible_signs: ["limp"], urgency: "HIGH",
-  urgency_reasons: ["limp"], care_level: "veterinary_clinic", required_capabilities: ["orthopaedic"], act_within_hours: 6, red_flags: ["limp"], count: 1, age_class: "adult", size_class: "medium", image_quality: "good", bleeding: false, unable_to_stand: false, breathing_difficulty: false, emaciated: false, safety_flag: "none", confidence: 0.8, species_confidence: 0.9, tier_confidence: 0.8,
+  animal_present: "yes", rejection_code: null, species: "dog", condition_summary: "Appears to limp.", visible_signs: ["limp"], severity: "mild", visible_findings: [{ finding: "limp", body_part: "left hind leg", severity: "mild" }], urgency: "HIGH",
+  urgency_reasons: ["limp"], care_level: "veterinary_clinic", required_capabilities: ["orthopaedic"], act_within_hours: 6, red_flags: ["limp"], count: 1, age_class: "adult", size_class: "medium", image_quality: "good", is_screenshot: false, bleeding: false, unable_to_stand: false, breathing_difficulty: false, emaciated: false, safety_flag: "none", confidence: 0.8, species_confidence: 0.9, tier_confidence: 0.8,
   needs_human_review: false, photo_matches_description: true, first_aid_card_id: "dog_injured",
 };
 

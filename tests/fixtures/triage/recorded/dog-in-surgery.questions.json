@@ -4,8 +4,8 @@
  "urgency_estimate": "CRITICAL",
  "observations": {
   "species_guess": "dog",
-  "visible_condition": "A dog appears to be lying on an operating table under medical care with monitoring equipment attached.",
-  "confidence": 0.99
+  "visible_condition": "An animal appears to be a dog lying on an operating table in a veterinary facility connected to medical equipment and surrounded by surgical staff.",
+  "confidence": 1
  },
  "questions": []
 }

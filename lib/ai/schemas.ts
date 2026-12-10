@@ -3,6 +3,7 @@ import { ANIMAL_PRESENT, REJECTION_CODES } from "./gate";
 import { PROFILE_NAMES } from "../dispatchConfig";
 import { MAX_QUESTIONS } from "./questions";
 import { SAFETY_FLAGS } from "./safety";
+import { SEVERITIES } from "./severity";
 
 // Shapes shared by the AI routes and the browser. No secrets here.
 // Inputs are .strict(): a field the schema does not list (a name, a phone number, coordinates) is
@@ -130,8 +131,13 @@ export type AiQuestion = AiQuestions["questions"][number];
 export const AssessOut = z.object({
   ...gate,
   species: z.enum(SPECIES),
-  condition_summary: z.string().max(500),
+  condition_summary: z.string().trim().min(1).max(500), // a blank reply is a model failure, not a "nothing wrong"
   visible_signs: z.array(z.string().max(160)).max(8),
+  // Severity: overall, and per visible finding. Code raises the urgency from these (severity.ts).
+  severity: z.enum(SEVERITIES),
+  visible_findings: z
+    .array(z.object({ finding: z.string().max(120), body_part: z.string().max(60), severity: z.enum(["mild", "moderate", "severe"]) }).strict())
+    .max(6),
   urgency: z.enum(URGENCIES),
   urgency_reasons: z.array(z.string().max(200)).max(6),
   care_level: z.enum(CARE_LEVELS),
@@ -142,6 +148,7 @@ export const AssessOut = z.object({
   age_class: z.enum(AGE_CLASSES),
   size_class: z.enum(SIZE_CLASSES),
   image_quality: z.enum(IMAGE_QUALITY),
+  is_screenshot: z.boolean(), // a screenshot, a photo of a screen, or a forwarded post: never rejected if it shows an animal, always checked by a person
   bleeding: z.boolean(),
   unable_to_stand: z.boolean(),
   breathing_difficulty: z.boolean(),

@@ -1,10 +1,10 @@
 {
  "animal_present": "no",
- "rejection_code": "not_an_animal",
+ "rejection_code": "no_animal_visible",
  "urgency_estimate": "LOW",
  "observations": {
   "species_guess": "unknown",
-  "visible_condition": "No animal appears to be visible in the photo.",
+  "visible_condition": "No animal is visible in the photo, only furniture and a balcony.",
   "confidence": 1
  },
  "questions": []

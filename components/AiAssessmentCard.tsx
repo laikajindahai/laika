@@ -46,6 +46,12 @@ export default function AiAssessmentCard({ c }: { c: Case }) {
       )}
       {safetyMessage(safetyForCase(c)) && <p className="mt-2 text-sm font-medium">Safety: {safetyMessage(safetyForCase(c))}</p>}
       <p className="mt-3 text-sm">{a.condition_summary}</p>
+      {a.severity && a.severity !== "none" && (
+        <p className="mt-1 text-sm">
+          <span className="text-muted">Severity:</span> {a.severity}
+          {a.visible_findings?.length > 0 && <> ({a.visible_findings.map((x) => `${x.finding}, ${x.body_part}: ${x.severity}`).join("; ")})</>}
+        </p>
+      )}
       {a.red_flags?.length > 0 && (
         <p className="mt-1 text-sm">
           <span className="text-muted">Red flags:</span> {a.red_flags.join("; ")}

@@ -1,27 +1,19 @@
 {
- "animal_present": "yes",
+ "animal_present": "unsure",
  "rejection_code": null,
  "urgency_estimate": "LOW",
  "observations": {
   "species_guess": "dog",
-  "visible_condition": "The dog appears to be wearing sunglasses and a collar with a tag, sitting outdoors on grass and panting slightly.",
-  "confidence": 1
+  "visible_condition": "It appears to be a screenshot of a social media post showing a black dog wearing sunglasses outdoors.",
+  "confidence": 0.5
  },
  "questions": [
   {
-   "id": "still_there",
-   "text": "Is the dog still at this location near the bridge?",
+   "id": "current_location",
+   "text": "Is the dog still at this location?",
    "type": "yes_no",
-   "why": "Determines whether rescuers need to search the area.",
+   "why": "Determines if rescue team should be dispatched to the spot.",
    "priority": 1,
-   "required": true
-  },
-  {
-   "id": "owner_known",
-   "text": "Does this dog belong to someone nearby?",
-   "type": "yes_no",
-   "why": "Checks if the animal is lost or abandoned.",
-   "priority": 2,
    "required": true
   }
  ]

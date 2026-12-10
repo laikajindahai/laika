@@ -4,7 +4,7 @@
  "urgency_estimate": "LOW",
  "observations": {
   "species_guess": "unknown",
-  "visible_condition": "The image is a digital illustration of an animal and not a real photograph.",
+  "visible_condition": "An illustration of an animal appears in the image, not a photograph of a real animal.",
   "confidence": 1
  },
  "questions": []
