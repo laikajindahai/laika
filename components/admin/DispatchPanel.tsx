@@ -2,6 +2,7 @@
 
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { useState } from "react";
+import { PROFILE_LABEL, type ProfileName } from "@/lib/dispatchConfig";
 import {
   FACTOR_KEYS,
   FACTOR_LABEL,
@@ -221,7 +222,7 @@ export default function DispatchPanel({ c, orgs, onShowHospitals }: { c: Case; o
               ))}
             </ul>
             <p className="mt-2 text-xs text-muted">
-              AI-suggested, admin can change.{dp.weightsSource === "default" ? " Default weights used." : ""}
+              {dp.profile && dp.profile in PROFILE_LABEL ? `Profile: ${PROFILE_LABEL[dp.profile as ProfileName]}. ` : ""}{dp.weightsSource === "ai" ? "Profile suggested by AI." : "Default profile for this case."}
             </p>
           </div>
         )}

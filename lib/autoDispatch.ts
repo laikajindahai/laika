@@ -5,7 +5,10 @@ import { getSettings, type Settings, type Tier } from "./settings";
 import { logEvent, mutate } from "./store";
 import { isFlagged } from "./verify";
 import { DISTANCE_WEIGHT_MIN, WEIGHT_MAX, type RankResult } from "./ai/schemas";
-import type { Case, Dispatch, Factors, FactorKey, Offer, Org, RankedOrg, StoreData, Urgency, Weights } from "./types";
+import { coverage, servicesToCapabilities } from "./capabilities";
+import { PROFILES, PROFILE_LABEL, defaultProfile, needsExpertise, pickProfile } from "./dispatchConfig";
+import { readListings } from "./hospitals";
+import type { Case, Dispatch, Factors, FactorKey, Offer, Org, RankedOrg, StoreData, Weights } from "./types";
 
 // Automatic dispatch. When a case is created (or released by a person, or its offers run out) this
 // builds the eligible set with hard filters, scores each organization on six factors in code, lets
@@ -30,13 +33,7 @@ export const FACTOR_LABEL: Record<FactorKey, string> = {
 };
 export const FACTOR_KEYS: FactorKey[] = ["distance", "capability", "availability", "volunteers", "reviews", "past"];
 
-// distance / capability / availability / volunteers / reviews / past
-export const PRESET_WEIGHTS: Record<Urgency, Weights> = {
-  CRITICAL: { distance: 45, capability: 25, availability: 15, volunteers: 10, reviews: 3, past: 2 },
-  HIGH: { distance: 35, capability: 25, availability: 15, volunteers: 10, reviews: 10, past: 5 },
-  WATCH: { distance: 20, capability: 25, availability: 10, volunteers: 10, reviews: 20, past: 15 },
-  LOW: { distance: 15, capability: 25, availability: 10, volunteers: 10, reviews: 25, past: 15 },
-};
+// The weights live in lib/dispatchConfig.ts (named profiles). Gemini may suggest a profile name, never numbers.
 
 // ---- Care level and capability ----
 
@@ -50,8 +47,24 @@ export function careLevelOf(c: Case): CareLevelId {
   return "first_aid_and_shelter";
 }
 
+// What the directory listing an organization claimed says it can do, or null when nothing is known.
+function knownCapabilities(o: Org): string[] | null {
+  if (!o.listingId) return null;
+  const l = readListings().find((x) => x.id === o.listingId);
+  return l ? servicesToCapabilities(l.services) : null;
+}
+
+// Care-level fit, blended with specialist coverage when the case needs a specialist. Unknown coverage is
+// neutral (40), never zero: most listings do not name their specialties.
+export function capabilityFit(o: Org, care: CareLevelId, c: Case): number {
+  const base = careFit(o, care, c);
+  const required = c.ai?.required_capabilities;
+  if (!needsExpertise(required)) return base;
+  return Math.round(0.4 * base + 0.6 * coverage(required, knownCapabilities(o)).score * 100);
+}
+
 // How well one kind of organization suits one care level, 0-100.
-function capabilityFit(o: Org, care: CareLevelId, c: Case): number {
+function careFit(o: Org, care: CareLevelId, c: Case): number {
   const emergency = o.type === "hospital" ? 100 : o.emergency ? 75 : 45;
   switch (care) {
     case "emergency_hospital":
@@ -109,6 +122,11 @@ export function reviewScore(rating: Org["rating"]): number {
   return Math.round(Math.max(0, Math.min(100, ((bayes - 1) / 4) * 100)));
 }
 
+// 0-100: 100 at the case, 0 at the edge of the search radius. Always scored against the radius of THAT pass.
+export function distanceFactor(km: number, radiusKm: number): number {
+  return Math.round(Math.max(0, Math.min(100, (1 - km / radiusKm) * 100)));
+}
+
 function factorsFor(d: StoreData, o: Org, km: number, radiusKm: number, nowMs: number): Factors {
   const hour = new Date(nowMs).getHours();
   const open = o.open24x7 || (hour >= 8 && hour < 21);
@@ -116,7 +134,7 @@ function factorsFor(d: StoreData, o: Org, km: number, radiusKm: number, nowMs: n
   const room = o.kennels.total > 0 ? ((o.kennels.total - o.kennels.used) / o.kennels.total) * 100 : 100;
   const onShift = d.volunteers.filter((v) => v.orgId === o.id && v.onShift && v.approval !== "pending").length;
   return {
-    distance: Math.round(Math.max(0, Math.min(100, (1 - km / radiusKm) * 100))),
+    distance: distanceFactor(km, radiusKm),
     capability: 0, // filled by the caller (needs the case)
     availability: Math.round(0.6 * base + 0.4 * room),
     volunteers: Math.round((Math.min(onShift, 3) / 3) * 100),
@@ -135,8 +153,9 @@ export function validWeights(w: Weights): boolean {
   return vals.every((v) => Number.isInteger(v) && v >= 0 && v <= WEIGHT_MAX) && w.distance >= DISTANCE_WEIGHT_MIN && vals.reduce((a, b) => a + b, 0) === 100;
 }
 
-function sortAndNumber(list: RankedOrg[]): RankedOrg[] {
-  list.sort((a, b) => b.score - a.score || a.km - b.km);
+export function sortAndNumber(list: RankedOrg[]): RankedOrg[] {
+  // Score, then nearer, then id: the same input always gives the same order, whatever order it arrives in.
+  list.sort((a, b) => b.score - a.score || a.km - b.km || a.orgId.localeCompare(b.orgId));
   list.forEach((r, i) => (r.rank = i + 1));
   return list;
 }
@@ -177,7 +196,8 @@ function startRound(d: StoreData, c: Case, radius: number, nowMs: number, s: Set
       } else found.push({ org, km });
     }
     if (found.length > 0) {
-      const weights = PRESET_WEIGHTS[c.urgency];
+      const profile = defaultProfile(c.urgency, c.ai?.required_capabilities);
+      const weights = PROFILES[profile];
       const ranked = sortAndNumber(
         found.map(({ org, km }) => {
           const f = { ...factorsFor(d, org, km, r, nowMs), capability: capabilityFit(org, care, c) };
@@ -193,6 +213,7 @@ function startRound(d: StoreData, c: Case, radius: number, nowMs: number, s: Set
         rankToken: token,
         rankStartedAt: iso(nowMs),
         weights,
+        profile,
         weightsSource: "default",
         ranked,
         wave: 0,
@@ -313,14 +334,16 @@ function sendWaves(d: StoreData, c: Case, nowMs: number, s: Settings): boolean {
 function applyRank(d: StoreData, c: Case, token: string, result: RankResult | null, nowMs: number, s: Settings): boolean {
   const dp = c.dispatch;
   if (!dp || dp.rankToken !== token || dp.phase !== "ranking") return false; // already applied or superseded
-  const w = result ? ({ ...result.weights } as Weights) : null;
-  const ok = w !== null && validWeights(w);
-  const weights = ok ? w : PRESET_WEIGHTS[c.urgency];
+  // Gemini names a profile; code checks it is allowed for this case and looks the weights up.
+  const pick = pickProfile(c.urgency, c.ai?.required_capabilities, result?.profile);
+  const fromAi = result !== null && pick.source === "ai";
+  const weights = PROFILES[pick.profile];
   dp.weights = weights;
-  dp.weightsSource = ok ? "ai" : "default";
-  dp.rationale = ok ? result!.rationale : undefined;
+  dp.profile = pick.profile;
+  dp.weightsSource = fromAi ? "ai" : "default";
+  dp.rationale = fromAi ? result!.rationale : undefined;
   const reasons = new Map<string, string>();
-  if (ok) result!.reasons.forEach((r) => reasons.set(r.id, r.reason));
+  if (result) result.reasons.forEach((r) => reasons.set(r.id, r.reason));
   // The labels A, B, C were handed out in the order of the provisional ranking.
   const labels = dp.ranked.map((_, i) => labelOf(i));
   dp.ranked.forEach((r, i) => {
@@ -329,7 +352,7 @@ function applyRank(d: StoreData, c: Case, token: string, result: RankResult | nu
   });
   sortAndNumber(dp.ranked);
   dp.phase = "active";
-  logEvent(d, c, ok ? `AI set ranking weights: ${FACTOR_KEYS.map((k) => `${FACTOR_LABEL[k].toLowerCase()} ${weights[k]}`).join(", ")}` : "Default weights used", "AI", true);
+  logEvent(d, c, `Ranking profile: ${PROFILE_LABEL[pick.profile]} (${fromAi ? "suggested by AI" : "default"}); ${FACTOR_KEYS.map((k) => `${FACTOR_LABEL[k].toLowerCase()} ${weights[k]}`).join(", ")}`, "AI", true);
   sendWaves(d, c, nowMs, s);
   c.updatedAt = iso(nowMs);
   return true;

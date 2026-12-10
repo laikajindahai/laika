@@ -239,6 +239,7 @@ export interface Dispatch {
   rankToken: string; // identifies the ranking request in flight, so only one result is applied
   rankStartedAt: string;
   weights?: Weights;
+  profile?: string; // named weight profile (lib/dispatchConfig), so a ranking can be replayed and explained
   weightsSource?: "ai" | "default";
   rationale?: string;
   ranked: RankedOrg[]; // the current round, best first

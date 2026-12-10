@@ -4,12 +4,13 @@
 // schema in ../schemas.ts, so the prompt and the schema cannot drift apart.
 
 import { ANIMAL_PRESENT, REJECTION_CODES } from "../gate";
-import { AGE_CLASSES, CAPABILITIES, DISTANCE_WEIGHT_MIN, FIRST_AID_CARD_IDS, IMAGE_QUALITY, OPTIONS_MAX, QUESTION_COUNT, SIZE_CLASSES, SPECIES, URGENCIES, WEIGHT_MAX } from "../schemas";
+import { AGE_CLASSES, CAPABILITIES, FIRST_AID_CARD_IDS, IMAGE_QUALITY, OPTIONS_MAX, QUESTION_COUNT, SIZE_CLASSES, SPECIES, URGENCIES } from "../schemas";
+import { allowedProfiles, FACTORS, PROFILE_NAMES, PROFILES } from "../../dispatchConfig";
 import { MAX_QUESTIONS_CRITICAL, MAX_QUESTION_WORDS, MAX_REQUIRED, MAX_WHY_WORDS } from "../questions";
 import { SAFETY_FLAGS } from "../safety";
 
 // One version per prompt, so an edit to one job never relabels another.
-export const PROMPT_VERSION = { questions: "questions-3", assess: "assess-3", rank: "rank-1" } as const;
+export const PROMPT_VERSION = { questions: "questions-3", assess: "assess-3", rank: "rank-3" } as const;
 
 // The animal gate. A false "no" loses a real report, so "no" is only for a photo that clearly has no animal.
 const GATE_RULES = [
@@ -82,12 +83,10 @@ export function assessPrompt(description: string, answers: string): string {
 }
 
 export const RANK_SYSTEM = [
-  "You tune the ranking weights for dispatching an animal rescue case to nearby organizations.",
-  "You only see anonymous candidates with factor scores from 0 to 100. Do not guess who they are.",
-  "Return integer weights for distance, capability, availability, volunteers, reviews and past, summing to exactly 100.",
-  `Rules: each weight 0 to ${WEIGHT_MAX} and distance at least ${DISTANCE_WEIGHT_MIN}.`,
-  "CRITICAL: distance 35 to 55, reviews 0 to 5. HIGH: distance 25 to 40. WATCH or LOW: distance 10 to 25, reviews 15 to 30.",
-  "Give capability more weight when the care level is specialised (emergency hospital, wildlife, snake handler).",
+  "You choose how to rank nearby organizations for one animal rescue case, by naming ONE ranking profile.",
+  "You only see anonymous candidates with factor scores from 0 to 100. Do not guess who they are. Never return numbers for the weights: only the profile name.",
+  `The profiles and their weights (${FACTORS.join(", ")}): ${PROFILE_NAMES.map((n) => `${n} = ${FACTORS.map((k) => PROFILES[n][k]).join("/")}`).join("; ")}.`,
+  "critical and critical_expertise put distance first and are the only ones allowed for a CRITICAL case. expertise puts the right specialist and good reviews above distance: use it when the case needs a specialist (surgery, orthopaedic, ophthalmology, large animal, avian, exotic, neonatal, antivenom, isolation). Otherwise match the profile to the urgency.",
   "Give one short, plain reason per candidate (under 20 words). Do not diagnose. Return only the JSON object.",
 ].join(" ");
 
@@ -97,7 +96,8 @@ export function rankPrompt(i: { urgency: string; care_level: string; capabilitie
     `care_level: ${i.care_level}`,
     `required_capabilities: ${i.capabilities.join(", ") || "none"}`,
     `search_radius_km: ${i.radius_km}`,
-    "candidates (factor scores 0-100):",
+    `allowed_profiles: ${allowedProfiles(i.urgency as "CRITICAL" | "HIGH" | "WATCH" | "LOW").join(", ")}`,
+    "candidates. Every factor is a score from 0 to 100 where HIGHER IS BETTER: distance 100 means right at the case and 0 means at the edge of the search radius, so a high distance score means NEAR. Base each reason only on these numbers:",
     ...i.candidates.map((c) => `${c.id}: ${JSON.stringify(c.factors)}`),
   ].join("\n");
 }

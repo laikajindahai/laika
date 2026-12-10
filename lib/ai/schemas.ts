@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { ANIMAL_PRESENT, REJECTION_CODES } from "./gate";
+import { PROFILE_NAMES } from "../dispatchConfig";
 import { MAX_QUESTIONS } from "./questions";
 import { SAFETY_FLAGS } from "./safety";
 
@@ -14,7 +15,7 @@ export const SPECIES = ["dog", "cat", "cow", "bird", "snake", "other", "unknown"
 export const QUESTION_COUNT = { min: 0, max: MAX_QUESTIONS } as const;
 const QUESTIONS_SCHEMA_MAX = 6;
 export const OPTIONS_MAX = 5;
-// Limits on the ranking weights. autoDispatch re-checks them, and the rank prompt quotes them.
+// Limits on a weight profile. autoDispatch.validWeights checks them; the profiles themselves are in dispatchConfig.
 export const WEIGHT_MAX = 60;
 export const DISTANCE_WEIGHT_MIN = 10;
 
@@ -181,15 +182,9 @@ export const RankIn = z
   .strict();
 export type RankInput = z.infer<typeof RankIn>;
 
+// Gemini names a profile; it never returns numbers. The weights come from lib/dispatchConfig.ts.
 export const RankOut = z.object({
-  weights: z.object({
-    distance: z.number().int(),
-    capability: z.number().int(),
-    availability: z.number().int(),
-    volunteers: z.number().int(),
-    reviews: z.number().int(),
-    past: z.number().int(),
-  }).strict(),
+  profile: z.enum(PROFILE_NAMES),
   rationale: z.string().max(300),
   reasons: z.array(z.object({ id: z.string().max(3), reason: z.string().max(160) }).strict()).max(30),
 }).strict();

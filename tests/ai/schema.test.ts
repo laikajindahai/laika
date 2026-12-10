@@ -35,8 +35,8 @@ describe("one schema for request and validation", () => {
 
 import { parseReply, schemaVersion } from "../../lib/ai/jsonSchema";
 import { z } from "zod";
-import { assessPrompt, questionsPrompt, RANK_SYSTEM } from "../../lib/ai/prompts/intake";
-import { DISTANCE_WEIGHT_MIN, FIRST_AID_CARD_IDS, OPTIONS_MAX, QUESTION_COUNT, SPECIES, URGENCIES, WEIGHT_MAX } from "../../lib/ai/schemas";
+import { assessPrompt, questionsPrompt } from "../../lib/ai/prompts/intake";
+import { FIRST_AID_CARD_IDS, OPTIONS_MAX, QUESTION_COUNT, SPECIES, URGENCIES } from "../../lib/ai/schemas";
 
 type Node = { type?: string | string[]; properties?: Record<string, Node>; items?: Node; additionalProperties?: boolean; required?: string[]; enum?: string[] };
 function objects(n: Node, path = "$"): [string, Node][] {
@@ -90,10 +90,6 @@ describe("prompts quote the schema, they do not retype it", () => {
   it("assess prompt lists every species, urgency and first-aid card id", () => {
     const p = assessPrompt("x", "");
     for (const v of [...SPECIES, ...URGENCIES, ...FIRST_AID_CARD_IDS]) expect(p).toContain(v);
-  });
-  it("rank prompt quotes the weight limits", () => {
-    expect(RANK_SYSTEM).toContain(`0 to ${WEIGHT_MAX}`);
-    expect(RANK_SYSTEM).toContain(`at least ${DISTANCE_WEIGHT_MIN}`);
   });
 });
 
