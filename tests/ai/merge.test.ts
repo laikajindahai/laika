@@ -10,8 +10,8 @@ const rule = (description: string) => triage({ description, answers: {}, locatio
 
 describe("mergeAssessment floors", () => {
   it("a blurry photo the model is not confident about is never below HIGH, and goes to a person", () => {
-    const ai = rec("dog-blurry"); // recorded: urgency LOW, confidence 0.5
-    expect(ai.urgency).toBe("LOW");
+    // The conditions under test are set here, not taken from one model run (the live answer varies: LOW one run, WATCH the next).
+    const ai: AiAssessResult = { ...rec("dog-blurry"), urgency: "LOW", confidence: 0.5, tier_confidence: 0.5 };
     const { result, record } = mergeAssessment(rule("dog"), ai, "m");
     expect(["CRITICAL", "HIGH"]).toContain(result.urgency);
     expect(record?.needs_human_review).toBe(true);
