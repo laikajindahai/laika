@@ -20,7 +20,7 @@ export default function AdminLoginForm() {
     setBusy(true);
     setError("");
     try {
-      // The key is checked on the server, against ADMIN_ACCESS_KEY.
+      // The key is checked on the server: ADMIN_ACCESS_KEY or the demo key.
       const res = await fetch("/api/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -32,7 +32,7 @@ export default function AdminLoginForm() {
         router.refresh();
         return; // stay busy while the redirect happens
       }
-      setError("That key is not right.");
+      setError(res.status === 429 ? "Too many tries. Wait 10 minutes and try again." : "That key is not right.");
     } catch {
       setError("Could not reach the server. Try again.");
     }

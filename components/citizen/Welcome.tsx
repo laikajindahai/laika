@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useIsClient } from "@/lib/useIsClient";
 import Link from "next/link";
-import { ChevronRight, HeartHandshake, PawPrint, Stethoscope, type LucideIcon } from "lucide-react";
+import { ChevronRight, HeartHandshake, PawPrint, ShieldCheck, Stethoscope, type LucideIcon } from "lucide-react";
 import Icon from "@/components/ui/Icon";
 import { useRouter } from "next/navigation";
 
@@ -61,6 +61,7 @@ const CHOICES: { href: string; icon: LucideIcon; title: string; subtitle: string
   { href: "/", icon: PawPrint, title: "I need help or found an animal", subtitle: "No login, no questions" },
   { href: "/org/login", icon: Stethoscope, title: "I am a rescue organization", subtitle: "Log in or register your team" },
   { href: "/volunteer/login", icon: HeartHandshake, title: "I am a volunteer", subtitle: "Log in or sign up to help near you" },
+  { href: "/admin/login", icon: ShieldCheck, title: "I am an admin", subtitle: "Platform operators, with the access key" },
 ];
 
 export function WelcomeChoices() {

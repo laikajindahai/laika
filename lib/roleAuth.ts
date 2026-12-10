@@ -16,6 +16,27 @@ export const COOKIE: Record<Role, string> = {
 
 const DEMO_ADMIN_KEY = "admin2026";
 
+// Both keys open the admin console: the real ADMIN_ACCESS_KEY (when set) and the demo key, which is kept
+// on purpose so the demo always has a working key. Compared in constant time.
+export async function isAdminKey(given: string): Promise<boolean> {
+  const keys = [process.env.ADMIN_ACCESS_KEY, DEMO_ADMIN_KEY].filter((k): k is string => Boolean(k));
+  let ok = false;
+  for (const k of keys) if (await sameSecret(given, k)) ok = true;
+  return ok;
+}
+
+async function sha256(s: string): Promise<Uint8Array> {
+  return new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
+}
+
+// Hash both sides, then compare every byte, so the time taken does not reveal how much of a key matched.
+async function sameSecret(a: string, b: string): Promise<boolean> {
+  const [x, y] = await Promise.all([sha256(a), sha256(b)]);
+  let diff = 0;
+  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
+  return diff === 0;
+}
+
 export function adminKey(): string {
   return process.env.ADMIN_ACCESS_KEY || DEMO_ADMIN_KEY;
 }
@@ -33,9 +54,9 @@ export async function sessionToken(role: Role): Promise<string> {
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-// For the login pages (server components): show demo credentials only while the key is still the
-// built-in demo value. With a real key set in the environment, nothing is shown.
+// For the admin login page (a server component): the demo key is always shown, so the demo always has a
+// key. The real ADMIN_ACCESS_KEY is never shown.
 export function demoKeyHint(role: "admin"): string | null {
   void role;
-  return process.env.ADMIN_ACCESS_KEY ? null : DEMO_ADMIN_KEY;
+  return DEMO_ADMIN_KEY;
 }

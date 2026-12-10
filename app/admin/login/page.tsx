@@ -4,8 +4,7 @@ import Card from "@/components/ui/Card";
 import { demoKeyHint } from "@/lib/roleAuth";
 import AdminLoginForm from "./LoginForm";
 
-// A server component, so the demo key is read on the server. It is shown only while ADMIN_ACCESS_KEY
-// is not set (demo mode). With a real key in the environment nothing is shown.
+// A server component. The demo key is shown so the demo always works; the real ADMIN_ACCESS_KEY is never shown.
 export default function AdminLoginPage() {
   const key = demoKeyHint("admin");
   return (
