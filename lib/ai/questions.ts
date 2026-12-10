@@ -29,6 +29,8 @@ export function normalizeQuestions<Q extends RawQuestion>(qs: Q[], urgency: "CRI
     .filter((q) => q.text.trim().length > 0)
     .filter((q) => words(q.text).length <= MAX_QUESTION_WORDS)
     .filter((q) => !PHOTO_ANSWERS.test(q.text))
+    // Every question must say which decision its answer changes; one without a reason is not asked.
+    .filter((q) => q.why.trim().length > 0)
     .filter((q) => {
       const k = norm(q.text);
       if (seen.has(k)) return false;

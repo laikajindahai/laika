@@ -1,5 +1,5 @@
 import { CARE_LEVEL_LABEL } from "@/lib/ai/schemas";
-import { safetyMessage } from "@/lib/ai/safety";
+import { safetyForCase, safetyMessage } from "@/lib/ai/safety";
 import type { Case } from "@/lib/types";
 import UrgencyChip from "@/components/UrgencyChip";
 import Badge from "@/components/ui/Badge";
@@ -44,7 +44,7 @@ export default function AiAssessmentCard({ c }: { c: Case }) {
           {a.tier_confidence !== undefined && <>Urgency confidence {Math.round(a.tier_confidence * 100)}%.</>}
         </p>
       )}
-      {safetyMessage(a.safety_flag) && <p className="mt-2 text-sm font-medium">Safety: {safetyMessage(a.safety_flag)}</p>}
+      {safetyMessage(safetyForCase(c)) && <p className="mt-2 text-sm font-medium">Safety: {safetyMessage(safetyForCase(c))}</p>}
       <p className="mt-3 text-sm">{a.condition_summary}</p>
       {a.red_flags?.length > 0 && (
         <p className="mt-1 text-sm">

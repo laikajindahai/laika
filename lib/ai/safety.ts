@@ -30,3 +30,10 @@ export function requiredSafety(a: SafetyInput): SafetyFlag {
 export function safetyMessage(flag: SafetyFlag | undefined): string | null {
   return flag && flag !== "none" ? SAFETY_COPY[flag] : null;
 }
+
+// The warning for a saved case. It looks at the merged case, not only the AI result, so a snake or a cow down
+// still gets "do not approach" when the AI was unavailable or named a different species than the rule triage.
+export function safetyForCase(c: { species: string; firstAidScriptId: string; ai?: { safety_flag?: SafetyFlag } }): SafetyFlag {
+  if (c.species === "snake" || c.firstAidScriptId === "snake_sighting" || c.firstAidScriptId === "cow_down") return "do_not_approach";
+  return c.ai?.safety_flag ?? "none";
+}

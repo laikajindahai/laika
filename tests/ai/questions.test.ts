@@ -73,3 +73,16 @@ describe("eval checker", () => {
     expect(check("assess", { animal_present: "yes", urgency: "CRITICAL", act_within_hours: 24 }, {})).toHaveLength(1);
   });
 });
+
+import { safetyForCase } from "../../lib/ai/safety";
+describe("review fixes", () => {
+  it("a question with a blank reason is not asked", () => {
+    expect(normalizeQuestions([q("a", "Is it still there?", { why: "   " }), q("b", "Can you stay with it?")], "HIGH").map((x) => x.id)).toEqual(["b"]);
+  });
+  it("the safety note follows the merged case, so a snake gets it even when the AI was unavailable", () => {
+    expect(safetyForCase({ species: "snake", firstAidScriptId: "generic_injured" })).toBe("do_not_approach");
+    expect(safetyForCase({ species: "dog", firstAidScriptId: "cow_down" })).toBe("do_not_approach");
+    expect(safetyForCase({ species: "dog", firstAidScriptId: "dog_injured", ai: { safety_flag: "traffic_hazard" } })).toBe("traffic_hazard");
+    expect(safetyForCase({ species: "dog", firstAidScriptId: "dog_injured" })).toBe("none");
+  });
+});

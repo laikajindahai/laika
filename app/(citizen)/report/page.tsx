@@ -11,7 +11,7 @@ import { findDuplicate, fingerprintFile } from "@/lib/duplicates";
 import { addMyReport } from "@/lib/myReports";
 import { aiEnabled, fetchAiAssess, fetchAiQuestions } from "@/lib/ai/client";
 import { mergeAssessment } from "@/lib/ai/merge";
-import { safetyMessage } from "@/lib/ai/safety";
+import { safetyForCase, safetyMessage } from "@/lib/ai/safety";
 import { gateAction, precheckPhoto, rejectionMessage, type RejectionCode } from "@/lib/ai/gate";
 import type { AiQuestion } from "@/lib/ai/schemas";
 import { useVoiceField } from "@/lib/useSpeech";
@@ -347,7 +347,9 @@ function ReportFlow() {
         answers[q.id] = d.movement === "danger" ? "yes" : d.movement === "moving" ? "no" : "unsure";
       }
     }
-    return submit({ description: d.description, file: d.file, landmark: d.landmark, phone: "", point: d.point, answers, aiAnswers: aiPairs });
+    // The citizen's movement answer reaches the AI assessment too, also when the AI asked nothing.
+    const withMovement = aiPairs ? [{ question: "Movement reported by the citizen", answer: d.movement }, ...aiPairs] : undefined;
+    return submit({ description: d.description, file: d.file, landmark: d.landmark, phone: "", point: d.point, answers, aiAnswers: withMovement });
   }
 
   function answer(qid: string, value: string) {
@@ -442,9 +444,9 @@ function ReportFlow() {
               </dd>
             </dl>
           </section>
-          {safetyMessage(c?.ai?.safety_flag) && (
+          {c && safetyMessage(safetyForCase(c)) && (
             <p role="note" className="rounded-md border border-line-strong bg-surface p-3 text-base font-medium">
-              {safetyMessage(c?.ai?.safety_flag)}
+              {safetyMessage(safetyForCase(c))}
             </p>
           )}
           {script && (
@@ -496,7 +498,9 @@ function ReportFlow() {
             className="flex flex-col gap-3"
             onSubmit={(e) => {
               e.preventDefault();
-              answerAi(textAnswer.trim() || "No answer");
+              const v = textAnswer.trim();
+              if (!v && q.required) return; // a required question cannot be left blank (an optional one can be skipped)
+              answerAi(v || "No answer");
             }}
           >
             <Input value={textAnswer} onChange={(e) => setTextAnswer(e.target.value)} aria-label="Your answer" />
