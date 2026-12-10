@@ -2,16 +2,16 @@
  "animal_present": "yes",
  "rejection_code": null,
  "species": "dog",
- "condition_summary": "A healthy-looking adult black dog wearing sunglasses rests on grass.",
+ "condition_summary": "A healthy-looking adult black dog appears to be sitting outdoors wearing sunglasses on its head.",
  "visible_signs": [
-  "appears to be wearing sunglasses",
-  "panting with tongue out",
-  "wearing a collar with a tag"
+  "appears to be wearing sunglasses on its head",
+  "appears to have a collar with a tag",
+  "appears alert and relaxed"
  ],
  "urgency": "LOW",
  "urgency_reasons": [
-  "animal appears healthy and calm",
-  "no visible injuries or distress"
+  "no visible injuries or distress detected",
+  "appears to be a healthy animal"
  ],
  "care_level": "first_aid_and_shelter",
  "required_capabilities": [],
@@ -26,9 +26,9 @@
  "breathing_difficulty": false,
  "emaciated": false,
  "safety_flag": "none",
- "confidence": 0.95,
- "species_confidence": 0.99,
- "tier_confidence": 0.95,
+ "confidence": 1,
+ "species_confidence": 1,
+ "tier_confidence": 1,
  "needs_human_review": false,
  "photo_matches_description": true,
  "first_aid_card_id": "dog_watch"

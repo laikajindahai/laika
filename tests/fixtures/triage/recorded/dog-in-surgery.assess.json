@@ -2,15 +2,16 @@
  "animal_present": "yes",
  "rejection_code": null,
  "species": "dog",
- "condition_summary": "An adult dog appears to be under anesthesia on an operating table surrounded by veterinary staff in a clinical setting.",
+ "condition_summary": "An adult dog appears to be under anesthesia on an operating table surrounded by veterinary staff in a surgical suite.",
  "visible_signs": [
   "dog lying on operating table",
-  "connected to medical equipment",
-  "veterinary staff present"
+  "intubated with medical equipment attached",
+  "undergoing surgery or medical procedure"
  ],
  "urgency": "CRITICAL",
  "urgency_reasons": [
-  "animal is undergoing surgery or critical medical procedure"
+  "animal is undergoing an active surgical or medical procedure",
+  "animal is unconscious or sedated under veterinary care"
  ],
  "care_level": "emergency_hospital",
  "required_capabilities": [
@@ -19,7 +20,7 @@
  ],
  "act_within_hours": 1,
  "red_flags": [
-  "undergoing surgery"
+  "undergoing active surgical procedure"
  ],
  "count": 1,
  "age_class": "adult",
@@ -31,7 +32,7 @@
  "emaciated": false,
  "safety_flag": "none",
  "confidence": 0.95,
- "species_confidence": 0.95,
+ "species_confidence": 0.99,
  "tier_confidence": 0.9,
  "needs_human_review": false,
  "photo_matches_description": true,

@@ -2,7 +2,7 @@
  "animal_present": "no",
  "rejection_code": "screenshot_or_document",
  "species": "unknown",
- "condition_summary": "No animal is present in the provided image, which appears to be a document or screenshot.",
+ "condition_summary": "No animal is present in the image, which appears to be a document screenshot.",
  "visible_signs": [],
  "urgency": "LOW",
  "urgency_reasons": [],

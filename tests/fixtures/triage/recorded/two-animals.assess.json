@@ -2,17 +2,19 @@
  "animal_present": "yes",
  "rejection_code": null,
  "species": "dog",
- "condition_summary": "Two puppies appear to be playing outdoors on dry grass.",
+ "condition_summary": "Two juvenile dogs appear to be playing or interacting outdoors on the ground.",
  "visible_signs": [
-  "Playful behavior"
+  "appears to be playing",
+  "active posture"
  ],
  "urgency": "LOW",
  "urgency_reasons": [
-  "Puppies appear healthy and active with no signs of distress or injury."
+  "appears healthy and active",
+  "no visible injuries or distress"
  ],
  "care_level": "first_aid_and_shelter",
  "required_capabilities": [],
- "act_within_hours": 72,
+ "act_within_hours": 168,
  "red_flags": [],
  "count": 2,
  "age_class": "juvenile",
@@ -23,9 +25,9 @@
  "breathing_difficulty": false,
  "emaciated": false,
  "safety_flag": "none",
- "confidence": 1,
- "species_confidence": 1,
- "tier_confidence": 1,
+ "confidence": 0.95,
+ "species_confidence": 0.98,
+ "tier_confidence": 0.95,
  "needs_human_review": false,
  "photo_matches_description": true,
  "first_aid_card_id": "dog_watch"

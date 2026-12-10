@@ -2,18 +2,18 @@
  "animal_present": "yes",
  "rejection_code": null,
  "species": "dog",
- "condition_summary": "A dark-coated dog appears to be present in a blurry image, with the tongue visible.",
+ "condition_summary": "A black dog appears to be present in the photo with its mouth open, but the image is very blurry.",
  "visible_signs": [
-  "dark coat",
-  "tongue visible"
+  "appears to be a black dog",
+  "mouth open"
  ],
- "urgency": "LOW",
+ "urgency": "WATCH",
  "urgency_reasons": [
-  "no acute signs of injury or distress visible in the blurry photo"
+  "Unclear photo requires human review"
  ],
- "care_level": "first_aid_and_shelter",
+ "care_level": "veterinary_clinic",
  "required_capabilities": [],
- "act_within_hours": 72,
+ "act_within_hours": 24,
  "red_flags": [],
  "count": 1,
  "age_class": "unknown",
@@ -26,7 +26,7 @@
  "safety_flag": "none",
  "confidence": 0.5,
  "species_confidence": 0.7,
- "tier_confidence": 0.5,
+ "tier_confidence": 0.4,
  "needs_human_review": true,
  "photo_matches_description": true,
  "first_aid_card_id": "dog_watch"

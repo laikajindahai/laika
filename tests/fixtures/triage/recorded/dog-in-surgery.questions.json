@@ -4,17 +4,8 @@
  "urgency_estimate": "CRITICAL",
  "observations": {
   "species_guess": "dog",
-  "visible_condition": "A dog appears to be lying on a surgical table receiving medical attention from veterinary staff in an operating room.",
-  "confidence": 1
+  "visible_condition": "A dog appears to be lying on an operating table under medical care with monitoring equipment attached.",
+  "confidence": 0.99
  },
- "questions": [
-  {
-   "id": "help_status",
-   "text": "Is this animal currently in professional veterinary care?",
-   "type": "yes_no",
-   "why": "Determines whether rescue coordination is still needed.",
-   "priority": 1,
-   "required": true
-  }
- ]
+ "questions": []
 }

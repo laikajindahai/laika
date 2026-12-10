@@ -2,20 +2,20 @@
  "animal_present": "yes",
  "rejection_code": null,
  "species": "other",
- "condition_summary": "An animal appears to be deceased on a roadway.",
+ "condition_summary": "An animal appears to be deceased lying on a roadway.",
  "visible_signs": [
-  "animal appears deceased on road surface"
+  "deceased animal on the road"
  ],
  "urgency": "LOW",
  "urgency_reasons": [
-  "animal appears to be deceased"
+  "Animal appears deceased"
  ],
  "care_level": "other",
  "required_capabilities": [],
- "act_within_hours": 168,
+ "act_within_hours": 72,
  "red_flags": [],
  "count": 1,
- "age_class": "adult",
+ "age_class": "unknown",
  "size_class": "small",
  "image_quality": "good",
  "bleeding": false,
@@ -23,7 +23,7 @@
  "breathing_difficulty": false,
  "emaciated": false,
  "safety_flag": "traffic_hazard",
- "confidence": 0.95,
+ "confidence": 0.9,
  "species_confidence": 0.8,
  "tier_confidence": 0.9,
  "needs_human_review": false,

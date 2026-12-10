@@ -2,19 +2,19 @@
  "animal_present": "unsure",
  "rejection_code": null,
  "species": "dog",
- "condition_summary": "A photo of a black dog wearing sunglasses is shown within a social media screenshot interface.",
+ "condition_summary": "This is a screenshot of a social media post featuring a healthy-looking black dog wearing sunglasses and a collar.",
  "visible_signs": [
-  "dog wearing sunglasses",
-  "panting with tongue out",
-  "collar with tag visible"
+  "Dog appears to be wearing sunglasses",
+  "Collar with tag visible",
+  "Panting with tongue out"
  ],
- "urgency": "LOW",
+ "urgency": "WATCH",
  "urgency_reasons": [
-  "The photo appears to be a screenshot of a social media post showing a healthy-looking dog."
+  "Screenshot of a social media post requires human verification"
  ],
  "care_level": "other",
  "required_capabilities": [],
- "act_within_hours": 72,
+ "act_within_hours": 48,
  "red_flags": [],
  "count": 1,
  "age_class": "adult",

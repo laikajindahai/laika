@@ -2,7 +2,7 @@
  "animal_present": "no",
  "rejection_code": "not_an_animal",
  "species": "unknown",
- "condition_summary": "No animal is present in the image.",
+ "condition_summary": "No animal is present in the image. The photo displays a balcony with chairs and a table.",
  "visible_signs": [],
  "urgency": "LOW",
  "urgency_reasons": [],
@@ -23,6 +23,6 @@
  "species_confidence": 1,
  "tier_confidence": 1,
  "needs_human_review": false,
- "photo_matches_description": true,
+ "photo_matches_description": false,
  "first_aid_card_id": "generic_watch"
 }

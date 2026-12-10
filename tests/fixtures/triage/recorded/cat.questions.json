@@ -4,17 +4,8 @@
  "urgency_estimate": "LOW",
  "observations": {
   "species_guess": "cat",
-  "visible_condition": "An orange cat appears to be sitting upright on a wooden floor near a television and gaming console, appearing alert and without visible injuries.",
+  "visible_condition": "An orange cat appears to be sitting upright on a wooden floor next to a television and video game console, looking alert.",
   "confidence": 1
  },
- "questions": [
-  {
-   "id": "still_there",
-   "text": "Is the cat still in this exact spot?",
-   "type": "yes_no",
-   "why": "Determines if the animal is still there.",
-   "priority": 1,
-   "required": true
-  }
- ]
+ "questions": []
 }

@@ -4,8 +4,8 @@
  "urgency_estimate": "LOW",
  "observations": {
   "species_guess": "dog",
-  "visible_condition": "The dog appears to be a black Labrador sitting outdoors on grass with its mouth open and tongue out, wearing a collar with a tag.",
-  "confidence": 0.99
+  "visible_condition": "The dog appears to be healthy, alert, panting with its tongue out, wearing a collar, and sitting in grassy terrain.",
+  "confidence": 1
  },
  "questions": []
 }

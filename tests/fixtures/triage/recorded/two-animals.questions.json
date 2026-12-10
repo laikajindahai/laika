@@ -4,15 +4,15 @@
  "urgency_estimate": "LOW",
  "observations": {
   "species_guess": "dog",
-  "visible_condition": "Two small puppies appear to be playing outdoors on the ground. No visible injuries appear present.",
+  "visible_condition": "Two small puppies appear to be playing outdoors on dry ground. They appear active and there are no visible injuries.",
   "confidence": 1
  },
  "questions": [
   {
-   "id": "still_there",
-   "text": "Are the puppies still at this location?",
+   "id": "location",
+   "text": "Are these puppies still at this exact location?",
    "type": "yes_no",
-   "why": "Determines whether dispatch is still needed.",
+   "why": "Determines whether the animals are still there.",
    "priority": 1,
    "required": true
   }

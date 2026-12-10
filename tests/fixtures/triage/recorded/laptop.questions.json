@@ -4,7 +4,7 @@
  "urgency_estimate": "LOW",
  "observations": {
   "species_guess": "unknown",
-  "visible_condition": "No animal appears to be present in the document screenshot.",
+  "visible_condition": "No animal appears to be present in the image, which shows a document window.",
   "confidence": 1
  },
  "questions": []

@@ -4,7 +4,7 @@
  "urgency_estimate": "LOW",
  "observations": {
   "species_guess": "unknown",
-  "visible_condition": "No animal is visible in the photo.",
+  "visible_condition": "No animal appears to be present in the photo; only a mug on a table is visible.",
   "confidence": 1
  },
  "questions": []
