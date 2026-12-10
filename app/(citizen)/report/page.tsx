@@ -233,7 +233,7 @@ function ReportFlow() {
     const pairs = p.aiAnswers ?? staticAnswerPairs(rule.species, p.answers);
     const ai = await fetchAiAssess(p.file, p.description, pairs);
     const unavailable = !ai && aiEnabled();
-    const merged = mergeAssessment(rule, ai?.data ?? null, ai?.model ?? "", undefined, unavailable);
+    const merged = mergeAssessment(rule, ai?.data ?? null, ai?.model ?? "", undefined, unavailable, ai ? { prompt_version: ai.prompt_version, schema_version: ai.schema_version } : undefined);
     input.ai = merged.record;
     input.aiUnavailable = unavailable;
     const result = merged.result;

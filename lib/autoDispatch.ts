@@ -4,7 +4,7 @@ import { aiEnabledFlag } from "./dispatchFlags";
 import { getSettings, type Settings, type Tier } from "./settings";
 import { logEvent, mutate } from "./store";
 import { isFlagged } from "./verify";
-import type { RankResult } from "./ai/schemas";
+import { DISTANCE_WEIGHT_MIN, WEIGHT_MAX, type RankResult } from "./ai/schemas";
 import type { Case, Dispatch, Factors, FactorKey, Offer, Org, RankedOrg, StoreData, Urgency, Weights } from "./types";
 
 // Automatic dispatch. When a case is created (or released by a person, or its offers run out) this
@@ -132,7 +132,7 @@ export function scoreOf(f: Factors, w: Weights): number {
 // Valid when every weight is an integer 0-60, distance is at least 10 and the sum is 100.
 export function validWeights(w: Weights): boolean {
   const vals = FACTOR_KEYS.map((k) => w[k]);
-  return vals.every((v) => Number.isInteger(v) && v >= 0 && v <= 60) && w.distance >= 10 && vals.reduce((a, b) => a + b, 0) === 100;
+  return vals.every((v) => Number.isInteger(v) && v >= 0 && v <= WEIGHT_MAX) && w.distance >= DISTANCE_WEIGHT_MIN && vals.reduce((a, b) => a + b, 0) === 100;
 }
 
 function sortAndNumber(list: RankedOrg[]): RankedOrg[] {

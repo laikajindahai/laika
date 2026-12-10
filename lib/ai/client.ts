@@ -58,7 +58,7 @@ export async function resizeForAi(file: File): Promise<{ mime: "image/jpeg"; dat
   }
 }
 
-async function post<T>(path: string, body: object, timeoutMs: number): Promise<{ data: T; model: string } | null> {
+async function post<T>(path: string, body: object, timeoutMs: number): Promise<{ data: T; model: string; prompt_version: string; schema_version: string } | null> {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), timeoutMs);
   try {
@@ -71,7 +71,7 @@ async function post<T>(path: string, body: object, timeoutMs: number): Promise<{
     const json = (await res.json()) as AiReply<T>;
     if (json.ok) {
       record(true);
-      return { data: json.data, model: json.model };
+      return { data: json.data, model: json.model, prompt_version: json.prompt_version, schema_version: json.schema_version };
     }
   } catch {
     // network error or timeout: fall through to the silent fallback
@@ -93,7 +93,7 @@ export async function fetchAiAssess(
   file: File | null,
   description: string,
   answers: { question: string; answer: string }[],
-): Promise<{ data: AiAssessResult; model: string } | null> {
+): Promise<{ data: AiAssessResult; model: string; prompt_version: string; schema_version: string } | null> {
   if (!aiEnabled()) return null;
   const photo = file ? await resizeForAi(file) : undefined;
   return post<AiAssessResult>("/api/ai/assess", { description: scrubPii(description), ...(photo ? { photo } : {}), answers: answers.map((a) => ({ question: scrubPii(a.question), answer: scrubPii(a.answer) })) }, ASSESS_TIMEOUT_MS);

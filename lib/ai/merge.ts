@@ -20,6 +20,7 @@ export function mergeAssessment(
   model: string,
   at = new Date().toISOString(),
   unavailable = false,
+  versions?: { prompt_version: string; schema_version: string },
 ): { result: TriageResult; record?: AiAssessmentRecord } {
   if (!ai) {
     if (unavailable && rule.species === "other") {
@@ -46,7 +47,7 @@ export function mergeAssessment(
   const summary = visible || rule.species !== "other" ? `${label}. ${ai.condition_summary}${note}` : `${label}.${note}`;
   return {
     result: { ...rule, species, urgency: higherUrgency(rule.urgency, ai.urgency), firstAidScriptId, summary, speciesLabel },
-    record: { ...ai, model, at },
+    record: { ...ai, model, at, ...versions },
   };
 }
 
