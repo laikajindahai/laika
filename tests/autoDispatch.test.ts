@@ -81,3 +81,16 @@ describe("ranking is deterministic", () => {
     }
   });
 });
+
+import { capabilityFit, filterReason } from "../lib/autoDispatch";
+describe("specialist coverage changes the score, never eligibility", () => {
+  const ngo = { type: "ngo", species: [], emergency: false, verified: true, open24x7: true, kennels: { total: 0, used: 0 } } as never;
+  const withNeed = { species: "dog", urgency: "CRITICAL", ai: { required_capabilities: ["orthopaedic"] } } as never;
+  const noNeed = { species: "dog", urgency: "CRITICAL" } as never;
+  it("an NGO is not filtered out of a critical case just because it has no listed specialty", () => {
+    // care fit is 30 (>= 25); eligibility uses that, and the blended score (36 with unknown coverage) only ranks.
+    expect(capabilityFit(ngo, "emergency_hospital", withNeed)).toBe(36);
+    expect(filterReason(ngo, withNeed, 2, 5, Date.now())).toBeNull();
+    expect(filterReason(ngo, noNeed, 2, 5, Date.now())).toBeNull();
+  });
+});

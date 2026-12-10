@@ -84,11 +84,12 @@ function careFit(o: Org, care: CareLevelId, c: Case): number {
 
 // ---- Hard filters: the reason string is shown to the admin ----
 
-function filterReason(o: Org, c: Case, km: number, radiusKm: number, nowMs: number): string | null {
+export function filterReason(o: Org, c: Case, km: number, radiusKm: number, nowMs: number): string | null {
   if (!o.verified) return "not verified";
   if (o.onDuty === false) return "off duty";
   if (o.species.length > 0 && c.species !== "other" && !o.species.includes(c.species)) return `does not handle ${c.species}`;
-  if (capabilityFit(o, careLevelOf(c), c) < 25) return "care level not offered";
+  // Eligibility uses the care level only. Specialist coverage changes the score, never who is eligible.
+  if (careFit(o, careLevelOf(c), c) < 25) return "care level not offered";
   const hour = new Date(nowMs).getHours();
   if (!o.open24x7 && (hour < 8 || hour >= 21)) return "closed now";
   if (o.kennels.total > 0 && o.kennels.used >= o.kennels.total) return "no capacity";
@@ -343,7 +344,8 @@ function applyRank(d: StoreData, c: Case, token: string, result: RankResult | nu
   dp.weightsSource = fromAi ? "ai" : "default";
   dp.rationale = fromAi ? result!.rationale : undefined;
   const reasons = new Map<string, string>();
-  if (result) result.reasons.forEach((r) => reasons.set(r.id, r.reason));
+  // Per-organization reasons were written for the profile the model named; if it was not used, they are dropped.
+  if (fromAi) result!.reasons.forEach((r) => reasons.set(r.id, r.reason));
   // The labels A, B, C were handed out in the order of the provisional ranking.
   const labels = dp.ranked.map((_, i) => labelOf(i));
   dp.ranked.forEach((r, i) => {

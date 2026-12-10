@@ -27,7 +27,7 @@ Source of truth for the product is `docs/PRD.pdf`; the demo scope is in `docs/BU
 1. The citizen submits. Gemini assesses the photo and text (advisory; the app never lets it lower the urgency).
 2. Hard filters pick eligible organizations: verified, on duty, handles the species, suits the care level, open, has capacity, inside the radius (5, then 10, then 20 km).
 3. Six factors are scored 0-100 in code: distance, capability fit, availability, volunteers on shift, reviews (Bayesian), past response.
-4. Gemini suggests the weights for those factors from anonymous candidates (A, B, C with numbers only; never names, phones, addresses or coordinates). Invalid weights or any failure fall back to preset weights per urgency.
+4. Gemini names one ranking profile (critical, high, watch, low, expertise, critical_expertise) from anonymous candidates (A, B, C with numbers only; never names, phones, addresses or coordinates). The weights live in `lib/dispatchConfig.ts`; an invalid or disallowed profile, or any failure, falls back to the default profile for the case.
 5. Offers are released in waves by urgency (editable in Admin > Settings). The first accept wins. If nobody accepts, the radius widens; at the end the case goes to the admin as Unaccepted with the reason.
 6. Offer timers are saved as timestamps and advanced by the 2-second poll in any open tab, so no admin page has to be open.
 
@@ -62,5 +62,5 @@ Useful scripts: `node scripts/ai-smoke.mjs` (sends the photos in `data/test/` to
 - **All data is in the browser's localStorage.** There is no server database. Each browser has its own cases, organizations and volunteers, so cross-device coordination needs a real backend. Clearing site data wipes it. Offers advance only while at least one tab of the app is open somewhere; a case waits (with its timestamps) until a tab opens.
 - **Demo authentication.** Organization and volunteer accounts are checked in the browser; the server only issues the role cookie. This is not real authentication.
 - **Directory listings are unverified.** The 112 hospital and clinic listings come from public sources and are shown as "Unverified listing". They are phone-directory entries, not partners.
-- **Gemini free-tier limits.** Questions, assessment and ranking are three calls per report, and a per-IP limit of 30 calls a minute applies. When a call fails or is rate limited the app falls back silently (static questions, rule-based triage, preset weights) and says "AI unavailable" on the case.
+- **Gemini free-tier limits.** Questions, assessment and ranking are three calls per report, and a per-IP limit of 30 calls a minute applies. When a call fails or is rate limited the app falls back silently (static questions, rule-based triage, default profile) and says "AI unavailable" on the case.
 - No real WhatsApp, phone calls or push notifications: those are simulated and labelled Demo.

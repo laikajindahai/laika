@@ -63,7 +63,9 @@ describe("capabilities from listing services", () => {
     expect(coverage([], [])).toEqual({ score: 1, confidence: "ok" });
     expect(coverage(["orthopaedic"], null)).toEqual({ score: 0.4, confidence: "low" });
     expect(coverage(["orthopaedic"], ["orthopaedic", "surgery"])).toEqual({ score: 1, confidence: "ok" });
-    expect(coverage(["orthopaedic", "surgery"], ["surgery"]).score).toBe(0.5);
-    expect(coverage(["orthopaedic"], ["general_practice"]).score).toBeGreaterThan(0);
+    expect(coverage(["orthopaedic", "surgery"], ["surgery"]).score).toBeCloseTo(0.7);
+    // A listing that does not mention the specialty is unknown, exactly like no listing: never below neutral.
+    expect(coverage(["orthopaedic"], ["general_practice"])).toEqual({ score: 0.4, confidence: "low" });
+    expect(coverage(["orthopaedic"], null).score).toBe(coverage(["orthopaedic"], []).score);
   });
 });

@@ -3,9 +3,9 @@ import { guarded } from "@/lib/ai/guard";
 import { PROMPT_VERSION, RANK_SYSTEM, rankPrompt } from "@/lib/ai/prompts/intake";
 import { RankIn, RankOut } from "@/lib/ai/schemas";
 
-// POST: anonymous candidates (A, B, C with factor numbers) in; ranking weights and short reasons out.
+// POST: anonymous candidates (A, B, C with factor numbers) in; a ranking profile name and short reasons out.
 // No names, phones, addresses or coordinates ever reach this route (the input schema is strict).
-// Advisory: the caller checks the weights and falls back to preset weights on any problem.
+// Advisory: the caller checks the profile is allowed for the case and falls back to the default profile (lib/dispatchConfig) on any problem.
 export async function POST(request: Request) {
   return guarded(request, RankIn, async (input) => {
     const res = await callGemini({

@@ -33,6 +33,6 @@ export function coverage(required: readonly string[] | undefined, known: readonl
   if (need.length === 0) return { score: 1, confidence: "ok" };
   if (known === null) return { score: UNKNOWN_COVERAGE, confidence: "low" };
   const covered = need.filter((c) => known.includes(c)).length;
-  // Listings rarely name specialties, so a listing that does not mention one is "not known to cover it", not "cannot".
-  return { score: covered === 0 ? UNKNOWN_COVERAGE / 2 : covered / need.length, confidence: covered === need.length ? "ok" : "low" };
+  // Listings rarely name specialties, so a need the listing does not mention is "not known", not "cannot": it scores neutral, never lower.
+  return { score: (covered + UNKNOWN_COVERAGE * (need.length - covered)) / need.length, confidence: covered === need.length ? "ok" : "low" };
 }
