@@ -8,18 +8,6 @@ import { SectionTitle } from "@/components/ui/Card";
 // Staff only (admin and organizations). Never rendered on a citizen page.
 export default function AiAssessmentCard({ c }: { c: Case }) {
   const a = c.ai;
-  const unchecked = c.photoUnchecked ? (
-    <p className="mt-1 text-sm font-medium text-critical">Photo not checked by the AI: confirm it shows an animal before dispatching.</p>
-  ) : null;
-  if (!a && (c.aiUnavailable || c.photoUnchecked)) {
-    return (
-      <section className="rounded-md border border-line bg-surface p-4">
-        <SectionTitle className="mb-1">AI assessment (advisory)</SectionTitle>
-        <p className="text-sm text-muted">AI unavailable for this report. The urgency comes from the rule-based triage only.</p>
-        {unchecked}
-      </section>
-    );
-  }
   if (!a) return null;
   return (
     <section className="rounded-md border border-line bg-surface p-4">

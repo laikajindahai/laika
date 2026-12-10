@@ -65,9 +65,25 @@ function parse(raw: string | null): StoreData | null {
     const d = JSON.parse(raw) as StoreData;
     if (!Array.isArray(d.cases) || !Array.isArray(d.orgs) || !Array.isArray(d.volunteers)) return null;
     for (const o of d.orgs) o.type = migrateOrgKind(o.type as string);
+    dropAiUnavailableWording(d);
     return d;
   } catch {
     return null;
+  }
+}
+
+// Cases saved before Dec 10, 2026 put "AI unavailable" in the title, summary and timeline when Gemini could
+// not answer. That wording is gone: those cases read like any rule-based case.
+const OLD_LABEL = "Animal (AI unavailable)";
+function dropAiUnavailableWording(d: StoreData): void {
+  const fix = (t: string) => t.replaceAll(OLD_LABEL, SPECIES_LABEL.other);
+  for (const c of d.cases) {
+    if (c.label?.includes(OLD_LABEL)) c.label = fix(c.label);
+    if (c.summary?.includes(OLD_LABEL)) c.summary = fix(c.summary);
+  }
+  for (const a of d.animals ?? []) {
+    if (a.label?.includes(OLD_LABEL)) a.label = fix(a.label);
+    for (const t of a.timeline ?? []) if (t.event === "AI unavailable: rule-based triage used") t.event = "Rule-based triage used";
   }
 }
 

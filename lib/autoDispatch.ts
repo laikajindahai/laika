@@ -223,7 +223,7 @@ function startRound(d: StoreData, c: Case, radius: number, nowMs: number, s: Set
         paused: prev?.paused,
         overridden: prev?.overridden,
       };
-      if (!prev) logEvent(d, c, c.ai ? `AI assessed: ${c.ai.species}, ${c.ai.urgency}, confidence ${Math.round(c.ai.confidence * 100)}%` : c.aiUnavailable ? "AI unavailable: rule-based triage used" : "Rule-based triage used", "AI", true);
+      if (!prev) logEvent(d, c, c.ai ? `AI assessed: ${c.ai.species}, ${c.ai.urgency}, confidence ${Math.round(c.ai.confidence * 100)}%` : "Rule-based triage used", "AI", true);
       return token;
     }
     logEvent(d, c, `No eligible organization within ${r} km: ${summarize(reasons)}`, "AI", true);

@@ -12,9 +12,8 @@ export function higherUrgency(a: Urgency, b: Urgency): Urgency {
 export const LOW_CONFIDENCE = 0.6;
 const GENERIC = new Set(["generic_injured", "generic_watch"]);
 
-// Combines the scripted triage with an advisory AI result. Without an AI result the rule-based
-// triage is used as it is. `unavailable` means the AI was on but the call failed: the case then says
-// "AI unavailable" instead of claiming the animal could not be identified.
+// Combines the scripted triage with an advisory AI result. Without an AI result (off, or the call
+// failed) the rule-based triage is used as it is; the case title never mentions the AI.
 export function mergeAssessment(
   rule: TriageResult,
   ai: AiAssessResult | null,
@@ -24,15 +23,7 @@ export function mergeAssessment(
   versions?: { prompt_version: string; schema_version: string },
 ): { result: TriageResult; record?: AiAssessmentRecord } {
   if (!ai) {
-    if (unavailable && rule.species === "other") {
-      return {
-        result: {
-          ...rule,
-          speciesLabel: "Animal (AI unavailable)",
-          summary: rule.summary.replace(/^Animal \(species not confirmed\)\./, "Animal (AI unavailable)."),
-        },
-      };
-    }
+    void unavailable;
     return { result: rule };
   }
   const visible = ai.species !== "unknown";

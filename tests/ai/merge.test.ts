@@ -34,3 +34,12 @@ describe("mergeAssessment floors", () => {
     expect(mergeAssessment(r, ai, "m").result.urgency).toBe(r.urgency);
   });
 });
+
+describe("when Gemini could not answer", () => {
+  it("the case title and summary never mention the AI", () => {
+    const rule = triage({ description: "some animal lying near the gate", answers: {}, location: { landmark: "" } });
+    const { result, record } = mergeAssessment(rule, null, "", undefined, true);
+    expect(record).toBeUndefined();
+    expect(`${result.speciesLabel ?? ""} ${result.summary}`).not.toMatch(/AI unavailable/i);
+  });
+});
