@@ -44,4 +44,4 @@ snake and cow-down "do not approach", capabilities enum) are unit-tested, but th
 - vitest and vite were added as dev dependencies, installed with `--legacy-peer-deps` (optional `@types/node` peer conflict; `@types/node` was not upgraded).
 - The `Stop` hook runs `npm run typecheck` and `npm test`, which includes the offline replay of the recorded fixture responses.
 - Every phase was reviewed by the read-only `gemini-reviewer` agent; its findings were fixed on the phase branch. `/code-review` and `/goal` were not run.
-- CLAUDE.md still says "Claude API is used for triage only"; the code uses Gemini. A Gemini section was added; the old line was left for you to decide.
+- CLAUDE.md now names Gemini as the app's only AI (decided by the user on Dec 10, 2026: Gemini covers every need and is free).
