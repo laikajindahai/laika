@@ -1,0 +1,11 @@
+{
+ "animal_present": "yes",
+ "rejection_code": null,
+ "urgency_estimate": "LOW",
+ "observations": {
+  "species_guess": "bird",
+  "visible_condition": "The bird appears to be standing on a concrete surface and appears alert with no visible injuries.",
+  "confidence": 1
+ },
+ "questions": []
+}

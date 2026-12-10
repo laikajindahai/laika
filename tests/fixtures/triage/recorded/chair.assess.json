@@ -2,7 +2,7 @@
  "animal_present": "no",
  "rejection_code": "no_animal_visible",
  "species": "unknown",
- "condition_summary": "No animal is present in the image.",
+ "condition_summary": "No animal is visible in the photo, only furniture and a balcony.",
  "visible_signs": [],
  "severity": "none",
  "visible_findings": [],

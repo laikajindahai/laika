@@ -1,0 +1,45 @@
+{
+ "animal_present": "yes",
+ "rejection_code": null,
+ "species": "dog",
+ "condition_summary": "The photo appears to show an animal's skin with a wound closed by metal surgical staples.",
+ "visible_signs": [
+  "Surgical staples in skin wound"
+ ],
+ "severity": "moderate",
+ "visible_findings": [
+  {
+   "finding": "Surgical staples in skin wound",
+   "body_part": "skin",
+   "severity": "moderate"
+  }
+ ],
+ "urgency": "HIGH",
+ "urgency_reasons": [
+  "Open or stapled wound requires veterinary monitoring"
+ ],
+ "care_level": "veterinary_clinic",
+ "required_capabilities": [
+  "wound_care"
+ ],
+ "act_within_hours": 24,
+ "red_flags": [
+  "Wound with surgical staples"
+ ],
+ "count": 1,
+ "age_class": "unknown",
+ "size_class": "unknown",
+ "image_quality": "good",
+ "is_screenshot": false,
+ "bleeding": false,
+ "unable_to_stand": false,
+ "breathing_difficulty": false,
+ "emaciated": false,
+ "safety_flag": "none",
+ "confidence": 0.8,
+ "species_confidence": 0.7,
+ "tier_confidence": 0.8,
+ "needs_human_review": true,
+ "photo_matches_description": true,
+ "first_aid_card_id": "generic_injured"
+}

@@ -1,0 +1,35 @@
+{
+ "animal_present": "yes",
+ "rejection_code": null,
+ "species": "snake",
+ "condition_summary": "A snake appears to be resting indoors on a light-colored surface near a railing.",
+ "visible_signs": [
+  "Snake is present on an indoor surface"
+ ],
+ "severity": "none",
+ "visible_findings": [],
+ "urgency": "WATCH",
+ "urgency_reasons": [
+  "Snake sighting in an indoor area"
+ ],
+ "care_level": "snake_handler",
+ "required_capabilities": [],
+ "act_within_hours": 24,
+ "red_flags": [],
+ "count": 1,
+ "age_class": "unknown",
+ "size_class": "medium",
+ "image_quality": "good",
+ "is_screenshot": false,
+ "bleeding": false,
+ "unable_to_stand": false,
+ "breathing_difficulty": false,
+ "emaciated": false,
+ "safety_flag": "do_not_approach",
+ "confidence": 0.95,
+ "species_confidence": 0.95,
+ "tier_confidence": 0.9,
+ "needs_human_review": false,
+ "photo_matches_description": true,
+ "first_aid_card_id": "snake_sighting"
+}

@@ -2,19 +2,20 @@
  "animal_present": "yes",
  "rejection_code": null,
  "species": "dog",
- "condition_summary": "A black dog appears to be present in the photo with its mouth open.",
+ "condition_summary": "A black dog appears to be present in the photo with an open mouth, but the image is very dark and blurry.",
  "visible_signs": [
-  "appears to be a black dog"
+  "Dog appears to have a black coat",
+  "Open mouth appears visible"
  ],
  "severity": "none",
  "visible_findings": [],
  "urgency": "LOW",
  "urgency_reasons": [
-  "No injury or illness visible in the photo."
+  "No visible injury or distress detected in the blurry image."
  ],
  "care_level": "veterinary_clinic",
  "required_capabilities": [],
- "act_within_hours": 72,
+ "act_within_hours": 48,
  "red_flags": [],
  "count": 1,
  "age_class": "unknown",
@@ -26,9 +27,9 @@
  "breathing_difficulty": false,
  "emaciated": false,
  "safety_flag": "none",
- "confidence": 0.8,
- "species_confidence": 0.8,
- "tier_confidence": 0.8,
+ "confidence": 0.5,
+ "species_confidence": 0.7,
+ "tier_confidence": 0.5,
  "needs_human_review": true,
  "photo_matches_description": true,
  "first_aid_card_id": "dog_watch"

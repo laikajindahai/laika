@@ -11,7 +11,7 @@ import { SAFETY_FLAGS } from "../safety";
 import { SEVERITIES } from "../severity";
 
 // One version per prompt, so an edit to one job never relabels another.
-export const PROMPT_VERSION = { questions: "questions-3", assess: "assess-7", rank: "rank-3" } as const;
+export const PROMPT_VERSION = { questions: "questions-3", assess: "assess-8", rank: "rank-3" } as const;
 
 // The animal gate. A false "no" loses a real report, so "no" is only for a photo that clearly has no animal.
 const GATE_RULES = [
@@ -64,7 +64,7 @@ export function assessPrompt(description: string, answers: string): string {
     `urgency is one of ${URGENCIES.join(", ")}. CRITICAL (needs help now): active or recent heavy bleeding, breathing difficulty, road accident, trapped, burns, heatstroke, poisoning or snakebite, seizure, prolapse, a newborn that needs feeding now, or immediate danger from traffic or people. HIGH (needs help within about an hour): suspected fracture, deep wound that is not bleeding heavily, eye injury, unable to stand or walk, severe emaciation, maggots or an open wound, signs of distemper or parvo, a large animal down. WATCH (monitor, re-check later): minor wound, skin condition, ticks or fleas, limping but still mobile. LOW (not urgent): a healthy stray, a sterilisation or vaccination request. When unsure, or when your confidence is below 0.6, choose the higher level and set needs_human_review true.`,
     "Evidence: use the photo AND the description. What the citizen states (an accident, bleeding, cannot stand, not breathing well) counts as a stated fact: set the matching fields and severity from it, even when there is no photo or the photo does not show it. When there is a photo, the species and whether an animal is present are judged from the photo first; with no photo, take the species from the description. Never dismiss a stated injury as not visible, and never return an empty condition_summary.",
     `severity is the overall seriousness of what is visible or stated, one of ${SEVERITIES.join(", ")}. none: no injury or illness visible. mild: minor wound, skin problem, ticks, limping but mobile. moderate: a clear injury or illness that needs a vet soon (deep wound, eye injury, suspected fracture, thin). severe: life-threatening or disabling (heavy bleeding, cannot stand, open fracture, very weak or collapsed, breathing trouble).`,
-    "visible_findings: up to 6 things you can actually see, each with the body part and its own severity (mild, moderate, severe). Empty when nothing is wrong. Facts only, no diagnosis.",
+    "visible_findings: look over the whole animal (skin, coat, eyes, legs, posture, any discharge or swelling) and list up to 6 things you can actually see wrong, each with the body part and its own severity (mild, moderate, severe). A hairless, red or raw skin patch is a finding. Empty only when nothing is wrong. Facts only, no diagnosis.",
     "Your urgency must be consistent with the severity and the findings: a severe finding is at least HIGH, bleeding with a serious injury or any breathing difficulty is CRITICAL.",
     "care_level: the kind of help that suits best.",
     `required_capabilities: only what a general clinic could not do, from: ${CAPABILITIES.join(", ")}. An empty list is fine. euthanasia_assessment only flags that a person must decide; never recommend it.`,

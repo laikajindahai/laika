@@ -2,42 +2,41 @@
  "animal_present": "yes",
  "rejection_code": null,
  "species": "other",
- "condition_summary": "An animal appears to be deceased on the roadway.",
+ "condition_summary": "An animal appears to be deceased on a roadway.",
  "visible_signs": [
-  "Appears deceased on the road"
+  "animal lying motionless on road",
+  "positioned on asphalt near road markings"
  ],
  "severity": "severe",
  "visible_findings": [
   {
-   "finding": "Deceased animal",
+   "finding": "immobile body",
    "body_part": "whole body",
    "severity": "severe"
   }
  ],
  "urgency": "HIGH",
  "urgency_reasons": [
-  "Animal appears deceased",
+  "animal appears deceased",
   "Raised to HIGH by rule: severe injury or condition"
  ],
  "care_level": "other",
  "required_capabilities": [],
  "act_within_hours": 48,
- "red_flags": [
-  "Animal on road"
- ],
+ "red_flags": [],
  "count": 1,
- "age_class": "adult",
+ "age_class": "unknown",
  "size_class": "medium",
- "image_quality": "good",
+ "image_quality": "usable",
  "is_screenshot": false,
  "bleeding": false,
  "unable_to_stand": true,
  "breathing_difficulty": false,
  "emaciated": false,
  "safety_flag": "traffic_hazard",
- "confidence": 0.95,
- "species_confidence": 0.85,
- "tier_confidence": 0.95,
+ "confidence": 0.9,
+ "species_confidence": 0.8,
+ "tier_confidence": 0.9,
  "needs_human_review": false,
  "photo_matches_description": true,
  "first_aid_card_id": "dead_animal"

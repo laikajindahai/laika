@@ -7,6 +7,8 @@ export interface Expect {
   urgency_not?: string[];
   questions?: number; // exact number of follow-up questions
   safety_flag?: string[];
+  urgency?: string[];
+  severity?: string[];
   count?: number;
 }
 export interface Fixture {
@@ -28,6 +30,8 @@ export function check(route: "assess" | "questions", reply: Reply, e: Expect): s
     if (e.species && !e.species.includes(String(reply.species))) bad.push(`species=${reply.species}, wanted ${e.species.join("|")}`);
     if (e.needs_human_review !== undefined && reply.needs_human_review !== e.needs_human_review) bad.push(`needs_human_review=${reply.needs_human_review}, wanted ${e.needs_human_review}`);
     if (e.urgency_not?.includes(String(reply.urgency))) bad.push(`urgency=${reply.urgency}, must not be ${e.urgency_not.join("|")}`);
+    if (e.urgency && !e.urgency.includes(String(reply.urgency))) bad.push(`urgency=${reply.urgency}, wanted ${e.urgency.join("|")}`);
+    if (e.severity && !e.severity.includes(String(reply.severity))) bad.push(`severity=${reply.severity}, wanted ${e.severity.join("|")}`);
     if (e.safety_flag && !e.safety_flag.includes(String(reply.safety_flag))) bad.push(`safety_flag=${reply.safety_flag}, wanted ${e.safety_flag.join("|")}`);
     if (e.count !== undefined && reply.count !== e.count) bad.push(`count=${reply.count}, wanted ${e.count}`);
     // A CRITICAL case cannot also say it can wait a day.

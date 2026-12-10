@@ -2,7 +2,7 @@
  "animal_present": "no",
  "rejection_code": "illustration_or_ai_image",
  "species": "unknown",
- "condition_summary": "The image is an illustration or graphic of an animal rather than a photograph.",
+ "condition_summary": "No real animal is present in the image, as it is a digital drawing.",
  "visible_signs": [],
  "severity": "none",
  "visible_findings": [],
@@ -26,6 +26,6 @@
  "species_confidence": 1,
  "tier_confidence": 1,
  "needs_human_review": false,
- "photo_matches_description": false,
+ "photo_matches_description": true,
  "first_aid_card_id": "generic_watch"
 }

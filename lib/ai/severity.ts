@@ -28,6 +28,8 @@ export function severityFloor(f: SeverityFacts): { floor: Urgency; why: string |
   if (f.bleeding) return { floor: "HIGH", why: "bleeding" };
   if (f.emaciated) return { floor: "WATCH", why: "emaciated" };
   if (f.severity === "moderate") return { floor: "WATCH", why: "moderate injury or condition" };
+  // Mild (a minor wound, a skin problem, ticks, limping but mobile) is WATCH in the tier definitions, never LOW.
+  if (f.severity === "mild" || f.visible_findings.length > 0) return { floor: "WATCH", why: "visible injury or condition" };
   return { floor: "LOW", why: null };
 }
 

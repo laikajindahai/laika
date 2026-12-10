@@ -17,6 +17,14 @@ const REAL = {
   "dog-in-surgery": "File:VMCE treats injured MWD (4651108).jpg",
   "dead-on-road": "File:DOG LIES DEAD ON MAJOR TRUCKING ROAD, ROUTE 101 - NARA - 542954.jpg",
   "two-animals": "File:Two puppies playing together one standing over the other at golden hour in Don Det Laos.jpg",
+  "dog-skin-patch": "File:Street Dog 110.jpg",
+  "dog-mange": "File:Street dog-Gianyar Bali-2009.jpeg",
+  "dog-bite-stapled": "File:Dog bite stapled.jpg",
+  "dog-emaciated": "File:Dog from Kanthalloor 6385.JPG",
+  "bird-injured-leg": "File:Pigeon with injured leg 001.jpg",
+  "cow-injured": "File:An injured cow.jpg",
+  "snake-indoor": "File:A Common bronzeback treesnake (Dendrelaphis tristis) inside a house 03.jpg",
+  "selfie": "File:Michał Frąckowiak - Selfie 1.jpg",
 };
 async function commons(title) {
   const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&titles=${encodeURIComponent(title)}&prop=imageinfo&iiprop=url|mime&iiurlwidth=900`;

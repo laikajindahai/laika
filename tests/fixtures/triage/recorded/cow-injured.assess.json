@@ -1,0 +1,49 @@
+{
+ "animal_present": "yes",
+ "rejection_code": null,
+ "species": "cow",
+ "condition_summary": "An adult cow standing outdoors with prominent ribs and one deformed or broken horn pointing upwards.",
+ "visible_signs": [
+  "Prominent ribs and spine",
+  "Abnormal horn shape on the left side"
+ ],
+ "severity": "moderate",
+ "visible_findings": [
+  {
+   "finding": "Prominent ribs",
+   "body_part": "torso",
+   "severity": "moderate"
+  },
+  {
+   "finding": "Deformed horn",
+   "body_part": "head",
+   "severity": "mild"
+  }
+ ],
+ "urgency": "WATCH",
+ "urgency_reasons": [
+  "Signs of being underweight"
+ ],
+ "care_level": "veterinary_clinic",
+ "required_capabilities": [
+  "large_animal"
+ ],
+ "act_within_hours": 48,
+ "red_flags": [],
+ "count": 1,
+ "age_class": "adult",
+ "size_class": "large",
+ "image_quality": "good",
+ "is_screenshot": false,
+ "bleeding": false,
+ "unable_to_stand": false,
+ "breathing_difficulty": false,
+ "emaciated": true,
+ "safety_flag": "none",
+ "confidence": 0.95,
+ "species_confidence": 0.99,
+ "tier_confidence": 0.9,
+ "needs_human_review": false,
+ "photo_matches_description": true,
+ "first_aid_card_id": "generic_watch"
+}

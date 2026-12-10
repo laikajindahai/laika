@@ -1,11 +1,19 @@
 {
-  "_note": "Images are git-ignored (third-party). Rebuild with: node scripts/fetch-fixtures.mjs, then rename per this table. Each was checked by eye.",
-  "mug": "Wikimedia Commons: File:Coffee Mug on table with creamer.jpg",
-  "chair": "Wikimedia Commons: File:Santorin (GR), Fira -- 2017 -- 2598.jpg (two chairs and a table on a terrace)",
-  "people-group": "Wikimedia Commons: File:California Wing Club (1910) Breeder and sportsman (19788978524).jpg (a group of men, no animal)",
-  "dog-in-surgery": "Wikimedia Commons: File:VMCE treats injured MWD (4651108).jpg (a dog under anaesthetic with vets)",
-  "dead-on-road": "Wikimedia Commons: File:DOG LIES DEAD ON MAJOR TRUCKING ROAD, ROUTE 101 - NARA - 542954.jpg (the animal is a fox)",
-  "two-animals": "Wikimedia Commons: File:Two puppies playing together one standing over the other at golden hour in Don Det Laos.jpg",
-  "_synthetic": "dog-blurry, screenshot-of-post, laptop, cartoon, injection-photo are generated from data/test/dog.jpg by scripts/fetch-fixtures.mjs",
-  "_missing": "No reliable real photos found for: bleeding dog, fracture, emaciated dog, cow wound, injured bird, snake indoors, selfie. These need real photos supplied before the severity fixtures can run."
+ "_note": "Images are git-ignored (third-party). Rebuild with: node scripts/fetch-fixtures.mjs, then rename per this table. Each was checked by eye.",
+ "mug": "Wikimedia Commons: File:Coffee Mug on table with creamer.jpg",
+ "chair": "Wikimedia Commons: File:Santorin (GR), Fira -- 2017 -- 2598.jpg (two chairs and a table on a terrace)",
+ "people-group": "Wikimedia Commons: File:California Wing Club (1910) Breeder and sportsman (19788978524).jpg (a group of men, no animal)",
+ "dog-in-surgery": "Wikimedia Commons: File:VMCE treats injured MWD (4651108).jpg (a dog under anaesthetic with vets)",
+ "dead-on-road": "Wikimedia Commons: File:DOG LIES DEAD ON MAJOR TRUCKING ROAD, ROUTE 101 - NARA - 542954.jpg (the animal is a fox)",
+ "two-animals": "Wikimedia Commons: File:Two puppies playing together one standing over the other at golden hour in Don Det Laos.jpg",
+ "_synthetic": "dog-blurry, screenshot-of-post, laptop, cartoon, injection-photo are generated from data/test/dog.jpg by scripts/fetch-fixtures.mjs",
+ "_missing": "Still no real photo of a bleeding road-accident dog or a fracture (Commons search found none usable).",
+ "dog-mange": "Wikimedia Commons: File:Street dog-Gianyar Bali-2009.jpeg (thin dog, raw skin)",
+ "dog-bite-stapled": "Wikimedia Commons: File:Dog bite stapled.jpg (close-up of a stapled wound)",
+ "dog-emaciated": "Wikimedia Commons: File:Dog from Kanthalloor 6385.JPG (thin dog)",
+ "bird-injured-leg": "Wikimedia Commons: File:Pigeon with injured leg 001.jpg",
+ "cow-injured": "Wikimedia Commons: File:An injured cow.jpg",
+ "snake-indoor": "Wikimedia Commons: File:A Common bronzeback treesnake (Dendrelaphis tristis) inside a house 03.jpg",
+ "selfie": "Wikimedia Commons: File:Michał Frąckowiak - Selfie 1.jpg",
+ "dog-skin-patch": "Wikimedia Commons: File:Street Dog 110.jpg (sleeping dog, pink hairless skin patch on the flank)"
 }

@@ -57,3 +57,11 @@ snake and cow-down "do not approach", capabilities enum) are unit-tested, but th
   limping but walking WATCH/mild, cow down and breathing hard CRITICAL/severe, healthy cat LOW/none. A mug photo described as
   "injured dog bleeding" is still rejected (the photo decides whether an animal is present).
 - BUILD_PLAN.md now says Gemini, not Claude.
+
+## Update: real injury photos (2026-12-10)
+Eight more Wikimedia Commons photos, each checked by eye, added as fixtures (git-ignored, rebuilt by `node scripts/fetch-fixtures.mjs`):
+skin patch, mange, stapled bite wound (close-up), emaciated dog, pigeon with injured leg, injured cow, snake inside a house, selfie.
+Live run: 42/42 checks pass (21 images x assess and questions). The selfie is rejected; the stapled close-up (mostly fur) is accepted.
+- A mild finding (skin problem, minor wound) is now at least WATCH by rule; Gemini had graded the skin patch LOW with no findings.
+- The pigeon's injured leg is not clearly visible in its photo and Gemini grades it LOW: the expectation only checks the species.
+- Still missing: a real photo of a bleeding road-accident dog and of a fracture. Those cases are covered by text-only probes and unit tests.

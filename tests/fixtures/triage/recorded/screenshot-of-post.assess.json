@@ -2,21 +2,21 @@
  "animal_present": "yes",
  "rejection_code": null,
  "species": "dog",
- "condition_summary": "A black adult dog appears to be wearing sunglasses on its head and has its tongue out, appearing alert and healthy.",
+ "condition_summary": "A black adult dog appears to be wearing sunglasses on its head and has its tongue out, appearing otherwise alert and healthy.",
  "visible_signs": [
-  "Wearing sunglasses",
+  "Wearing sunglasses on head",
   "Panting with tongue out",
-  "Wearing a collar with a tag"
+  "Wearing a collar with a red tag"
  ],
  "severity": "none",
  "visible_findings": [],
  "urgency": "LOW",
  "urgency_reasons": [
-  "The animal appears healthy and active with no visible signs of injury or distress."
+  "Animal appears healthy and active with no visible signs of injury or illness"
  ],
- "care_level": "other",
+ "care_level": "first_aid_and_shelter",
  "required_capabilities": [],
- "act_within_hours": 168,
+ "act_within_hours": 72,
  "red_flags": [],
  "count": 1,
  "age_class": "adult",
@@ -28,9 +28,9 @@
  "breathing_difficulty": false,
  "emaciated": false,
  "safety_flag": "none",
- "confidence": 1,
- "species_confidence": 1,
- "tier_confidence": 1,
+ "confidence": 0.95,
+ "species_confidence": 0.99,
+ "tier_confidence": 0.95,
  "needs_human_review": true,
  "photo_matches_description": true,
  "first_aid_card_id": "dog_watch"

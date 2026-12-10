@@ -2,22 +2,19 @@
  "animal_present": "yes",
  "rejection_code": null,
  "species": "cat",
- "condition_summary": "An adult cat appears to be sitting next to gaming equipment and a television screen.",
- "visible_signs": [
-  "cat sitting upright",
-  "alert posture"
- ],
+ "condition_summary": "An adult cat appears seated on a wooden floor next to a television setup.",
+ "visible_signs": [],
  "severity": "none",
  "visible_findings": [],
  "urgency": "LOW",
  "urgency_reasons": [],
- "care_level": "first_aid_and_shelter",
+ "care_level": "other",
  "required_capabilities": [],
- "act_within_hours": 72,
+ "act_within_hours": 168,
  "red_flags": [],
  "count": 1,
  "age_class": "adult",
- "size_class": "medium",
+ "size_class": "small",
  "image_quality": "good",
  "is_screenshot": false,
  "bleeding": false,
@@ -30,5 +27,5 @@
  "tier_confidence": 1,
  "needs_human_review": false,
  "photo_matches_description": true,
- "first_aid_card_id": "cat_injured"
+ "first_aid_card_id": "generic_watch"
 }

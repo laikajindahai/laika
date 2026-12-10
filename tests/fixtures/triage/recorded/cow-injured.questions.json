@@ -1,0 +1,20 @@
+{
+ "animal_present": "yes",
+ "rejection_code": null,
+ "urgency_estimate": "WATCH",
+ "observations": {
+  "species_guess": "cow",
+  "visible_condition": "The cow appears to be standing outdoors with an asymmetrical horn configuration and rib bones appearing visible under the skin.",
+  "confidence": 0.95
+ },
+ "questions": [
+  {
+   "id": "location_status",
+   "text": "Is the cow still at this exact location?",
+   "type": "yes_no",
+   "why": "Determines whether rescue volunteers should search the area.",
+   "priority": 1,
+   "required": true
+  }
+ ]
+}

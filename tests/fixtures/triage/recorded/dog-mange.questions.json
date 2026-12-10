@@ -1,0 +1,28 @@
+{
+ "animal_present": "yes",
+ "rejection_code": null,
+ "urgency_estimate": "HIGH",
+ "observations": {
+  "species_guess": "dog",
+  "visible_condition": "The dog appears to be extremely emaciated with severe skin disease, widespread hair loss, thickened skin crusts, and an open sore on its shoulder area.",
+  "confidence": 1
+ },
+ "questions": [
+  {
+   "id": "location_status",
+   "text": "Is the dog still at this exact spot?",
+   "type": "yes_no",
+   "why": "Determines if rescuers should search the immediate area.",
+   "priority": 1,
+   "required": true
+  },
+  {
+   "id": "animal_movement",
+   "text": "Can the dog walk or move away if approached?",
+   "type": "yes_no",
+   "why": "Changes how quickly rescue equipment needs to be prepared.",
+   "priority": 2,
+   "required": true
+  }
+ ]
+}

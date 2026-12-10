@@ -1,0 +1,20 @@
+{
+ "animal_present": "yes",
+ "rejection_code": null,
+ "urgency_estimate": "HIGH",
+ "observations": {
+  "species_guess": "dog",
+  "visible_condition": "The dog appears to be very thin with visible ribs, standing outside a wooden enclosure while tethered with a chain.",
+  "confidence": 0.99
+ },
+ "questions": [
+  {
+   "id": "safe_approach",
+   "text": "Can a rescuer approach the dog safely without aggression?",
+   "type": "yes_no",
+   "why": "Determines how rescue personnel should approach.",
+   "priority": 2,
+   "required": true
+  }
+ ]
+}

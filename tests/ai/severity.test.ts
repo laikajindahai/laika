@@ -17,6 +17,8 @@ describe("severity floor", () => {
   it("emaciated or moderate is at least WATCH; healthy is LOW", () => {
     expect(severityFloor(facts({ emaciated: true })).floor).toBe("WATCH");
     expect(severityFloor(facts({ severity: "moderate" })).floor).toBe("WATCH");
+    expect(severityFloor(facts({ severity: "mild" })).floor).toBe("WATCH");
+    expect(severityFloor(facts({ visible_findings: [{ severity: "mild" }] })).floor).toBe("WATCH");
     expect(severityFloor(facts()).floor).toBe("LOW");
   });
   it("a rejected photo has no floor", () => expect(severityFloor(facts({ animal_present: "no", breathing_difficulty: true })).floor).toBe("LOW"));

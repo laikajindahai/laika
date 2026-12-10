@@ -1,0 +1,28 @@
+{
+ "animal_present": "yes",
+ "rejection_code": null,
+ "urgency_estimate": "HIGH",
+ "observations": {
+  "species_guess": "dog",
+  "visible_condition": "There appears to be brown fur and a wound closed with metal surgical staples.",
+  "confidence": 0.8
+ },
+ "questions": [
+  {
+   "id": "location",
+   "text": "What is the exact location of the animal?",
+   "type": "text",
+   "why": "Determines dispatch location.",
+   "priority": 1,
+   "required": true
+  },
+  {
+   "id": "present",
+   "text": "Is the animal still at this location?",
+   "type": "yes_no",
+   "why": "Checks if the animal is still there.",
+   "priority": 1,
+   "required": true
+  }
+ ]
+}

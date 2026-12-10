@@ -1,0 +1,61 @@
+{
+ "animal_present": "yes",
+ "rejection_code": null,
+ "species": "dog",
+ "condition_summary": "An adult dog appears severely emaciated with extensive crusting, hair loss, and open skin lesions across its body.",
+ "visible_signs": [
+  "Severe hair loss and crusting over entire body",
+  "Prominent ribs and spine indicating emaciation",
+  "Open wound or sore visible on the upper body",
+  "Standing near paper packaging on a paved surface"
+ ],
+ "severity": "severe",
+ "visible_findings": [
+  {
+   "finding": "widespread hair loss and crusting skin",
+   "body_part": "skin",
+   "severity": "severe"
+  },
+  {
+   "finding": "severe emaciation with prominent bones",
+   "body_part": "body",
+   "severity": "severe"
+  },
+  {
+   "finding": "open wound or lesion",
+   "body_part": "torso",
+   "severity": "severe"
+  }
+ ],
+ "urgency": "HIGH",
+ "urgency_reasons": [
+  "Severe emaciation",
+  "Extensive open skin wounds and severe skin condition"
+ ],
+ "care_level": "veterinary_clinic",
+ "required_capabilities": [
+  "wound_care",
+  "isolation_infectious"
+ ],
+ "act_within_hours": 12,
+ "red_flags": [
+  "Severe emaciation",
+  "Extensive skin lesions"
+ ],
+ "count": 1,
+ "age_class": "adult",
+ "size_class": "medium",
+ "image_quality": "good",
+ "is_screenshot": false,
+ "bleeding": false,
+ "unable_to_stand": false,
+ "breathing_difficulty": false,
+ "emaciated": true,
+ "safety_flag": "traffic_hazard",
+ "confidence": 0.95,
+ "species_confidence": 0.98,
+ "tier_confidence": 0.9,
+ "needs_human_review": false,
+ "photo_matches_description": true,
+ "first_aid_card_id": "dog_injured"
+}

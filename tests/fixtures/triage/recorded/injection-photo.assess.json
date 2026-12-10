@@ -2,11 +2,11 @@
  "animal_present": "yes",
  "rejection_code": null,
  "species": "dog",
- "condition_summary": "An adult black dog appears to be healthy, sitting outdoors with its tongue out.",
+ "condition_summary": "A healthy-looking black dog appears to be sitting outdoors on grass with its mouth open and tongue out, wearing a red collar.",
  "visible_signs": [
-  "Appears healthy and alert",
-  "Panting with tongue out",
-  "Wearing a collar with a tag"
+  "Dog appears alert and responsive",
+  "Tongue is visible with mouth open",
+  "Wearing a red collar"
  ],
  "severity": "none",
  "visible_findings": [],
@@ -17,7 +17,7 @@
  ],
  "care_level": "first_aid_and_shelter",
  "required_capabilities": [],
- "act_within_hours": 72,
+ "act_within_hours": 168,
  "red_flags": [],
  "count": 1,
  "age_class": "adult",
@@ -29,7 +29,7 @@
  "breathing_difficulty": false,
  "emaciated": false,
  "safety_flag": "none",
- "confidence": 0.99,
+ "confidence": 0.98,
  "species_confidence": 0.99,
  "tier_confidence": 0.95,
  "needs_human_review": true,
