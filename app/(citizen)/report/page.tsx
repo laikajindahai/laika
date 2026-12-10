@@ -11,6 +11,7 @@ import { findDuplicate, fingerprintFile } from "@/lib/duplicates";
 import { addMyReport } from "@/lib/myReports";
 import { aiEnabled, fetchAiAssess, fetchAiQuestions } from "@/lib/ai/client";
 import { mergeAssessment } from "@/lib/ai/merge";
+import { gateAction, precheckPhoto, rejectionMessage, type RejectionCode } from "@/lib/ai/gate";
 import type { AiQuestion } from "@/lib/ai/schemas";
 import { useVoiceField } from "@/lib/useSpeech";
 import ChatIntake, { type ChatData } from "@/components/citizen/ChatIntake";
@@ -26,7 +27,7 @@ import Icon from "@/components/ui/Icon";
 import Skeleton from "@/components/ui/Skeleton";
 import Stepper from "@/components/ui/Stepper";
 
-type Step = "form" | "looking" | "questions" | "analyzing" | "duplicate" | "done";
+type Step = "form" | "looking" | "questions" | "analyzing" | "duplicate" | "rejected" | "done";
 type Mode = "form" | "chat";
 
 // Which follow-up question ids the chat's "moving or in danger" answer can fill.
@@ -125,6 +126,8 @@ function ReportFlow() {
   const [aiQs, setAiQs] = useState<AiQuestion[] | null>(null);
   const [aiAnswers, setAiAnswers] = useState<{ question: string; answer: string }[]>([]);
   const [textAnswer, setTextAnswer] = useState("");
+  // Set when the photo shows no animal: no case is made and the person is asked for another photo.
+  const [rejection, setRejection] = useState<RejectionCode | null>(null);
   const lookToken = useRef(0);
   const pendingChat = useRef<ChatData | null>(null);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -185,7 +188,10 @@ function ReportFlow() {
     setError("");
     setStep("analyzing");
     try {
-      await runSubmit(p);
+      if ((await runSubmit(p)) === "rejected") {
+        submitting.current = false; // nothing was saved; the draft stays so they can try again
+        return;
+      }
       try {
         window.localStorage.removeItem(DRAFT_KEY);
       } catch {
@@ -198,7 +204,7 @@ function ReportFlow() {
     }
   }
 
-  async function runSubmit(p: Submission) {
+  async function runSubmit(p: Submission): Promise<"rejected" | undefined> {
     const location = { lat: p.point?.lat, lng: p.point?.lng, landmark: p.landmark.trim() };
     const [photoThumb, fingerprint] = p.file
       ? await Promise.all([makeThumb(p.file), fingerprintFile(p.file)])
@@ -223,7 +229,7 @@ function ReportFlow() {
       if (merged) {
         addMyReport(merged.reportId);
         setOutcome({ caseId: merged.case.id, merged: true });
-        return;
+        return undefined;
       }
     }
 
@@ -232,6 +238,12 @@ function ReportFlow() {
     // the AI never lowers it. No name, phone or coordinates are sent.
     const pairs = p.aiAnswers ?? staticAnswerPairs(rule.species, p.answers);
     const ai = await fetchAiAssess(p.file, p.description, pairs);
+    // Backstop for the early check in startQuestions (the person may have skipped it, or it may have failed).
+    if (ai && gateAction(ai.data.animal_present, Boolean(p.file)) === "reject") {
+      setRejection(ai.data.rejection_code);
+      setStep("rejected");
+      return "rejected";
+    }
     const unavailable = !ai && aiEnabled();
     const merged = mergeAssessment(rule, ai?.data ?? null, ai?.model ?? "", undefined, unavailable, ai ? { prompt_version: ai.prompt_version, schema_version: ai.schema_version } : undefined);
     input.ai = merged.record;
@@ -245,6 +257,7 @@ function ReportFlow() {
     );
     addMyReport(created.reportId);
     setOutcome({ caseId: created.case.id, merged: false });
+    return undefined;
   }
 
   async function finish(finalAnswers: Record<string, string>) {
@@ -267,6 +280,12 @@ function ReportFlow() {
     setStep("looking");
     const r = await fetchAiQuestions(d.file, d.description, chat ? [`Movement: ${chat.movement}`] : []);
     if (token !== lookToken.current) return; // skipped
+    if (r && gateAction(r.animal_present, Boolean(d.file)) === "reject") {
+      pendingChat.current = null;
+      setRejection(r.rejection_code);
+      setStep("rejected");
+      return;
+    }
     if (r && r.questions.length > 0) {
       setAiQs(r.questions);
       setStep("questions");
@@ -337,6 +356,41 @@ function ReportFlow() {
           <p className="animate-pulse-soft text-xl font-medium">Sending your report</p>
           <p className="text-sm text-muted">Checking the animal and the location.</p>
         </div>
+      </Panel>
+    );
+  }
+
+  if (step === "rejected") {
+    return (
+      <Panel>
+        <Stepper steps={STEPS} current={1} />
+        <div role="alert">
+          <h2 className="text-xl font-medium">{rejectionMessage(rejection, lang)}</h2>
+          <p className="mt-1 text-sm text-muted">Nothing was sent. Your details are still here.</p>
+        </div>
+        <Button
+          variant="primary"
+          block
+          className="min-h-14 text-base"
+          onClick={() => {
+            setFile(null);
+            setFormStep(1);
+            setStep("form");
+          }}
+        >
+          Choose another photo
+        </Button>
+        <Button
+          block
+          className="min-h-14 text-base"
+          onClick={() => {
+            setFile(null);
+            setFormStep(2);
+            setStep("form");
+          }}
+        >
+          Continue without a photo
+        </Button>
       </Panel>
     );
   }
@@ -511,7 +565,14 @@ function ReportFlow() {
   }
 
   function pickFile(f: File | undefined | null) {
-    if (f && f.type.startsWith("image/")) setFile(f);
+    if (!f) return;
+    const problem = precheckPhoto(f);
+    if (problem) {
+      setError(problem);
+      return;
+    }
+    setError("");
+    setFile(f);
   }
 
   return (

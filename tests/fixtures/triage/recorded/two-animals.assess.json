@@ -1,0 +1,20 @@
+{
+ "animal_present": "yes",
+ "rejection_code": null,
+ "species": "dog",
+ "condition_summary": "Two puppies appear to be playing or interacting actively on the ground.",
+ "visible_signs": [
+  "two puppies playing",
+  "puppies appear alert and active"
+ ],
+ "urgency": "LOW",
+ "urgency_reasons": [
+  "puppies appear healthy and active"
+ ],
+ "care_level": "first_aid_and_shelter",
+ "required_capabilities": [],
+ "confidence": 0.95,
+ "needs_human_review": false,
+ "photo_matches_description": true,
+ "first_aid_card_id": "dog_watch"
+}

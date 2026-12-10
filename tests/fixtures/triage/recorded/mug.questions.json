@@ -1,0 +1,10 @@
+{
+ "animal_present": "no",
+ "rejection_code": "not_an_animal",
+ "observations": {
+  "species_guess": "unknown",
+  "visible_condition": "No animal is visible in the photo; only a coffee mug and a creamer container appear on a table.",
+  "confidence": 1
+ },
+ "questions": []
+}

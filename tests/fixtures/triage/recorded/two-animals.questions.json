@@ -1,0 +1,29 @@
+{
+ "animal_present": "yes",
+ "rejection_code": null,
+ "observations": {
+  "species_guess": "dog",
+  "visible_condition": "Two small dogs appear to be playing outdoors on dry grass.",
+  "confidence": 1
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "text": "Are these dogs injured in any way?",
+   "type": "yes_no",
+   "why": "To check if any of the puppies need medical attention."
+  },
+  {
+   "id": "q2",
+   "text": "Are these puppies alone or do they have an adult dog or owner nearby?",
+   "type": "yes_no",
+   "why": "To determine their dependency status."
+  },
+  {
+   "id": "q3",
+   "text": "Are they in a safe location away from fast traffic?",
+   "type": "yes_no",
+   "why": "To assess immediate environmental hazards."
+  }
+ ]
+}

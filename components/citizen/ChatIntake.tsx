@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useVoiceField } from "@/lib/useSpeech";
+import { precheckPhoto } from "@/lib/ai/gate";
 import { Camera, Send } from "lucide-react";
 import DemoBadge from "@/components/DemoBadge";
 import Button from "@/components/ui/Button";
@@ -198,7 +199,11 @@ export default function ChatIntake({
           <label className="flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed border-line-strong bg-surface p-4 text-center text-sm transition-colors duration-150 hover:border-muted has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-fg">
             <Icon as={Camera} />
             {file ? file.name : "Add a photo (optional)"}
-            <input type="file" accept="image/*" capture="environment" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+            <input type="file" accept="image/*" capture="environment" className="sr-only" onChange={(e) => {
+                const f = e.target.files?.[0] ?? null;
+                if (f && precheckPhoto(f)) return; // not an image, or too large: ignored before any model call
+                setFile(f);
+              }} />
           </label>
           <Button type="button" variant="primary" onClick={submit} block className="min-h-14 text-base">
             Submit report

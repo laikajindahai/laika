@@ -36,7 +36,7 @@ interface CallOptions<T> {
   out: z.ZodType<T>; // the one schema: it is sent to Gemini (as JSON Schema) and used to check the reply
 }
 
-type CallResult<T> = { ok: true; data: T; model: string; prompt_version: string; schema_version: string } | { ok: false; reason: string };
+type CallResult<T> = { ok: true; data: T; model: string; prompt_version: string; schema_version: string } | { ok: false; reason: string; detail?: string };
 
 function statusOf(e: unknown): number | undefined {
   const s = (e as { status?: unknown })?.status;
@@ -59,6 +59,7 @@ export async function callGemini<T>(opts: CallOptions<T>): Promise<CallResult<T>
   const imageBytes = opts.photo ? base64Bytes(opts.photo.data) : 0;
 
   for (let attempt = 0; attempt < 2; attempt++) {
+    const t0 = Date.now();
     try {
       const res = await ai.models.generateContent({
         model,
@@ -73,11 +74,11 @@ export async function callGemini<T>(opts: CallOptions<T>): Promise<CallResult<T>
       });
       const text = res.text;
       const cand = res.candidates?.[0];
-      const base = `[gemini${opts.label ? `:${opts.label}` : ""}] model=${model} image_bytes=${imageBytes} mime=${opts.photo?.mime ?? "none"} http=200 finish=${cand?.finishReason ?? "none"} block=${res.promptFeedback?.blockReason ?? "none"}`;
+      const base = `[gemini${opts.label ? `:${opts.label}` : ""}] model=${model} image_bytes=${imageBytes} mime=${opts.photo?.mime ?? "none"} http=200 ms=${Date.now() - t0} tokens_in=${res.usageMetadata?.promptTokenCount ?? "?"} tokens_out=${res.usageMetadata?.candidatesTokenCount ?? "?"} finish=${cand?.finishReason ?? "none"} block=${res.promptFeedback?.blockReason ?? "none"}`;
       // Never the image data or the reply text: only the model, sizes, status codes and failing field names.
       const parsed = parseReply(text, opts.out);
       console.info(`${base} prompt=${opts.promptVersion} zod=${parsed.ok ? "ok" : `${parsed.detail}`}`);
-      if (!parsed.ok) return { ok: false, reason: parsed.reason };
+      if (!parsed.ok) return { ok: false, reason: parsed.reason, detail: parsed.detail }; // field names only, never values
       return { ok: true, data: parsed.data, model, prompt_version: opts.promptVersion, schema_version: schemaVersion(opts.out) };
     } catch (e) {
       if (deadline.aborted) return { ok: false, reason: "timeout" };

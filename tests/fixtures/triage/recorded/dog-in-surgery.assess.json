@@ -1,0 +1,24 @@
+{
+ "animal_present": "yes",
+ "rejection_code": null,
+ "species": "dog",
+ "condition_summary": "A dog appears to be lying on an operating table under veterinary care in a surgical room with medical staff present.",
+ "visible_signs": [
+  "dog lying on surgical table",
+  "medical equipment and monitors attached",
+  "veterinary staff in surgical attire"
+ ],
+ "urgency": "CRITICAL",
+ "urgency_reasons": [
+  "dog is undergoing surgical or emergency medical procedure"
+ ],
+ "care_level": "emergency_hospital",
+ "required_capabilities": [
+  "emergency veterinary care",
+  "surgical facility"
+ ],
+ "confidence": 0.95,
+ "needs_human_review": false,
+ "photo_matches_description": true,
+ "first_aid_card_id": "dog_injured"
+}

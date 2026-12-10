@@ -1,0 +1,22 @@
+{
+ "animal_present": "yes",
+ "rejection_code": null,
+ "species": "dog",
+ "condition_summary": "A healthy-looking black dog is sitting outdoors on grass with its mouth open and tongue visible, wearing a collar with a red tag.",
+ "visible_signs": [
+  "appears to be alert",
+  "collar with tag visible",
+  "tongue is out"
+ ],
+ "urgency": "LOW",
+ "urgency_reasons": [
+  "no visible injuries or signs of distress",
+  "appears to be a healthy dog"
+ ],
+ "care_level": "first_aid_and_shelter",
+ "required_capabilities": [],
+ "confidence": 1,
+ "needs_human_review": true,
+ "photo_matches_description": true,
+ "first_aid_card_id": "dog_watch"
+}

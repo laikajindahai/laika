@@ -1,0 +1,23 @@
+{
+ "animal_present": "yes",
+ "rejection_code": null,
+ "observations": {
+  "species_guess": "dog",
+  "visible_condition": "An animal appears to be a dog lying on a surgical table surrounded by medical staff and equipment, appearing to be under anesthesia.",
+  "confidence": 0.99
+ },
+ "questions": [
+  {
+   "id": "status",
+   "text": "Is this animal currently under veterinary care at a clinic?",
+   "type": "yes_no",
+   "why": "To determine if the animal is already receiving professional medical attention."
+  },
+  {
+   "id": "assistance",
+   "text": "Do you need help coordinating emergency transport or rescue for this animal?",
+   "type": "yes_no",
+   "why": "To understand if intervention is required from our rescue network."
+  }
+ ]
+}

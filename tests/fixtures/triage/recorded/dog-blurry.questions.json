@@ -1,0 +1,29 @@
+{
+ "animal_present": "yes",
+ "rejection_code": null,
+ "observations": {
+  "species_guess": "dog",
+  "visible_condition": "The animal appears to be a dark-coated dog with its mouth open, but the image is very blurry.",
+  "confidence": 0.8
+ },
+ "questions": [
+  {
+   "id": "injury_status",
+   "text": "Does the dog appear to have any visible injuries?",
+   "type": "yes_no",
+   "why": "To determine if the dog needs urgent medical attention."
+  },
+  {
+   "id": "mobility",
+   "text": "Is the dog able to stand and walk normally?",
+   "type": "yes_no",
+   "why": "To assess the animal's physical mobility."
+  },
+  {
+   "id": "location_safety",
+   "text": "Is the dog currently in a safe location away from traffic?",
+   "type": "yes_no",
+   "why": "To gauge immediate safety risks."
+  }
+ ]
+}

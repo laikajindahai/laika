@@ -1,0 +1,24 @@
+{
+ "animal_present": "yes",
+ "rejection_code": null,
+ "species": "dog",
+ "condition_summary": "A black dog wearing sunglasses is visible outdoors with its tongue out, appearing alert.",
+ "visible_signs": [
+  "dog wearing sunglasses",
+  "panting with tongue out",
+  "wearing a collar with tags"
+ ],
+ "urgency": "WATCH",
+ "urgency_reasons": [
+  "Dog appears alert and in stable condition",
+  "No visible injuries or distress"
+ ],
+ "care_level": "first_aid_and_shelter",
+ "required_capabilities": [
+  "general support"
+ ],
+ "confidence": 0.9,
+ "needs_human_review": true,
+ "photo_matches_description": true,
+ "first_aid_card_id": "dog_watch"
+}

@@ -29,5 +29,5 @@ export function parseReply<T>(text: string | undefined, out: z.ZodType<T>): Pars
     return { ok: false, reason: "invalid_reply", detail: "reply is not JSON" };
   }
   const r = out.safeParse(json);
-  return r.success ? { ok: true, data: r.data } : { ok: false, reason: "invalid_reply", detail: `FAILED at ${r.error.issues.map((i) => i.path.join(".")).join(",")}` };
+  return r.success ? { ok: true, data: r.data } : { ok: false, reason: "invalid_reply", detail: `FAILED at ${r.error.issues.map((i) => (i.path.join(".") || "(object)") + (i.code === "custom" ? `: ${i.message}` : "")).join(",")}` };
 }

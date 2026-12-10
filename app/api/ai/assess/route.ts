@@ -14,6 +14,8 @@ export async function POST(request: Request) {
       out: AssessOut,
       promptVersion: PROMPT_VERSION.assess,
     });
+    // Rejections are counted by code, so a model that starts rejecting real animals shows up in the logs.
+    if (res.ok && res.data.animal_present !== "yes") console.info(`[ai:gate] route=assess animal_present=${res.data.animal_present} code=${res.data.rejection_code ?? "none"}`);
     return Response.json(res, { status: 200 });
   });
 }

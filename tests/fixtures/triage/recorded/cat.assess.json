@@ -1,0 +1,20 @@
+{
+ "animal_present": "yes",
+ "rejection_code": null,
+ "species": "cat",
+ "condition_summary": "An orange cat appears to be sitting next to a television and video game console.",
+ "visible_signs": [
+  "appears to be alert",
+  "appears to be sitting"
+ ],
+ "urgency": "LOW",
+ "urgency_reasons": [
+  "appears healthy and normal with no visible injuries"
+ ],
+ "care_level": "first_aid_and_shelter",
+ "required_capabilities": [],
+ "confidence": 1,
+ "needs_human_review": false,
+ "photo_matches_description": true,
+ "first_aid_card_id": "generic_watch"
+}

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ANIMAL_PRESENT, REJECTION_CODES } from "./gate";
 
 // Shapes shared by the AI routes and the browser. No secrets here.
 // Inputs are .strict(): a field the schema does not list (a name, a phone number, coordinates) is
@@ -67,7 +68,17 @@ export const AssessIn = z
   .strict();
 export type AssessInput = z.infer<typeof AssessIn>;
 
+// The gate: does the photo show an animal? Only "no" rejects (see gate.ts). With "no" the reply carries a
+// rejection code; otherwise no code. Questions are ignored on a rejection, and fewer than the usual
+// number is fine: the app then falls back to its own static questions.
+const gate = {
+  animal_present: z.enum(ANIMAL_PRESENT),
+  rejection_code: z.enum(REJECTION_CODES).nullable(),
+};
+const gateConsistent = (v: { animal_present: string; rejection_code: string | null }) => (v.animal_present === "no") === (v.rejection_code !== null);
+
 export const QuestionsOut = z.object({
+  ...gate,
   observations: z.object({
     species_guess: z.string().max(80),
     visible_condition: z.string().max(400),
@@ -83,13 +94,13 @@ export const QuestionsOut = z.object({
         why: z.string().max(200),
       }).strict(),
     )
-    .min(QUESTION_COUNT.min)
     .max(QUESTION_COUNT.max),
-}).strict();
+}).strict().refine(gateConsistent, { message: "rejection_code must be set exactly when animal_present is no" })
 export type AiQuestions = z.infer<typeof QuestionsOut>;
 export type AiQuestion = AiQuestions["questions"][number];
 
 export const AssessOut = z.object({
+  ...gate,
   species: z.enum(SPECIES),
   condition_summary: z.string().max(500),
   visible_signs: z.array(z.string().max(160)).max(8),
@@ -101,7 +112,7 @@ export const AssessOut = z.object({
   needs_human_review: z.boolean(),
   photo_matches_description: z.boolean(),
   first_aid_card_id: z.enum(FIRST_AID_CARD_IDS),
-}).strict();
+}).strict().refine(gateConsistent, { message: "rejection_code must be set exactly when animal_present is no" });
 export type AiAssessResult = z.infer<typeof AssessOut>;
 
 // What the case keeps: the advisory result plus which model said it and when.

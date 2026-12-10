@@ -3,7 +3,7 @@ import { jsonSchemaFor } from "../../lib/ai/jsonSchema";
 import { AssessOut, QuestionsOut, RankOut } from "../../lib/ai/schemas";
 
 const validAssess = {
-  species: "dog", condition_summary: "Appears to limp.", visible_signs: ["limp"], urgency: "HIGH",
+  animal_present: "yes", rejection_code: null, species: "dog", condition_summary: "Appears to limp.", visible_signs: ["limp"], urgency: "HIGH",
   urgency_reasons: ["limp"], care_level: "veterinary_clinic", required_capabilities: ["vet"], confidence: 0.8,
   needs_human_review: false, photo_matches_description: true, first_aid_card_id: "dog_injured",
 };
@@ -93,5 +93,26 @@ describe("prompts quote the schema, they do not retype it", () => {
   it("rank prompt quotes the weight limits", () => {
     expect(RANK_SYSTEM).toContain(`0 to ${WEIGHT_MAX}`);
     expect(RANK_SYSTEM).toContain(`at least ${DISTANCE_WEIGHT_MIN}`);
+  });
+});
+
+describe("gate fields", () => {
+  const rejected = { ...validAssess, animal_present: "no", rejection_code: "not_an_animal", species: "unknown", urgency: "LOW" };
+  it("a rejection needs a code and a code needs a rejection", () => {
+    expect(AssessOut.safeParse(rejected).success).toBe(true);
+    expect(AssessOut.safeParse({ ...rejected, rejection_code: null }).success).toBe(false);
+    expect(AssessOut.safeParse({ ...validAssess, rejection_code: "not_an_animal" }).success).toBe(false);
+  });
+  it("unsure carries no code", () => {
+    expect(AssessOut.safeParse({ ...validAssess, animal_present: "unsure" }).success).toBe(true);
+  });
+  const q = { id: "q1", text: "Can it walk?", type: "yes_no", why: "mobility" };
+  const obs = { species_guess: "dog", visible_condition: "appears to limp", confidence: 0.8 };
+  it("questions do not decide validity: any count is accepted, the gate rule is the only cross-check", () => {
+    const three = [q, { ...q, id: "q2" }, { ...q, id: "q3" }];
+    expect(QuestionsOut.safeParse({ animal_present: "yes", rejection_code: null, observations: obs, questions: three }).success).toBe(true);
+    expect(QuestionsOut.safeParse({ animal_present: "yes", rejection_code: null, observations: obs, questions: [] }).success).toBe(true);
+    expect(QuestionsOut.safeParse({ animal_present: "no", rejection_code: "not_an_animal", observations: obs, questions: three }).success).toBe(true);
+    expect(QuestionsOut.safeParse({ animal_present: "no", rejection_code: null, observations: obs, questions: [] }).success).toBe(false);
   });
 });

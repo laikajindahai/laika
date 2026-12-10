@@ -1,0 +1,10 @@
+{
+ "animal_present": "no",
+ "rejection_code": "person_only",
+ "observations": {
+  "species_guess": "unknown",
+  "visible_condition": "Only people are visible in the photo; no animal appears.",
+  "confidence": 1
+ },
+ "questions": []
+}

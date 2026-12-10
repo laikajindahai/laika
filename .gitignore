@@ -44,3 +44,6 @@ next-env.d.ts
 # hospital source data (the cleaned data/hospitals.json stays committed)
 /data/hospitals.csv
 /xx.csv
+
+# triage fixtures: third-party photos, rebuilt by scripts/fetch-fixtures.mjs
+tests/fixtures/triage/*.jpg

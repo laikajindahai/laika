@@ -1,0 +1,24 @@
+{
+ "animal_present": "yes",
+ "rejection_code": null,
+ "species": "dog",
+ "condition_summary": "A black dog appears to be present outdoors, with its mouth open, but the photo is very blurry and dark.",
+ "visible_signs": [
+  "appears to be a black dog",
+  "mouth open",
+  "blurry image"
+ ],
+ "urgency": "WATCH",
+ "urgency_reasons": [
+  "photo is blurry and unclear",
+  "no visible injuries or immediate danger noted"
+ ],
+ "care_level": "veterinary_clinic",
+ "required_capabilities": [
+  "visual assessment"
+ ],
+ "confidence": 0.5,
+ "needs_human_review": true,
+ "photo_matches_description": true,
+ "first_aid_card_id": "dog_watch"
+}

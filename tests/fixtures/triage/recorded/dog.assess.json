@@ -1,0 +1,22 @@
+{
+ "animal_present": "yes",
+ "rejection_code": null,
+ "species": "dog",
+ "condition_summary": "A black dog appears to be sitting outdoors on grass wearing sunglasses on its head.",
+ "visible_signs": [
+  "black coat",
+  "panting with tongue out",
+  "wearing sunglasses on head",
+  "wearing a collar with a tag"
+ ],
+ "urgency": "LOW",
+ "urgency_reasons": [
+  "The dog appears alert and healthy with no visible signs of injury or distress."
+ ],
+ "care_level": "first_aid_and_shelter",
+ "required_capabilities": [],
+ "confidence": 1,
+ "needs_human_review": false,
+ "photo_matches_description": true,
+ "first_aid_card_id": "dog_watch"
+}

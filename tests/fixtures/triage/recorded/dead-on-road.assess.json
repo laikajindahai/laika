@@ -1,0 +1,22 @@
+{
+ "animal_present": "yes",
+ "rejection_code": null,
+ "species": "other",
+ "condition_summary": "An animal appears to be deceased on a roadway.",
+ "visible_signs": [
+  "animal lying motionless on the road",
+  "appears to be deceased"
+ ],
+ "urgency": "LOW",
+ "urgency_reasons": [
+  "Animal appears to be deceased, requiring removal or disposal rather than emergency medical care."
+ ],
+ "care_level": "other",
+ "required_capabilities": [
+  "carcass removal"
+ ],
+ "confidence": 0.9,
+ "needs_human_review": false,
+ "photo_matches_description": true,
+ "first_aid_card_id": "dead_animal"
+}

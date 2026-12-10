@@ -1,0 +1,23 @@
+{
+ "animal_present": "yes",
+ "rejection_code": null,
+ "observations": {
+  "species_guess": "other",
+  "visible_condition": "An animal appears to be lying deceased on a road bridge, with visible dark fur and a long tail.",
+  "confidence": 0.95
+ },
+ "questions": [
+  {
+   "id": "exact_location",
+   "text": "Can you provide the exact landmark or location of this bridge?",
+   "type": "text",
+   "why": "To help a response team locate the animal quickly."
+  },
+  {
+   "id": "still_on_road",
+   "text": "Is the animal still lying in the active lane of traffic?",
+   "type": "yes_no",
+   "why": "To assess if there is an ongoing hazard for other vehicles."
+  }
+ ]
+}

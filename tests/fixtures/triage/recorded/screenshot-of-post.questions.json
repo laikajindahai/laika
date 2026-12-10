@@ -1,0 +1,35 @@
+{
+ "animal_present": "yes",
+ "rejection_code": null,
+ "observations": {
+  "species_guess": "dog",
+  "visible_condition": "The dog appears to be a black Labrador wearing sunglasses and a collar with a tag, sitting outdoors on grass with its tongue out.",
+  "confidence": 0.99
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "text": "Is the dog injured or bleeding anywhere?",
+   "type": "yes_no",
+   "why": "To check if the animal requires immediate medical attention."
+  },
+  {
+   "id": "q2",
+   "text": "Can the dog stand and walk normally?",
+   "type": "yes_no",
+   "why": "To assess mobility and potential internal injuries."
+  },
+  {
+   "id": "q3",
+   "text": "Is the dog friendly or showing any signs of aggression?",
+   "type": "yes_no",
+   "why": "To ensure safety during rescue handling."
+  },
+  {
+   "id": "q4",
+   "text": "Is the dog currently in a safe location away from traffic?",
+   "type": "yes_no",
+   "why": "To gauge the urgency of moving the animal from the bridge area."
+  }
+ ]
+}

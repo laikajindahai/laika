@@ -45,13 +45,18 @@ export function mergeAssessment(
   // Keep the reporter's note from the rule summary, but lead with what the AI saw.
   const note = rule.summary.match(/ Reporter note: ".*"$/)?.[0] ?? "";
   const summary = visible || rule.species !== "other" ? `${label}. ${ai.condition_summary}${note}` : `${label}.${note}`;
+  // "unsure" (dark, blurry, a screenshot of an animal) is never rejected: it is treated as at least HIGH and
+  // flagged for a person. A false HIGH costs time; a missed CRITICAL costs a life.
+  const unsure = ai.animal_present === "unsure";
+  const aiUrgency = unsure ? higherUrgency(ai.urgency, "HIGH") : ai.urgency;
+  const flagged: AiAssessResult = unsure ? { ...ai, urgency: aiUrgency, needs_human_review: true } : ai;
   return {
-    result: { ...rule, species, urgency: higherUrgency(rule.urgency, ai.urgency), firstAidScriptId, summary, speciesLabel },
-    record: { ...ai, model, at, ...versions },
+    result: { ...rule, species, urgency: higherUrgency(rule.urgency, aiUrgency), firstAidScriptId, summary, speciesLabel },
+    record: { ...flagged, model, at, ...versions },
   };
 }
 
 // A person confirms the triage when the AI is unsure, asks for review, or the rule-based triage is.
 export function aiNeedsConfirm(ai: AiAssessmentRecord | undefined): boolean {
-  return Boolean(ai && (ai.confidence < 0.6 || ai.needs_human_review || ai.species === "unknown"));
+  return Boolean(ai && (ai.confidence < 0.6 || ai.needs_human_review || ai.animal_present === "unsure" || ai.species === "unknown"));
 }
