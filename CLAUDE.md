@@ -56,3 +56,9 @@ Related safety rules:
 - **Supabase secrets:** `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` and `SUPABASE_PROJECT_REF` are in `.env.local`; never open or print that file. The service-role key is server-only (route handlers, server actions), never `NEXT_PUBLIC_` and never in client code. The CLI token and DB password come from the terminal env vars `SUPABASE_ACCESS_TOKEN` and `SUPABASE_DB_PASSWORD`; never write them to a file, a commit or a log.
 - Row Level Security on every table. Anonymous reporters stay anonymous by default (see the privacy rules above).
 - Never put the Anthropic API key in client code; call it from a Next.js route handler.
+
+## Gemini work (see docs/gemini/PLAN.md)
+
+- Commands: `npm run typecheck`, `npm test` (vitest, offline). A Stop hook runs both.
+- `lib/ai/gemini.ts` is the only Gemini caller. Triage, questions and dispatch ranking use Gemini (the code already did before this note); everything else stays scripted or seeded.
+- Edit the zod schema, not generated Gemini schemas or prompts, once Phase 1 lands.
