@@ -130,6 +130,7 @@ function ReportFlow() {
   const [rejection, setRejection] = useState<RejectionCode | null>(null);
   const lookToken = useRef(0);
   const pendingChat = useRef<ChatData | null>(null);
+  const lastChat = useRef<ChatData | null>(null); // the chat answers, kept so a rejected photo does not lose them
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [outcome, setOutcome] = useState<{ caseId: string; merged: boolean } | null>(null);
   const [mode, setMode] = useState<Mode>("form");
@@ -239,7 +240,7 @@ function ReportFlow() {
     const pairs = p.aiAnswers ?? staticAnswerPairs(rule.species, p.answers);
     const ai = await fetchAiAssess(p.file, p.description, pairs);
     // Backstop for the early check in startQuestions (the person may have skipped it, or it may have failed).
-    if (ai && gateAction(ai.data.animal_present, Boolean(p.file)) === "reject") {
+    if (ai && gateAction(ai.data.animal_present, ai.photoSent) === "reject") {
       setRejection(ai.data.rejection_code);
       setStep("rejected");
       return "rejected";
@@ -280,7 +281,7 @@ function ReportFlow() {
     setStep("looking");
     const r = await fetchAiQuestions(d.file, d.description, chat ? [`Movement: ${chat.movement}`] : []);
     if (token !== lookToken.current) return; // skipped
-    if (r && gateAction(r.animal_present, Boolean(d.file)) === "reject") {
+    if (r && gateAction(r.animal_present, r.photoSent) === "reject") {
       pendingChat.current = null;
       setRejection(r.rejection_code);
       setStep("rejected");
@@ -326,6 +327,7 @@ function ReportFlow() {
 
   // Chat answers fill the same fields. Movement and danger fill the matching follow-up questions.
   function onChatSubmit(d: ChatData) {
+    lastChat.current = d;
     void startQuestions({ description: d.description, file: d.file }, d);
   }
 
@@ -361,34 +363,38 @@ function ReportFlow() {
   }
 
   if (step === "rejected") {
+    // Everything typed so far is kept: the form fields live in this page, the chat answers in lastChat.
+    const chat = mode === "chat" ? lastChat.current : null;
+    const retry = (f: File | null) => {
+      setFile(f);
+      const c = chat ? { ...chat, file: f } : null;
+      if (c) lastChat.current = c;
+      void startQuestions({ description: chat ? chat.description : description, file: f }, c ?? undefined);
+    };
     return (
       <Panel>
         <Stepper steps={STEPS} current={1} />
         <div role="alert">
           <h2 className="text-xl font-medium">{rejectionMessage(rejection, lang)}</h2>
-          <p className="mt-1 text-sm text-muted">Nothing was sent. Your details are still here.</p>
+          <p className="mt-1 text-sm text-muted">Nothing was sent. Your answers are saved.</p>
         </div>
-        <Button
-          variant="primary"
-          block
-          className="min-h-14 text-base"
-          onClick={() => {
-            setFile(null);
-            setFormStep(1);
-            setStep("form");
-          }}
-        >
+        <label className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center rounded-md bg-yellow px-5 text-base font-medium text-black hover:bg-yellow-hover">
           Choose another photo
-        </Button>
-        <Button
-          block
-          className="min-h-14 text-base"
-          onClick={() => {
-            setFile(null);
-            setFormStep(2);
-            setStep("form");
-          }}
-        >
+          <input
+            type="file"
+            accept="image/*"
+            className="sr-only"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (!f) return;
+              const problem = precheckPhoto(f);
+              if (problem) return setError(problem);
+              setError("");
+              retry(f);
+            }}
+          />
+        </label>
+        <Button block className="min-h-14 text-base" onClick={() => retry(null)}>
           Continue without a photo
         </Button>
       </Panel>

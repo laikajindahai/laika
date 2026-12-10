@@ -98,21 +98,20 @@ describe("prompts quote the schema, they do not retype it", () => {
 
 describe("gate fields", () => {
   const rejected = { ...validAssess, animal_present: "no", rejection_code: "not_an_animal", species: "unknown", urgency: "LOW" };
-  it("a rejection needs a code and a code needs a rejection", () => {
+  it("accepts a rejection, and leaves gate repair to normalizeGate (the rest of the reply is kept)", () => {
     expect(AssessOut.safeParse(rejected).success).toBe(true);
-    expect(AssessOut.safeParse({ ...rejected, rejection_code: null }).success).toBe(false);
-    expect(AssessOut.safeParse({ ...validAssess, rejection_code: "not_an_animal" }).success).toBe(false);
+    expect(AssessOut.safeParse({ ...rejected, rejection_code: null }).success).toBe(true);
+    expect(AssessOut.safeParse({ ...validAssess, rejection_code: "not_an_animal" }).success).toBe(true);
   });
   it("unsure carries no code", () => {
     expect(AssessOut.safeParse({ ...validAssess, animal_present: "unsure" }).success).toBe(true);
   });
   const q = { id: "q1", text: "Can it walk?", type: "yes_no", why: "mobility" };
   const obs = { species_guess: "dog", visible_condition: "appears to limp", confidence: 0.8 };
-  it("questions do not decide validity: any count is accepted, the gate rule is the only cross-check", () => {
+  it("questions do not decide validity: any count is accepted, the gate pairing is repaired by normalizeGate", () => {
     const three = [q, { ...q, id: "q2" }, { ...q, id: "q3" }];
     expect(QuestionsOut.safeParse({ animal_present: "yes", rejection_code: null, observations: obs, questions: three }).success).toBe(true);
     expect(QuestionsOut.safeParse({ animal_present: "yes", rejection_code: null, observations: obs, questions: [] }).success).toBe(true);
     expect(QuestionsOut.safeParse({ animal_present: "no", rejection_code: "not_an_animal", observations: obs, questions: three }).success).toBe(true);
-    expect(QuestionsOut.safeParse({ animal_present: "no", rejection_code: null, observations: obs, questions: [] }).success).toBe(false);
   });
 });

@@ -74,3 +74,16 @@ export function precheckPhoto(file: { type: string; size: number }): string | nu
   if (file.size > MAX_PHOTO_BYTES) return "This photo is too large. Please choose one under 15 MB.";
   return null;
 }
+
+// Repairs a gate reply instead of throwing the whole assessment away, so the rest of it (species,
+// urgency, review flag) is kept:
+//  - without a photo there is nothing to gate: the answer becomes "yes" with no code, so a text-only
+//    report is never rejected and never gets the photo-only "unsure" floor;
+//  - "no" without a rejection code cannot be shown to the citizen, so it becomes "unsure" (a person looks);
+//  - a rejection code on a "yes" or "unsure" is dropped.
+export function normalizeGate<T extends { animal_present: AnimalPresent; rejection_code: RejectionCode | null }>(d: T, hasPhoto: boolean): T {
+  if (!hasPhoto) return { ...d, animal_present: "yes", rejection_code: null };
+  if (d.animal_present === "no" && d.rejection_code === null) return { ...d, animal_present: "unsure" };
+  if (d.animal_present !== "no" && d.rejection_code !== null) return { ...d, rejection_code: null };
+  return d;
+}

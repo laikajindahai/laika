@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { REJECTION_CODES, REJECTION_COPY, REJECTION_MAX_CHARS, gateAction, precheckPhoto, rejectionMessage } from "../../lib/ai/gate";
+import { normalizeGate, REJECTION_CODES, REJECTION_COPY, REJECTION_MAX_CHARS, gateAction, precheckPhoto, rejectionMessage } from "../../lib/ai/gate";
 
 describe("gateAction", () => {
   it("rejects only a photo that clearly shows no animal", () => {
@@ -38,5 +38,19 @@ describe("precheckPhoto", () => {
     expect(precheckPhoto({ type: "application/pdf", size: 10 })).not.toBeNull();
     expect(precheckPhoto({ type: "image/jpeg", size: 20 * 1024 * 1024 })).not.toBeNull();
     expect(precheckPhoto({ type: "image/jpeg", size: 1000 })).toBeNull();
+  });
+});
+
+describe("normalizeGate", () => {
+  const g = (animal_present: "yes" | "no" | "unsure", rejection_code: "not_an_animal" | null) => ({ animal_present, rejection_code, urgency: "HIGH" });
+  it("keeps a consistent rejection", () => expect(normalizeGate(g("no", "not_an_animal"), true)).toEqual(g("no", "not_an_animal")));
+  it("a no without a code becomes unsure, so it is flagged for a person and not lost", () => expect(normalizeGate(g("no", null), true).animal_present).toBe("unsure"));
+  it("drops a stray code on yes or unsure and keeps the rest of the reply", () => {
+    expect(normalizeGate(g("yes", "not_an_animal"), true)).toEqual(g("yes", null));
+    expect(normalizeGate(g("unsure", "not_an_animal"), true)).toEqual(g("unsure", null));
+  });
+  it("without a photo nothing is gated: always yes, no code, so no rejection and no photo-only floor", () => {
+    expect(normalizeGate(g("no", "not_an_animal"), false)).toEqual(g("yes", null));
+    expect(normalizeGate(g("unsure", null), false)).toEqual(g("yes", null));
   });
 });

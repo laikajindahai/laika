@@ -82,19 +82,21 @@ async function post<T>(path: string, body: object, timeoutMs: number): Promise<{
   return null;
 }
 
-export async function fetchAiQuestions(file: File | null, description: string, known: string[]): Promise<AiQuestions | null> {
+export async function fetchAiQuestions(file: File | null, description: string, known: string[]): Promise<(AiQuestions & { photoSent: boolean }) | null> {
   if (!aiEnabled()) return null;
   const photo = file ? await resizeForAi(file) : undefined;
   const r = await post<AiQuestions>("/api/ai/questions", { description: scrubPii(description), ...(photo ? { photo } : {}), known: known.map(scrubPii) }, QUESTIONS_TIMEOUT_MS);
-  return r?.data ?? null;
+  // photoSent: the gate only applies when a photo really went to the model (a failed resize sends none).
+  return r ? { ...r.data, photoSent: Boolean(photo) } : null;
 }
 
 export async function fetchAiAssess(
   file: File | null,
   description: string,
   answers: { question: string; answer: string }[],
-): Promise<{ data: AiAssessResult; model: string; prompt_version: string; schema_version: string } | null> {
+): Promise<{ data: AiAssessResult; model: string; prompt_version: string; schema_version: string; photoSent: boolean } | null> {
   if (!aiEnabled()) return null;
   const photo = file ? await resizeForAi(file) : undefined;
-  return post<AiAssessResult>("/api/ai/assess", { description: scrubPii(description), ...(photo ? { photo } : {}), answers: answers.map((a) => ({ question: scrubPii(a.question), answer: scrubPii(a.answer) })) }, ASSESS_TIMEOUT_MS);
+  const r = await post<AiAssessResult>("/api/ai/assess", { description: scrubPii(description), ...(photo ? { photo } : {}), answers: answers.map((a) => ({ question: scrubPii(a.question), answer: scrubPii(a.answer) })) }, ASSESS_TIMEOUT_MS);
+  return r ? { ...r, photoSent: Boolean(photo) } : null;
 }

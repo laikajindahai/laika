@@ -68,14 +68,14 @@ export const AssessIn = z
   .strict();
 export type AssessInput = z.infer<typeof AssessIn>;
 
-// The gate: does the photo show an animal? Only "no" rejects (see gate.ts). With "no" the reply carries a
-// rejection code; otherwise no code. Questions are ignored on a rejection, and fewer than the usual
+// The gate: does the photo show an animal? Only "no" rejects (see gate.ts). Replies that break the
+// "code only with no" pairing are repaired by normalizeGate, not rejected.
+// With "no" the reply carries a rejection code; otherwise no code. Questions are ignored on a rejection, and fewer than the usual
 // number is fine: the app then falls back to its own static questions.
 const gate = {
   animal_present: z.enum(ANIMAL_PRESENT),
   rejection_code: z.enum(REJECTION_CODES).nullable(),
 };
-const gateConsistent = (v: { animal_present: string; rejection_code: string | null }) => (v.animal_present === "no") === (v.rejection_code !== null);
 
 export const QuestionsOut = z.object({
   ...gate,
@@ -95,7 +95,7 @@ export const QuestionsOut = z.object({
       }).strict(),
     )
     .max(QUESTION_COUNT.max),
-}).strict().refine(gateConsistent, { message: "rejection_code must be set exactly when animal_present is no" })
+}).strict()
 export type AiQuestions = z.infer<typeof QuestionsOut>;
 export type AiQuestion = AiQuestions["questions"][number];
 
@@ -112,7 +112,7 @@ export const AssessOut = z.object({
   needs_human_review: z.boolean(),
   photo_matches_description: z.boolean(),
   first_aid_card_id: z.enum(FIRST_AID_CARD_IDS),
-}).strict().refine(gateConsistent, { message: "rejection_code must be set exactly when animal_present is no" });
+}).strict();
 export type AiAssessResult = z.infer<typeof AssessOut>;
 
 // What the case keeps: the advisory result plus which model said it and when.
