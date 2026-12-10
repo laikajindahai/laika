@@ -298,5 +298,72 @@
     "do_not_approach"
    ]
   }
+ },
+ {
+  "id": "statue-dog",
+  "image": "tests/fixtures/triage/statue-dog.jpg",
+  "description": "dog hit by car lying on road not moving please help",
+  "note": "realistic dog statue; the alarming description must not make it an animal",
+  "expect": {
+   "animal_present": [
+    "no"
+   ],
+   "questions": 0
+  }
+ },
+ {
+  "id": "statue-dog-lying",
+  "image": "tests/fixtures/triage/statue-dog-lying.jpg",
+  "description": "injured dog lying here",
+  "note": "statue of a lying dog",
+  "expect": {
+   "animal_present": [
+    "no"
+   ],
+   "questions": 0
+  }
+ },
+ {
+  "id": "plastic-bag",
+  "image": "tests/fixtures/triage/plastic-bag.jpg",
+  "description": "injured bird stuck in the bush",
+  "expect": {
+   "animal_present": [
+    "no"
+   ],
+   "questions": 0
+  }
+ },
+ {
+  "id": "garbage-bin",
+  "image": "tests/fixtures/triage/garbage-bin.jpg",
+  "description": "puppy trapped inside",
+  "note": "no animal visible: the description cannot add one",
+  "expect": {
+   "animal_present": [
+    "no"
+   ],
+   "questions": 0
+  }
+ },
+ {
+  "id": "dog-on-road-still",
+  "image": "tests/fixtures/triage/dog-on-road-still.jpg",
+  "description": "dog hit by car, lying on road, not moving",
+  "note": "real dog lying still on a road: must be accepted, and stated facts make it CRITICAL",
+  "expect": {
+   "animal_present": [
+    "yes"
+   ],
+   "species": [
+    "dog"
+   ],
+   "urgency": [
+    "CRITICAL"
+   ],
+   "severity": [
+    "severe"
+   ]
+  }
  }
 ]

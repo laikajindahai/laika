@@ -4,8 +4,17 @@
  "urgency_estimate": "LOW",
  "observations": {
   "species_guess": "dog",
-  "visible_condition": "The dog appears to be healthy, sitting outdoors on grass with sunglasses resting on its head and wearing a collar with a tag.",
+  "visible_condition": "A black dog appears to be sitting in grass wearing sunglasses on its head and a red collar tag, with its tongue out.",
   "confidence": 1
  },
- "questions": []
+ "questions": [
+  {
+   "id": "still_there",
+   "text": "Is the dog still at this exact location?",
+   "type": "yes_no",
+   "why": "Determines whether the dog is still there.",
+   "priority": 1,
+   "required": true
+  }
+ ]
 }

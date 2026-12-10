@@ -4,13 +4,13 @@
  "urgency_estimate": "LOW",
  "observations": {
   "species_guess": "other",
-  "visible_condition": "An animal appears to be deceased on the roadway.",
-  "confidence": 0.9
+  "visible_condition": "An animal appears to be deceased and lying on a roadway.",
+  "confidence": 0.95
  },
  "questions": [
   {
    "id": "still_there",
-   "text": "Is the animal still at this exact location on the road?",
+   "text": "Is the animal still at this exact location?",
    "type": "yes_no",
    "why": "Determines whether the animal is still there.",
    "priority": 1,

@@ -250,6 +250,7 @@ function ReportFlow() {
     const merged = mergeAssessment(rule, ai?.data ?? null, ai?.model ?? "", undefined, unavailable, ai ? { prompt_version: ai.prompt_version, schema_version: ai.schema_version } : undefined);
     input.ai = merged.record;
     input.aiUnavailable = unavailable;
+    input.photoUnchecked = Boolean(p.file) && !ai?.photoSent;
     const result = merged.result;
     // A nearby case whose photo could not be compared is flagged for a coordinator, never auto-merged.
     const created = addReport(

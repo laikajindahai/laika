@@ -6,7 +6,7 @@ import type { AiAssessResult, AiQuestions, AiReply } from "./schemas";
 // Browser side of the AI helpers. Nothing here ever fails the report: every problem returns null and
 // the app silently uses its static questions and rule-based triage.
 
-const QUESTIONS_TIMEOUT_MS = 8000;
+const QUESTIONS_TIMEOUT_MS = 16000; // above the server deadline (15 s): the server retries an overloaded model, and a call cut short lets the photo through unchecked
 const ASSESS_TIMEOUT_MS = 18000; // must exceed the server deadline (15 s), or the client gives up on a call that was about to succeed
 const MAX_SIDE = 1024;
 

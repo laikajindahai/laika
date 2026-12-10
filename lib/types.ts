@@ -278,6 +278,7 @@ export interface Case {
   possibleDuplicateOf?: { caseId: string; distanceM: number };
   needsHumanConfirm: boolean; // Tier 2 when confidence is below 0.75, or the AI is unsure
   aiUnavailable?: boolean; // the AI was switched on but the call failed (the case says "AI unavailable")
+  photoUnchecked?: boolean; // a photo came in but the AI never checked that it shows an animal
   ai?: AiAssessmentRecord; // advisory Gemini assessment; staff only, never shown to the citizen
   status: CaseStatus;
   offers: Offer[];

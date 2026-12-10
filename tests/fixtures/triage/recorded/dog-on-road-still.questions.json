@@ -1,0 +1,28 @@
+{
+ "animal_present": "yes",
+ "rejection_code": null,
+ "urgency_estimate": "CRITICAL",
+ "observations": {
+  "species_guess": "dog",
+  "visible_condition": "A brown dog appears to be lying on the ground with its eyes closed.",
+  "confidence": 0.95
+ },
+ "questions": [
+  {
+   "id": "q1",
+   "text": "Is the dog still lying on the road?",
+   "type": "yes_no",
+   "why": "Determines if the animal is still there.",
+   "priority": 1,
+   "required": true
+  },
+  {
+   "id": "q2",
+   "text": "Can you share the exact location?",
+   "type": "text",
+   "why": "Identifies the exact spot for the rescue team.",
+   "priority": 2,
+   "required": true
+  }
+ ]
+}

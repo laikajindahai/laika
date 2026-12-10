@@ -25,7 +25,7 @@ async function reply(f: Fixture, route: "assess" | "questions"): Promise<unknown
     return JSON.parse(fs.readFileSync(rec, "utf8"));
   }
   const data = fs.readFileSync(path.join(root, f.image)).toString("base64");
-  const body = { description: "", photo: { mime: "image/jpeg", data }, ...(route === "assess" ? { answers: [] } : {}) };
+  const body = { description: f.description ?? "", photo: { mime: "image/jpeg", data }, ...(route === "assess" ? { answers: [] } : {}) };
   let r;
   for (let attempt = 0; attempt < 4; attempt++) {
     r = await (await fetch(`${base}/api/ai/${route}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })).json();

@@ -15,6 +15,7 @@ export interface Fixture {
   id: string;
   image: string;
   note?: string;
+  description?: string; // what the citizen typed with the photo (default: nothing)
   expect: Expect;
 }
 type Reply = Record<string, unknown>;

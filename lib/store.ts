@@ -194,6 +194,7 @@ export interface NewReport {
   reporterName?: string;
   ai?: AiAssessmentRecord; // advisory Gemini result, already merged into `result` by the caller
   aiUnavailable?: boolean; // the AI was on but the call failed
+  photoUnchecked?: boolean; // a photo was attached but the AI never looked at it (failed, timed out or switched off)
   answers: Record<string, string>;
   channel?: Channel;
 }
@@ -231,6 +232,7 @@ function makeCase(
   possibleDuplicate?: { caseId: string; distanceM: number },
   ai?: AiAssessmentRecord,
   input_aiUnavailable = false,
+  photoUnchecked = false,
 ): Case {
   const loc = report.location;
   return {
@@ -251,9 +253,11 @@ function makeCase(
     photoThumb: report.photoThumb,
     verification,
     possibleDuplicateOf: possibleDuplicate,
-    needsHumanConfirm: result.confidence < 0.75 || aiNeedsConfirm(ai),
+    // A photo nobody checked may not show an animal at all: a person confirms before relying on it.
+    needsHumanConfirm: result.confidence < 0.75 || aiNeedsConfirm(ai) || photoUnchecked,
     ai,
     aiUnavailable: input_aiUnavailable || undefined,
+    photoUnchecked: photoUnchecked || undefined,
     status: entryStatus(verification, Boolean(possibleDuplicate)),
     offers: [],
     createdAt: now,
@@ -316,7 +320,7 @@ export function addReport(
       selfId: reportId,
     });
     const dupe = opts?.possibleDuplicate;
-    c = makeCase(report, result, caseId, now, verification, dupe, input.ai, input.aiUnavailable);
+    c = makeCase(report, result, caseId, now, verification, dupe, input.ai, input.aiUnavailable, input.photoUnchecked);
     const animal = makeAnimal(result, animalId, reportId, caseId, c, now);
     keepAnimal = animal;
     if (dupe) {

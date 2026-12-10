@@ -134,10 +134,15 @@ export const AssessOut = z.object({
   condition_summary: z.string().trim().min(1).max(500), // a blank reply is a model failure, not a "nothing wrong"
   visible_signs: z.array(z.string().max(160)).max(8),
   // Severity: overall, and per visible finding. Code raises the urgency from these (severity.ts).
-  severity: z.enum(SEVERITIES),
   visible_findings: z
     .array(z.object({ finding: z.string().max(120), body_part: z.string().max(60), severity: z.enum(["mild", "moderate", "severe"]) }).strict())
     .max(6),
+  bleeding: z.boolean(),
+  unable_to_stand: z.boolean(),
+  breathing_difficulty: z.boolean(),
+  emaciated: z.boolean(),
+  // Gemini writes fields in schema order: it looks (signs, findings, the four checks) before it grades.
+  severity: z.enum(SEVERITIES),
   urgency: z.enum(URGENCIES),
   urgency_reasons: z.array(z.string().max(200)).max(6),
   care_level: z.enum(CARE_LEVELS),
@@ -149,10 +154,6 @@ export const AssessOut = z.object({
   size_class: z.enum(SIZE_CLASSES),
   image_quality: z.enum(IMAGE_QUALITY),
   is_screenshot: z.boolean(), // a screenshot, a photo of a screen, or a forwarded post: never rejected if it shows an animal, always checked by a person
-  bleeding: z.boolean(),
-  unable_to_stand: z.boolean(),
-  breathing_difficulty: z.boolean(),
-  emaciated: z.boolean(),
   safety_flag: z.enum(SAFETY_FLAGS), // the model only flags; the warning words are fixed in safety.ts
   confidence: z.number().min(0).max(1), // overall
   species_confidence: z.number().min(0).max(1),

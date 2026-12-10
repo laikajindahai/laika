@@ -25,6 +25,11 @@ const REAL = {
   "cow-injured": "File:An injured cow.jpg",
   "snake-indoor": "File:A Common bronzeback treesnake (Dendrelaphis tristis) inside a house 03.jpg",
   "selfie": "File:Michał Frąckowiak - Selfie 1.jpg",
+  "statue-dog": "File:A Statue of a Dog, Kasauli, India.jpg",
+  "statue-dog-lying": "File:People leave sticks for the dog statue (82260).jpg",
+  "plastic-bag": "File:Substance in a plastic bag, Donaghanie - geograph.org.uk - 4857762.jpg",
+  "garbage-bin": "File:HK design after the war Waste container plastic bag January 2020 灣仔 Wan Chai 柯布連道 O'brien Road 01.jpg",
+  "dog-on-road-still": "File:A dog sleeps in road, Lalbagh, India.jpg",
 };
 async function commons(title) {
   const u = `https://commons.wikimedia.org/w/api.php?action=query&format=json&titles=${encodeURIComponent(title)}&prop=imageinfo&iiprop=url|mime&iiurlwidth=900`;

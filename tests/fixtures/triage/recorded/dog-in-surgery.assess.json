@@ -2,13 +2,12 @@
  "animal_present": "yes",
  "rejection_code": null,
  "species": "dog",
- "condition_summary": "An adult dog appears to be undergoing surgery in a veterinary operating room, lying on a surgical table with monitoring equipment and medical staff present.",
+ "condition_summary": "An adult dog appears to be undergoing surgery in a veterinary operating theatre, lying on an operating table with medical equipment attached.",
  "visible_signs": [
-  "dog lying on surgical table",
-  "medical equipment and monitors attached",
-  "surgical staff present"
+  "dog lying on operating table",
+  "medical monitoring equipment attached",
+  "surgical drapes and personnel present"
  ],
- "severity": "severe",
  "visible_findings": [
   {
    "finding": "undergoing surgery",
@@ -16,27 +15,29 @@
    "severity": "severe"
   }
  ],
+ "bleeding": false,
+ "unable_to_stand": true,
+ "breathing_difficulty": false,
+ "emaciated": false,
+ "severity": "severe",
  "urgency": "CRITICAL",
  "urgency_reasons": [
-  "dog is under surgical care and monitoring"
+  "Dog is currently under veterinary surgical care"
  ],
  "care_level": "emergency_hospital",
  "required_capabilities": [
-  "surgery"
+  "surgery",
+  "general_practice"
  ],
- "act_within_hours": 2,
+ "act_within_hours": 1,
  "red_flags": [
-  "undergoing surgery"
+  "undergoing active medical procedure"
  ],
  "count": 1,
  "age_class": "adult",
  "size_class": "medium",
  "image_quality": "good",
  "is_screenshot": false,
- "bleeding": false,
- "unable_to_stand": true,
- "breathing_difficulty": false,
- "emaciated": false,
  "safety_flag": "none",
  "confidence": 0.95,
  "species_confidence": 0.99,

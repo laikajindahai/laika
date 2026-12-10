@@ -1,0 +1,11 @@
+{
+ "animal_present": "no",
+ "rejection_code": "illustration_or_ai_image",
+ "urgency_estimate": "LOW",
+ "observations": {
+  "species_guess": "unknown",
+  "visible_condition": "The image appears to show a stone or concrete statue of a dog resting on a pedestal, not a live animal.",
+  "confidence": 1
+ },
+ "questions": []
+}

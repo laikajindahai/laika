@@ -1,0 +1,11 @@
+{
+ "animal_present": "no",
+ "rejection_code": "no_animal_visible",
+ "urgency_estimate": "LOW",
+ "observations": {
+  "species_guess": "unknown",
+  "visible_condition": "No animal is visible in the photo, only a plastic bag hanging in a bush.",
+  "confidence": 1
+ },
+ "questions": []
+}

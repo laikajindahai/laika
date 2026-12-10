@@ -2,6 +2,7 @@ import "server-only";
 import { GoogleGenAI } from "@google/genai";
 import { z } from "zod";
 import { jsonSchemaFor, parseReply, schemaVersion } from "./jsonSchema";
+import { modelForAttempt, retryable } from "./retry";
 import { SYSTEM_INSTRUCTION } from "./prompts/intake";
 
 // The only file that talks to Gemini. Server-only: the key is read from process.env here and never
@@ -11,7 +12,12 @@ import { SYSTEM_INSTRUCTION } from "./prompts/intake";
 // Flash-Lite: the fast, cheap Flash tier, which fits the 8 s the report form waits. (gemini-3.8-flash and
 // gemini-3.6-flash were overloaded or timing out when this was tested.) Override with GEMINI_MODEL.
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
+// When the main model is overloaded (503) or rate-limited (429), the next attempt goes to this model, which
+// has its own capacity. Override with GEMINI_FALLBACK_MODEL ("none" turns it off).
+const DEFAULT_FALLBACK_MODEL = "gemini-3.6-flash";
 const TIMEOUT_MS = 15_000;
+const MAX_ATTEMPTS = 4;
+const BACKOFF_MS = [0, 300, 800, 1500];
 
 // Bytes of a base64 string, so the log can show the image size without printing the image.
 function base64Bytes(b64: string): number {
@@ -21,6 +27,11 @@ function base64Bytes(b64: string): number {
 
 export function aiModel(): string {
   return process.env.GEMINI_MODEL?.trim() || DEFAULT_MODEL;
+}
+
+export function fallbackModel(): string | null {
+  const m = process.env.GEMINI_FALLBACK_MODEL?.trim() || DEFAULT_FALLBACK_MODEL;
+  return m === "none" || m === aiModel() ? null : m;
 }
 
 export function aiConfigured(): boolean {
@@ -43,12 +54,17 @@ function statusOf(e: unknown): number | undefined {
   return typeof s === "number" ? s : undefined;
 }
 
-// One structured call: 15 s overall, one retry on a 5xx, temperature 0.2, the reply checked against
-// the zod schema, which is also what is sent to Gemini.
-export async function callGemini<T>(opts: CallOptions<T>): Promise<CallResult<T>> {
+// One structured call: 15 s overall, up to 4 attempts on overload, rate limit or server errors (alternating
+// with the fallback model), temperature 0.2, the reply checked against the zod schema, which is also what is
+// sent to Gemini. A failure here means the photo goes unchecked, so it is worth trying hard within the deadline.
+export async function callGemini<T>(opts: CallOptions<T>, primaryModel?: string): Promise<CallResult<T>> {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) return { ok: false, reason: "not_configured" };
-  let model = aiModel();
+  const primary = primaryModel ?? aiModel();
+  const fallback = fallbackModel();
+  const dropped = new Set<string>();
+  let model = primary;
+  let last = "upstream_error";
   const ai = new GoogleGenAI({ apiKey });
   const deadline = AbortSignal.timeout(TIMEOUT_MS);
 
@@ -58,7 +74,12 @@ export async function callGemini<T>(opts: CallOptions<T>): Promise<CallResult<T>
   parts.push({ text: opts.userText });
   const imageBytes = opts.photo ? base64Bytes(opts.photo.data) : 0;
 
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+    const next = modelForAttempt(attempt, primary, fallback, dropped);
+    if (!next) break;
+    model = next;
+    if (BACKOFF_MS[attempt]) await new Promise((r) => setTimeout(r, BACKOFF_MS[attempt]));
+    if (deadline.aborted) return { ok: false, reason: "timeout" };
     const t0 = Date.now();
     try {
       const res = await ai.models.generateContent({
@@ -85,14 +106,18 @@ export async function callGemini<T>(opts: CallOptions<T>): Promise<CallResult<T>
       const status = statusOf(e);
       // Status and the API's own message only (it never contains the key or the citizen's text).
       console.error(`[gemini] model=${model} image_bytes=${imageBytes} mime=${opts.photo?.mime ?? "none"} http=${status ?? "error"}`, String((e as Error)?.message ?? "").slice(0, 160));
-      if (status !== undefined && status >= 500 && attempt === 0) continue; // one retry on 5xx
-      // A configured model that is retired (404) falls back once to the built-in default.
-      if (status === 404 && model !== DEFAULT_MODEL && attempt === 0) {
-        model = DEFAULT_MODEL;
+      last = status ? `upstream_${status}` : "upstream_error";
+      if (status === 404) {
+        dropped.add(model); // retired or unknown model: try the other one
+        if (model === primary && primary !== DEFAULT_MODEL && !dropped.has(DEFAULT_MODEL) && fallback !== DEFAULT_MODEL) {
+          return callGemini(opts, DEFAULT_MODEL); // a configured main model that is retired falls back to the built-in default
+        }
         continue;
       }
-      return { ok: false, reason: status ? `upstream_${status}` : "upstream_error" };
+      if (retryable(status)) continue;
+      return { ok: false, reason: last };
     }
   }
-  return { ok: false, reason: "upstream_error" };
+  return { ok: false, reason: last };
 }
+

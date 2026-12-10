@@ -11,7 +11,7 @@ import { SAFETY_FLAGS } from "../safety";
 import { SEVERITIES } from "../severity";
 
 // One version per prompt, so an edit to one job never relabels another.
-export const PROMPT_VERSION = { questions: "questions-3", assess: "assess-8", rank: "rank-3" } as const;
+export const PROMPT_VERSION = { questions: "questions-3", assess: "assess-9", rank: "rank-3" } as const;
 
 // The animal gate. A false "no" loses a real report, so "no" is only for a photo that clearly has no animal.
 const GATE_RULES = [
